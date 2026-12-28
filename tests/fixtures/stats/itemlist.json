@@ -1,0 +1,188 @@
+{
+"result": {
+"data": {
+"itemabilities": [
+{
+"id": 1,
+"name": "item_blink",
+"name_loc": "Blink Dagger",
+"name_english_loc": "Blink Dagger",
+"neutral_item_tier": -1,
+"is_pregame_suggested": false,
+"is_earlygame_suggested": false,
+"is_lategame_suggested": true,
+"recipes": [],
+"is_innate": false
+},
+{
+"id": 603,
+"name": "item_swift_blink",
+"name_loc": "Swift Blink",
+"name_english_loc": "Swift Blink",
+"neutral_item_tier": -1,
+"is_pregame_suggested": false,
+"is_earlygame_suggested": false,
+"is_lategame_suggested": true,
+"recipes": [],
+"is_innate": false
+},
+{
+"id": 607,
+"name": "item_recipe_swift_blink",
+"name_loc": "Swift Blink Recipe",
+"name_english_loc": "Swift Blink Recipe",
+"neutral_item_tier": -1,
+"is_pregame_suggested": false,
+"is_earlygame_suggested": false,
+"is_lategame_suggested": false,
+"recipes": [
+{
+"items": [
+1,
+52
+]
+}
+],
+"is_innate": false
+},
+{
+"id": 1122,
+"name": "item_diadem",
+"name_loc": "Diadem",
+"name_english_loc": "Diadem",
+"neutral_item_tier": -1,
+"is_pregame_suggested": false,
+"is_earlygame_suggested": false,
+"is_lategame_suggested": false,
+"recipes": [],
+"is_innate": false
+},
+{
+"id": 103,
+"name": "item_recipe_dagon",
+"name_loc": "Dagon Recipe",
+"name_english_loc": "Dagon Recipe",
+"neutral_item_tier": -1,
+"is_pregame_suggested": false,
+"is_earlygame_suggested": false,
+"is_lategame_suggested": false,
+"recipes": [
+{
+"items": [
+60,
+261,
+1849
+]
+}
+],
+"is_innate": false
+},
+{
+"id": 197,
+"name": "item_recipe_dagon_2",
+"name_loc": "",
+"name_english_loc": "",
+"neutral_item_tier": -1,
+"is_pregame_suggested": false,
+"is_earlygame_suggested": false,
+"is_lategame_suggested": false,
+"recipes": [
+{
+"items": [
+104,
+103
+]
+}
+],
+"is_innate": false
+},
+{
+"id": 104,
+"name": "item_dagon",
+"name_loc": "Dagon",
+"name_english_loc": "Dagon",
+"neutral_item_tier": -1,
+"is_pregame_suggested": false,
+"is_earlygame_suggested": false,
+"is_lategame_suggested": false,
+"recipes": [],
+"is_innate": false
+},
+{
+"id": 201,
+"name": "item_dagon_2",
+"name_loc": "Dagon",
+"name_english_loc": "Dagon",
+"neutral_item_tier": -1,
+"is_pregame_suggested": false,
+"is_earlygame_suggested": false,
+"is_lategame_suggested": false,
+"recipes": [],
+"is_innate": false
+},
+{
+"id": 146,
+"name": "item_recipe_manta",
+"name_loc": "Manta Style Recipe",
+"name_english_loc": "Manta Style Recipe",
+"neutral_item_tier": -1,
+"is_pregame_suggested": false,
+"is_earlygame_suggested": false,
+"is_lategame_suggested": false,
+"recipes": [
+{
+"items": [
+170,
+1122
+]
+}
+],
+"is_innate": false
+},
+{
+"id": 147,
+"name": "item_manta",
+"name_loc": "Manta Style",
+"name_english_loc": "Manta Style",
+"neutral_item_tier": -1,
+"is_pregame_suggested": false,
+"is_earlygame_suggested": false,
+"is_lategame_suggested": true,
+"recipes": [],
+"is_innate": false
+},
+{
+"id": 169,
+"name": "item_recipe_yasha",
+"name_loc": "Yasha Recipe",
+"name_english_loc": "Yasha Recipe",
+"neutral_item_tier": -1,
+"is_pregame_suggested": false,
+"is_earlygame_suggested": false,
+"is_lategame_suggested": false,
+"recipes": [
+{
+"items": [
+22,
+18
+]
+}
+],
+"is_innate": false
+},
+{
+"id": 170,
+"name": "item_yasha",
+"name_loc": "Yasha",
+"name_english_loc": "Yasha",
+"neutral_item_tier": -1,
+"is_pregame_suggested": false,
+"is_earlygame_suggested": false,
+"is_lategame_suggested": true,
+"recipes": [],
+"is_innate": false
+}
+]
+}
+}
+}

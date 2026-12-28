@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="referrer" content="no-referrer">
+<title>Dota 2 draft tool</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23b8402f' d='M1 1h14v14H1z'/%3E%3Cpath fill='%23fff' d='M4 4l8 8-2 0-6-6zM11 4h1v2l-2-1z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>Dota 2 draft tool</h1>
+  <nav aria-label="Views">
+    <a id="nav-draft" href="#draft">Draft</a>
+    <a id="nav-patch" href="#patch">Patch changes</a>
+  </nav>
+  <p id="freshness" class="freshness"></p>
+  <button id="refresh" type="button" class="btn">Refresh data</button>
+</header>
+<div id="notice" role="status"></div>
+
+<main>
+  <div id="view-draft" hidden>
+    <div id="board" class="board"></div>
+    <div class="work">
+      <section id="picker" class="picker" aria-labelledby="picker-title"></section>
+      <section id="results" class="results" aria-label="Item advice"></section>
+    </div>
+  </div>
+  <div id="view-patch" class="patch" hidden></div>
+</main>
+
+<p id="announce" class="sr" aria-live="polite"></p>
+<noscript><p class="message">This page needs JavaScript.</p></noscript>
+</body>
+</html>

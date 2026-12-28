@@ -1,0 +1,228 @@
+{
+ "result": {
+  "data": {
+   "itemabilities": [
+    {
+     "id": 1,
+     "name": "item_blink",
+     "name_loc": "Blink Dagger",
+     "name_english_loc": "Blink Dagger",
+     "neutral_item_tier": -1,
+     "is_pregame_suggested": false,
+     "is_earlygame_suggested": false,
+     "is_lategame_suggested": true,
+     "recipes": [],
+     "is_innate": false
+    },
+    {
+     "id": 7,
+     "name": "item_javelin",
+     "name_loc": "Javelin",
+     "name_english_loc": "Javelin",
+     "neutral_item_tier": -1,
+     "is_pregame_suggested": false,
+     "is_earlygame_suggested": false,
+     "is_lategame_suggested": false,
+     "recipes": [],
+     "is_innate": false
+    },
+    {
+     "id": 10,
+     "name": "item_quarterstaff",
+     "name_loc": "Quarterstaff",
+     "name_english_loc": "Quarterstaff",
+     "neutral_item_tier": -1,
+     "is_pregame_suggested": false,
+     "is_earlygame_suggested": false,
+     "is_lategame_suggested": false,
+     "recipes": [],
+     "is_innate": false
+    },
+    {
+     "id": 1941,
+     "name": "item_recipe_bloodslinger",
+     "name_loc": "",
+     "name_english_loc": "",
+     "neutral_item_tier": -1,
+     "is_pregame_suggested": false,
+     "is_earlygame_suggested": false,
+     "is_lategame_suggested": false,
+     "recipes": [
+      {
+       "items": [
+        28,
+        15,
+        15,
+        1123
+       ]
+      }
+     ],
+     "is_innate": false
+    },
+    {
+     "id": 1942,
+     "name": "item_bloodslinger",
+     "name_loc": "Bloodslinger",
+     "name_english_loc": "Bloodslinger",
+     "neutral_item_tier": -1,
+     "is_pregame_suggested": false,
+     "is_earlygame_suggested": false,
+     "is_lategame_suggested": false,
+     "recipes": [],
+     "is_innate": false
+    },
+    {
+     "id": 42,
+     "name": "item_ward_observer",
+     "name_loc": "Observer Ward",
+     "name_english_loc": "Observer Ward",
+     "neutral_item_tier": -1,
+     "is_pregame_suggested": true,
+     "is_earlygame_suggested": false,
+     "is_lategame_suggested": false,
+     "recipes": [],
+     "is_innate": false
+    },
+    {
+     "id": 50,
+     "name": "item_phase_boots",
+     "name_loc": "Phase Boots",
+     "name_english_loc": "Phase Boots",
+     "neutral_item_tier": -1,
+     "is_pregame_suggested": false,
+     "is_earlygame_suggested": true,
+     "is_lategame_suggested": false,
+     "recipes": [],
+     "is_innate": false
+    },
+    {
+     "id": 197,
+     "name": "item_recipe_dagon_2",
+     "name_loc": "",
+     "name_english_loc": "",
+     "neutral_item_tier": -1,
+     "is_pregame_suggested": false,
+     "is_earlygame_suggested": false,
+     "is_lategame_suggested": false,
+     "recipes": [
+      {
+       "items": [
+        104,
+        103
+       ]
+      }
+     ],
+     "is_innate": false
+    },
+    {
+     "id": 160,
+     "name": "item_skadi",
+     "name_loc": "Eye of Skadi",
+     "name_english_loc": "Eye of Skadi",
+     "neutral_item_tier": -1,
+     "is_pregame_suggested": false,
+     "is_earlygame_suggested": false,
+     "is_lategame_suggested": true,
+     "recipes": [],
+     "is_innate": false
+    },
+    {
+     "id": 334,
+     "name": "item_imp_claw",
+     "name_loc": "Imp Claw",
+     "name_english_loc": "Imp Claw",
+     "neutral_item_tier": 1,
+     "is_pregame_suggested": false,
+     "is_earlygame_suggested": false,
+     "is_lategame_suggested": false,
+     "recipes": [],
+     "is_innate": false
+    },
+    {
+     "id": 565,
+     "name": "item_chipped_vest",
+     "name_loc": "Chipped Vest",
+     "name_english_loc": "Chipped Vest",
+     "neutral_item_tier": 0,
+     "is_pregame_suggested": false,
+     "is_earlygame_suggested": false,
+     "is_lategame_suggested": false,
+     "recipes": [],
+     "is_innate": false
+    },
+    {
+     "id": 1077,
+     "name": "item_dagger_of_ristul",
+     "name_loc": "Dagger of Ristul",
+     "name_english_loc": "Dagger of Ristul",
+     "neutral_item_tier": -1,
+     "is_pregame_suggested": false,
+     "is_earlygame_suggested": false,
+     "is_lategame_suggested": false,
+     "recipes": [],
+     "is_innate": false
+    },
+    {
+     "id": 911,
+     "name": "item_revenants_brooch",
+     "name_loc": "Revenant's Brooch",
+     "name_english_loc": "Revenant's Brooch",
+     "neutral_item_tier": 2,
+     "is_pregame_suggested": false,
+     "is_earlygame_suggested": false,
+     "is_lategame_suggested": false,
+     "recipes": [],
+     "is_innate": false
+    },
+    {
+     "id": 2097,
+     "name": "item_duelist_gloves",
+     "name_loc": "Duelist Gloves",
+     "name_english_loc": "Duelist Gloves",
+     "neutral_item_tier": -1,
+     "is_pregame_suggested": false,
+     "is_earlygame_suggested": false,
+     "is_lategame_suggested": false,
+     "recipes": [],
+     "is_innate": false
+    },
+    {
+     "id": 1157,
+     "name": "item_safety_bubble",
+     "name_loc": "Safety Bubble",
+     "name_english_loc": "Safety Bubble",
+     "neutral_item_tier": 1,
+     "is_pregame_suggested": false,
+     "is_earlygame_suggested": false,
+     "is_lategame_suggested": false,
+     "recipes": [],
+     "is_innate": false
+    },
+    {
+     "id": 1951,
+     "name": "item_horn_of_battle_greater",
+     "name_loc": "Greater Horn of Battle",
+     "name_english_loc": "Greater Horn of Battle",
+     "neutral_item_tier": -1,
+     "is_pregame_suggested": false,
+     "is_earlygame_suggested": false,
+     "is_lategame_suggested": false,
+     "recipes": [],
+     "is_innate": false
+    },
+    {
+     "id": 1864,
+     "name": "item_conjurers_catalyst",
+     "name_loc": "Conjurer's Catalyst",
+     "name_english_loc": "Conjurer's Catalyst",
+     "neutral_item_tier": 3,
+     "is_pregame_suggested": false,
+     "is_earlygame_suggested": false,
+     "is_lategame_suggested": false,
+     "recipes": [],
+     "is_innate": false
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,499 @@
+{
+ "1": {
+  "id": 1,
+  "name": "npc_dota_hero_antimage",
+  "attack_type": "Melee",
+  "roles": [
+   "Carry",
+   "Escape",
+   "Nuker"
+  ]
+ },
+ "2": {
+  "id": 2,
+  "name": "npc_dota_hero_axe",
+  "attack_type": "Melee",
+  "roles": [
+   "Initiator",
+   "Durable",
+   "Disabler",
+   "Carry"
+  ]
+ },
+ "8": {
+  "id": 8,
+  "name": "npc_dota_hero_juggernaut",
+  "attack_type": "Melee",
+  "roles": [
+   "Carry",
+   "Pusher",
+   "Escape"
+  ]
+ },
+ "9": {
+  "id": 9,
+  "name": "npc_dota_hero_mirana",
+  "attack_type": "Ranged",
+  "roles": [
+   "Carry",
+   "Support",
+   "Escape",
+   "Nuker",
+   "Disabler"
+  ]
+ },
+ "10": {
+  "id": 10,
+  "name": "npc_dota_hero_morphling",
+  "attack_type": "Ranged",
+  "roles": [
+   "Carry",
+   "Escape",
+   "Durable",
+   "Nuker",
+   "Disabler"
+  ]
+ },
+ "12": {
+  "id": 12,
+  "name": "npc_dota_hero_phantom_lancer",
+  "attack_type": "Melee",
+  "roles": [
+   "Carry",
+   "Escape",
+   "Pusher",
+   "Nuker"
+  ]
+ },
+ "16": {
+  "id": 16,
+  "name": "npc_dota_hero_sand_king",
+  "attack_type": "Melee",
+  "roles": [
+   "Initiator",
+   "Disabler",
+   "Support",
+   "Nuker",
+   "Escape"
+  ]
+ },
+ "18": {
+  "id": 18,
+  "name": "npc_dota_hero_sven",
+  "attack_type": "Melee",
+  "roles": [
+   "Carry",
+   "Disabler",
+   "Initiator",
+   "Durable",
+   "Nuker"
+  ]
+ },
+ "19": {
+  "id": 19,
+  "name": "npc_dota_hero_tiny",
+  "attack_type": "Melee",
+  "roles": [
+   "Carry",
+   "Nuker",
+   "Pusher",
+   "Initiator",
+   "Durable",
+   "Disabler"
+  ]
+ },
+ "25": {
+  "id": 25,
+  "name": "npc_dota_hero_lina",
+  "attack_type": "Ranged",
+  "roles": [
+   "Support",
+   "Carry",
+   "Nuker",
+   "Disabler"
+  ]
+ },
+ "27": {
+  "id": 27,
+  "name": "npc_dota_hero_shadow_shaman",
+  "attack_type": "Ranged",
+  "roles": [
+   "Support",
+   "Pusher",
+   "Disabler",
+   "Nuker",
+   "Initiator"
+  ]
+ },
+ "32": {
+  "id": 32,
+  "name": "npc_dota_hero_riki",
+  "attack_type": "Melee",
+  "roles": [
+   "Carry",
+   "Escape",
+   "Disabler"
+  ]
+ },
+ "33": {
+  "id": 33,
+  "name": "npc_dota_hero_enigma",
+  "attack_type": "Ranged",
+  "roles": [
+   "Disabler",
+   "Initiator",
+   "Pusher"
+  ]
+ },
+ "36": {
+  "id": 36,
+  "name": "npc_dota_hero_necrolyte",
+  "attack_type": "Ranged",
+  "roles": [
+   "Carry",
+   "Nuker",
+   "Durable",
+   "Disabler"
+  ]
+ },
+ "38": {
+  "id": 38,
+  "name": "npc_dota_hero_beastmaster",
+  "attack_type": "Melee",
+  "roles": [
+   "Initiator",
+   "Disabler",
+   "Durable",
+   "Nuker"
+  ]
+ },
+ "41": {
+  "id": 41,
+  "name": "npc_dota_hero_faceless_void",
+  "attack_type": "Melee",
+  "roles": [
+   "Carry",
+   "Initiator",
+   "Disabler",
+   "Escape",
+   "Durable"
+  ]
+ },
+ "42": {
+  "id": 42,
+  "name": "npc_dota_hero_skeleton_king",
+  "attack_type": "Melee",
+  "roles": [
+   "Carry",
+   "Support",
+   "Durable",
+   "Disabler",
+   "Initiator"
+  ]
+ },
+ "44": {
+  "id": 44,
+  "name": "npc_dota_hero_phantom_assassin",
+  "attack_type": "Melee",
+  "roles": [
+   "Carry",
+   "Escape"
+  ]
+ },
+ "50": {
+  "id": 50,
+  "name": "npc_dota_hero_dazzle",
+  "attack_type": "Ranged",
+  "roles": [
+   "Support",
+   "Nuker",
+   "Disabler"
+  ]
+ },
+ "53": {
+  "id": 53,
+  "name": "npc_dota_hero_furion",
+  "attack_type": "Ranged",
+  "roles": [
+   "Carry",
+   "Pusher",
+   "Escape",
+   "Nuker"
+  ]
+ },
+ "57": {
+  "id": 57,
+  "name": "npc_dota_hero_omniknight",
+  "attack_type": "Melee",
+  "roles": [
+   "Support",
+   "Durable",
+   "Nuker"
+  ]
+ },
+ "59": {
+  "id": 59,
+  "name": "npc_dota_hero_huskar",
+  "attack_type": "Ranged",
+  "roles": [
+   "Carry",
+   "Durable",
+   "Initiator"
+  ]
+ },
+ "61": {
+  "id": 61,
+  "name": "npc_dota_hero_broodmother",
+  "attack_type": "Melee",
+  "roles": [
+   "Carry",
+   "Pusher",
+   "Escape",
+   "Nuker"
+  ]
+ },
+ "72": {
+  "id": 72,
+  "name": "npc_dota_hero_gyrocopter",
+  "attack_type": "Ranged",
+  "roles": [
+   "Carry",
+   "Nuker",
+   "Disabler"
+  ]
+ },
+ "77": {
+  "id": 77,
+  "name": "npc_dota_hero_lycan",
+  "attack_type": "Melee",
+  "roles": [
+   "Carry",
+   "Pusher",
+   "Durable",
+   "Escape"
+  ]
+ },
+ "78": {
+  "id": 78,
+  "name": "npc_dota_hero_brewmaster",
+  "attack_type": "Melee",
+  "roles": [
+   "Carry",
+   "Initiator",
+   "Durable",
+   "Disabler",
+   "Nuker"
+  ]
+ },
+ "79": {
+  "id": 79,
+  "name": "npc_dota_hero_shadow_demon",
+  "attack_type": "Ranged",
+  "roles": [
+   "Support",
+   "Disabler",
+   "Initiator",
+   "Nuker"
+  ]
+ },
+ "80": {
+  "id": 80,
+  "name": "npc_dota_hero_lone_druid",
+  "attack_type": "Ranged",
+  "roles": [
+   "Carry",
+   "Pusher",
+   "Durable"
+  ]
+ },
+ "81": {
+  "id": 81,
+  "name": "npc_dota_hero_chaos_knight",
+  "attack_type": "Melee",
+  "roles": [
+   "Carry",
+   "Disabler",
+   "Durable",
+   "Pusher",
+   "Initiator"
+  ]
+ },
+ "82": {
+  "id": 82,
+  "name": "npc_dota_hero_meepo",
+  "attack_type": "Melee",
+  "roles": [
+   "Carry",
+   "Escape",
+   "Nuker",
+   "Disabler",
+   "Initiator",
+   "Pusher"
+  ]
+ },
+ "89": {
+  "id": 89,
+  "name": "npc_dota_hero_naga_siren",
+  "attack_type": "Melee",
+  "roles": [
+   "Carry",
+   "Support",
+   "Pusher",
+   "Disabler",
+   "Initiator",
+   "Escape"
+  ]
+ },
+ "92": {
+  "id": 92,
+  "name": "npc_dota_hero_visage",
+  "attack_type": "Ranged",
+  "roles": [
+   "Support",
+   "Nuker",
+   "Durable",
+   "Disabler",
+   "Pusher"
+  ]
+ },
+ "94": {
+  "id": 94,
+  "name": "npc_dota_hero_medusa",
+  "attack_type": "Ranged",
+  "roles": [
+   "Carry",
+   "Disabler",
+   "Durable"
+  ]
+ },
+ "95": {
+  "id": 95,
+  "name": "npc_dota_hero_troll_warlord",
+  "attack_type": "Ranged",
+  "roles": [
+   "Carry",
+   "Pusher",
+   "Disabler",
+   "Durable"
+  ]
+ },
+ "96": {
+  "id": 96,
+  "name": "npc_dota_hero_centaur",
+  "attack_type": "Melee",
+  "roles": [
+   "Durable",
+   "Initiator",
+   "Disabler",
+   "Nuker",
+   "Escape"
+  ]
+ },
+ "98": {
+  "id": 98,
+  "name": "npc_dota_hero_shredder",
+  "attack_type": "Melee",
+  "roles": [
+   "Nuker",
+   "Durable",
+   "Escape"
+  ]
+ },
+ "99": {
+  "id": 99,
+  "name": "npc_dota_hero_bristleback",
+  "attack_type": "Melee",
+  "roles": [
+   "Carry",
+   "Durable",
+   "Initiator",
+   "Nuker"
+  ]
+ },
+ "102": {
+  "id": 102,
+  "name": "npc_dota_hero_abaddon",
+  "attack_type": "Melee",
+  "roles": [
+   "Support",
+   "Carry",
+   "Durable"
+  ]
+ },
+ "121": {
+  "id": 121,
+  "name": "npc_dota_hero_grimstroke",
+  "attack_type": "Ranged",
+  "roles": [
+   "Support",
+   "Nuker",
+   "Disabler",
+   "Escape"
+  ]
+ },
+ "128": {
+  "id": 128,
+  "name": "npc_dota_hero_snapfire",
+  "attack_type": "Ranged",
+  "roles": [
+   "Support",
+   "Nuker",
+   "Disabler",
+   "Escape"
+  ]
+ },
+ "136": {
+  "id": 136,
+  "name": "npc_dota_hero_marci",
+  "attack_type": "Melee",
+  "roles": [
+   "Support",
+   "Carry",
+   "Initiator",
+   "Disabler",
+   "Escape"
+  ]
+ },
+ "137": {
+  "id": 137,
+  "name": "npc_dota_hero_primal_beast",
+  "attack_type": "Melee",
+  "roles": [
+   "Initiator",
+   "Durable",
+   "Disabler"
+  ]
+ },
+ "145": {
+  "id": 145,
+  "name": "npc_dota_hero_kez",
+  "attack_type": "Melee",
+  "roles": [
+   "Carry",
+   "Escape",
+   "Disabler"
+  ]
+ },
+ "150": {
+  "id": 150,
+  "name": "npc_dota_hero_bex",
+  "attack_type": "Ranged",
+  "roles": [
+   "Support",
+   "Disabler",
+   "Initiator",
+   "Pusher",
+   "Durable"
+  ]
+ },
+ "155": {
+  "id": 155,
+  "name": "npc_dota_hero_largo",
+  "attack_type": "Melee",
+  "roles": [
+   "Durable",
+   "Disabler",
+   "Support"
+  ]
+ }
+}

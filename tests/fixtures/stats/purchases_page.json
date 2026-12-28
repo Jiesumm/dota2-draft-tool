@@ -1,0 +1,206 @@
+{
+"rows": [
+{
+"m": 9096552614,
+"h": 106,
+"r": 1,
+"w": 1,
+"s": 1795090212,
+"n": 18836,
+"b": "bottle:88,magic_stick:254,ward_sentry:255,bloodslinger:415,magic_wand:463,phase_boots:613,blade_mail:918,pers:1213,mage_slayer:1213,cyclone:1568,aghanims_shard:1696,dust:1808,ultimate_scepter:2007,ultimate_scepter_2:2124",
+"a": "0,84,100,-158,56,734,216,261,81,1370,1611,3242,3807,3664,2819,2922,3501,4169,5681,6261,6038,5238,4939,6629,5995,6759,9684,11200,11751,11628,14462,15227,17631,19709,19249,19724"
+},
+{
+"m": 9096552614,
+"h": 72,
+"r": 1,
+"w": 1,
+"s": 1795090212,
+"n": 19736,
+"b": "magic_stick:196,magic_wand:196,power_treads:349,specialists_array:751,claymore:841,lesser_crit:939,mithril_hammer:1172,black_king_bar:1307,demon_edge:1591,greater_crit:1615,dragon_lance:1814,hydras_breath:1891",
+"a": null
+},
+{
+"m": 9096552614,
+"h": 2,
+"r": 1,
+"w": 1,
+"s": 1795090212,
+"n": 12911,
+"b": "magic_stick:-89,bracer:139,vanguard:708,phase_boots:799,blink:1053,blade_mail:1472,consecrated_wraps:1662,dust:1730,pers:1753",
+"a": null
+},
+{
+"m": 9096552614,
+"h": 9,
+"r": 1,
+"w": 1,
+"s": 1795090212,
+"n": 13519,
+"b": "magic_stick:127,ward_sentry:206,bloodslinger:430,magic_wand:517,urn_of_shadows:604,infused_raindrop:639,essence_distiller:741,cyclone:1375,gem:1568,aghanims_shard:1753",
+"a": null
+},
+{
+"m": 9096552614,
+"h": 43,
+"r": 1,
+"w": 1,
+"s": 1795090212,
+"n": 13697,
+"b": "ward_sentry:-89,magic_stick:-89,magic_wand:464,urn_of_shadows:532,arcane_boots:608,glimmer_cape:1045,aghanims_shard:1294,cyclone:1625,ultimate_scepter:2043",
+"a": null
+},
+{
+"m": 9096552614,
+"h": 23,
+"r": 0,
+"w": 1,
+"s": 1795090212,
+"n": 14570,
+"b": "bracer:88,phase_boots:515,armlet:879,claymore:1008,lesser_crit:1148,invis_sword:1381,mithril_hammer:1741,black_king_bar:1911",
+"a": null
+},
+{
+"m": 9096552614,
+"h": 52,
+"r": 0,
+"w": 1,
+"s": 1795090212,
+"n": 12541,
+"b": "bottle:71,ward_sentry:316,arcane_boots:387,magic_stick:418,magic_wand:509,blink:805,cyclone:1178,dust:1196,veil_of_discord:1521,bloodstone:1814,soul_booster:1814",
+"a": null
+},
+{
+"m": 9096552614,
+"h": 68,
+"r": 0,
+"w": 1,
+"s": 1795090212,
+"n": 6613,
+"b": "magic_stick:-89,magic_wand:112,ward_sentry:437,tranquil_boots:471,bloodslinger:845,infused_raindrop:985,rod_of_atos:1434,aghanims_shard:1953",
+"a": null
+},
+{
+"m": 9096552614,
+"h": 30,
+"r": 0,
+"w": 1,
+"s": 1795090212,
+"n": 6432,
+"b": "magic_stick:-89,ward_sentry:-89,magic_wand:236,bloodslinger:703,dust:938,blink:1600,aghanims_shard:1721",
+"a": null
+},
+{
+"m": 9096552614,
+"h": 6,
+"r": 0,
+"w": 1,
+"s": 1795090212,
+"n": 12537,
+"b": "magic_stick:91,wraith_band:129,magic_wand:284,power_treads:417,yasha:778,ward_sentry:1011,manta:1076,mithril_hammer:1358,black_king_bar:1832",
+"a": null
+},
+{
+"m": 9096624308,
+"h": 32,
+"r": 1,
+"w": 0,
+"s": 1795093472,
+"n": 17164,
+"b": "urn_of_shadows:174,magic_stick:270,ward_sentry:409,orb_of_corrosion:606,power_treads:919,diffusal_blade:1130,dust:1237,magic_wand:1259,yasha:1669,manta:1781,eagle:2269,disperser:2269,mithril_hammer:2382,basher:2452",
+"a": "0,14,-399,-121,-1058,-1403,-1935,-2475,-2531,-3183,-3699,-4065,-5151,-5442,-4499,-3129,-4532,-4172,-3450,-3252,-4447,-6332,-8247,-5584,-5478,-6384,-8444,-9409,-6965,-7626,-8455,-9396,-11252,-14759,-14879,-17952,-21318,-20432,-21434,-22395,-26550,-35153,-35729"
+},
+{
+"m": 9096624308,
+"h": 102,
+"r": 1,
+"w": 0,
+"s": 1795093472,
+"n": 7708,
+"b": "ward_sentry:-89,magic_stick:-89,dust:441,arcane_boots:885,magic_wand:1162,aghanims_shard:1442,holy_locket:2061,ghost:2450",
+"a": null
+},
+{
+"m": 9096624308,
+"h": 57,
+"r": 1,
+"w": 0,
+"s": 1795093472,
+"n": 17707,
+"b": "magic_stick:138,bracer:327,phase_boots:471,soul_ring:527,echo_sabre:928,dragon_lance:1057,harpoon:1092,dust:1184,mithril_hammer:1299,basher:1451,black_king_bar:1919,abyssal_blade:2495",
+"a": null
+},
+{
+"m": 9096624308,
+"h": 12,
+"r": 1,
+"w": 0,
+"s": 1795093472,
+"n": 17119,
+"b": "dust:217,magic_stick:364,magic_wand:386,vladmir:575,ancient_janggo:832,power_treads:903,yasha:1263,ultimate_orb:1689,skadi:1957,ristuls_devotion:2239,aghanims_shard:2360",
+"a": null
+},
+{
+"m": 9096624308,
+"h": 40,
+"r": 1,
+"w": 0,
+"s": 1795093472,
+"n": 11137,
+"b": "ward_sentry:103,magic_stick:220,magic_wand:342,bloodslinger:538,infused_raindrop:762,tranquil_boots:918,force_staff:1098,dust:1240,rod_of_atos:1719,pers:2305,platemail:2305,lotus_orb:2448",
+"a": null
+},
+{
+"m": 9096624308,
+"h": 8,
+"r": 0,
+"w": 0,
+"s": 1795093472,
+"n": 30683,
+"b": "magic_stick:-89,pers:385,phase_boots:597,magic_wand:597,bfury:965,yasha:1192,manta:1455,ultimate_scepter:1808,mithril_hammer:1998,maelstrom:1998,hyperstone:2101,mjollnir:2106,blink:2164,ultimate_scepter_2:2355,ultimate_orb:2467",
+"a": null
+},
+{
+"m": 9096624308,
+"h": 2,
+"r": 0,
+"w": 0,
+"s": 1795093472,
+"n": 25482,
+"b": "vanguard:279,magic_stick:399,phase_boots:494,magic_wand:553,blade_mail:903,blink:1085,force_staff:1427,phylactery:1673,pers:1673,caduceus:1673,aghanims_shard:1789,soul_booster:1974,ghost:2029,crellas_crozier:2038,heart:2447,ring_of_tarrasque:2447,reaver:2447",
+"a": null
+},
+{
+"m": 9096624308,
+"h": 22,
+"r": 0,
+"w": 0,
+"s": 1795093472,
+"n": 17425,
+"b": "magic_stick:53,bloodslinger:423,ward_sentry:485,magic_wand:802,aghanims_shard:1053,ultimate_scepter:1860,power_treads:2203,yasha:2245,manta:2369,specialists_array:2459",
+"a": null
+},
+{
+"m": 9096624308,
+"h": 62,
+"r": 0,
+"w": 0,
+"s": 1795093472,
+"n": 9813,
+"b": "ward_sentry:37,magic_stick:230,tranquil_boots:302,infused_raindrop:531,dust:784,magic_wand:914,ancient_janggo:995,mithril_hammer:1861,black_king_bar:2228",
+"a": null
+},
+{
+"m": 9096624308,
+"h": 106,
+"r": 0,
+"w": 0,
+"s": 1795093472,
+"n": 27678,
+"b": "bottle:61,magic_stick:128,magic_wand:170,orb_of_corrosion:286,ward_sentry:337,phase_boots:420,dust:440,pers:783,mage_slayer:831,cyclone:1173,oblivion_staff:1304,witch_blade:1512,mystic_staff:1756,devastator:1764,aghanims_shard:1916,ultimate_scepter:2208,kaya:2329,yasha:2377,yasha_and_kaya:2408",
+"a": null
+}
+],
+"rowCount": 20,
+"err": null
+}

@@ -1,0 +1,263 @@
+{
+ "patch_number": "7.38",
+ "patch_name": "7.38",
+ "patch_timestamp": 1739865600,
+ "heroes": [
+  {
+   "hero_id": 10,
+   "subsections": [
+    {
+     "title": "Ebb",
+     "style": "hero_facet",
+     "facet": "morphling_agi",
+     "facet_icon": "agility",
+     "facet_color": "Green0",
+     "abilities": [
+      {
+       "ability_id": 5052,
+       "ability_notes": [
+        {
+         "indent_level": 1,
+         "note": "Now attacks all targets it goes through with 50% of Morphling's Attack Damage. Does not apply on-hit effects"
+        }
+       ]
+      },
+      {
+       "ability_id": 5053,
+       "ability_notes": [
+        {
+         "indent_level": 1,
+         "note": "No longer knocks back enemies (moved to base spell)"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Flow",
+     "style": "hero_facet ReworkedFacet",
+     "facet": "morphling_str",
+     "facet_icon": "strength",
+     "facet_color": "Red0",
+     "general_notes": [
+      {
+       "indent_level": 1,
+       "note": "No longer affects Morphling's Cooldowns"
+      },
+      {
+       "indent_level": 1,
+       "note": "Changes Morphling's Primary Attribute to Strength. Morphling gains +1% Spell Amp per 4 Agility. Spell Amplification effect is breakable",
+       "icon": "strength"
+      }
+     ],
+     "abilities": [
+      {
+       "ability_id": 5053,
+       "ability_notes": [
+        {
+         "indent_level": 1,
+         "note": "Stuns enemy target for 0.5-2.4s depending on Morphling's Strength. Has the same rules as a knockback effect ",
+         "info": "Maximum effect is reached when Morphling's Strength is 50% higher than his Agility"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "hero_notes": [
+    {
+     "indent_level": 1,
+     "note": "Removed Adaptive Strike (Strength) ability as it is merged with an Agility one",
+     "icon": "strength"
+    },
+    {
+     "indent_level": 1,
+     "note": "Accumulation: No longer grants +100% bonus stats from the Talent Tree's All Attribute bonus"
+    },
+    {
+     "indent_level": 1,
+     "note": "Accumulation: Now Talent Tree's All Attribute bonus provides an additional +3 to Morphling's primary attribute"
+    }
+   ],
+   "talent_notes": [
+    {
+     "indent_level": 1,
+     "note": "Level 10 Talent +250 Waveform Range replaced with +12s Morph Duration"
+    },
+    {
+     "indent_level": 1,
+     "note": "Level 15 Talent +15 Agility replaced with +75 Attack Range"
+    },
+    {
+     "indent_level": 1,
+     "note": "Level 15 Talent +16s Morph Duration replaced with +250 Waveform Range"
+    },
+    {
+     "indent_level": 1,
+     "note": "Level 20 Talent +1s Adaptive Strike Stun Duration replaced with +20 Agility"
+    },
+    {
+     "indent_level": 1,
+     "note": "Level 20 Talent +75% Waveform Attack Damage and Applies On Hit effects replaced with -3s Adaptive Strike Cooldown"
+    }
+   ],
+   "abilities": [
+    {
+     "ability_id": 5052,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "No longer attacks enemies by default"
+      }
+     ]
+    },
+    {
+     "ability_id": 5053,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "Merged both abilities into one"
+      },
+      {
+       "indent_level": 1,
+       "note": "Now knocks back enemies by default"
+      },
+      {
+       "indent_level": 2,
+       "note": "Distance is between 50-350 units, based on Morphling's Strength. Maximum effect is reached when Morphling's Strength is 50% higher than his Agility"
+      },
+      {
+       "indent_level": 1,
+       "note": "No longer stuns enemies by default"
+      },
+      {
+       "indent_level": 1,
+       "note": "Cooldown decreased from 19/16/13/10s to 17/14/11/8s"
+      },
+      {
+       "indent_level": 1,
+       "note": "Base damage rescaled from 55/65/75/85 to 25/50/75/100"
+      }
+     ]
+    },
+    {
+     "ability_id": 5055,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "Mana Cost rescaled from 5/10/15/20 to 10"
+      }
+     ]
+    },
+    {
+     "ability_id": 5056,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "Mana Cost rescaled from 5/10/15/20 to 10"
+      }
+     ]
+    },
+    {
+     "ability_id": 5057,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "Morphling now keeps his attributes while Morphed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hero_id": 27,
+   "subsections": [
+    {
+     "title": "Chicken Fingers",
+     "style": "hero_facet NewFacet",
+     "facet": "shadow_shaman_voodoo_hands",
+     "facet_icon": "chicken",
+     "facet_color": "Yellow1",
+     "general_notes": [
+      {
+       "indent_level": 1,
+       "note": "Grants Chicken Fingers ability"
+      }
+     ],
+     "abilities": [
+      {
+       "ability_id": 1544,
+       "ability_notes": [
+        {
+         "indent_level": 1,
+         "note": "Passive. Attacking an enemy hero transforms them into a chicken with 100 movement speed for 1s. Cooldown: 15s ",
+         "info": "Cannot be toggled or manually cast. All Hex upgrades, including Level 15 Hex Breaks Talent also affect Chicken Fingers"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "hero_notes": [
+    {
+     "indent_level": 1,
+     "note": "Removed Cluster Cluck Facet"
+    }
+   ],
+   "talent_notes": [
+    {
+     "indent_level": 1,
+     "note": "Level 25 Talent +20% Wards Attack Damage replaced with +1 Ward Attack Targets"
+    },
+    {
+     "indent_level": 1,
+     "note": "Level 25 Talent Ether Shock Damage decreased from +400 to +250"
+    }
+   ],
+   "abilities": [
+    {
+     "ability_id": 1250,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "Now upgraded with Aghanim's Shard",
+       "aghanims": "shard"
+      },
+      {
+       "indent_level": 2,
+       "note": "Increases damage reduction duration to 1.5s and adds a 0.1s invulnerability time before it. Upon triggering Fowl Play, 3 uncontrollable chicken illusions will spawn and try to confuse enemies. They exist for 3s and either stand still or run. Also allows Shadow Shaman to use items while transformed"
+      }
+     ]
+    },
+    {
+     "ability_id": 5080,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "No longer upgraded with Aghanim's Shard"
+      },
+      {
+       "indent_level": 1,
+       "note": "Now upgraded with Aghanim's Scepter",
+       "aghanims": "scepter"
+      },
+      {
+       "indent_level": 2,
+       "note": "Increases cast range from 450 to 600. Shackled units expel an Ether Shock every 0.9s that affects all enemies within 600 units for 100% of Ether Shock's damage value. Shackled units can't be damaged by this effect. Also allows it to be cast on both enemies and allies, including Serpent Wards. Allied units are not disabled and the shackle is broken if the ally travels further than 2000 units from Shadow Shaman"
+      }
+     ]
+    },
+    {
+     "ability_id": 5081,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "No longer upgraded with Aghanim's Scepter"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "success": true
+}

@@ -1,0 +1,82 @@
+{
+ "blink": {
+  "id": 1,
+  "dname": "Blink Dagger",
+  "cost": 2250
+ },
+ "javelin": {
+  "id": 7,
+  "dname": "Javelin",
+  "cost": 900
+ },
+ "quarterstaff": {
+  "id": 10,
+  "dname": "Quarterstaff",
+  "cost": 900
+ },
+ "recipe_bloodslinger": {
+  "id": 1941,
+  "dname": null,
+  "cost": 420
+ },
+ "bloodslinger": {
+  "id": 1942,
+  "dname": "Bloodslinger",
+  "cost": 925
+ },
+ "ward_observer": {
+  "id": 42,
+  "dname": "Observer Ward",
+  "cost": 0
+ },
+ "phase_boots": {
+  "id": 50,
+  "dname": "Phase Boots",
+  "cost": 1450
+ },
+ "skadi": {
+  "id": 160,
+  "dname": "Eye of Skadi",
+  "cost": 5900
+ },
+ "imp_claw": {
+  "id": 334,
+  "dname": "Imp Claw",
+  "cost": 0
+ },
+ "chipped_vest": {
+  "id": 565,
+  "dname": "Chipped Vest",
+  "cost": 0
+ },
+ "dagger_of_ristul": {
+  "id": 1077,
+  "dname": "Dagger of Ristul",
+  "cost": 0
+ },
+ "revenants_brooch": {
+  "id": 911,
+  "dname": "Revenant's Brooch",
+  "cost": 0
+ },
+ "duelist_gloves": {
+  "id": 2097,
+  "dname": "Duelist Gloves",
+  "cost": 0
+ },
+ "safety_bubble": {
+  "id": 1157,
+  "dname": "Safety Bubble",
+  "cost": 0
+ },
+ "horn_of_battle_greater": {
+  "id": 1951,
+  "dname": "Greater Horn of Battle",
+  "cost": 0
+ },
+ "conjurers_catalyst": {
+  "id": 1864,
+  "dname": "Conjurer's Catalyst",
+  "cost": 0
+ }
+}

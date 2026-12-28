@@ -1,0 +1,403 @@
+{
+ "patch_number": "7.40",
+ "patch_name": "7.40",
+ "patch_timestamp": 1765785600,
+ "general_notes": [
+  {
+   "title": "General Changes",
+   "generic": [
+    {
+     "indent_level": 1,
+     "note": "Talents no longer require a skill point to level"
+    },
+    {
+     "indent_level": 2,
+     "note": "Now talents are learned by using their own talent points available at levels 10, 15, 20, 25, 27, 28, 29, and 30"
+    },
+    {
+     "indent_level": 2,
+     "note": "This results in all +2 All Attributes bonuses skilled by level 22"
+    },
+    {
+     "indent_level": 1,
+     "note": "All Facets that used to have 6 All Attributes bonuses now have 7 bonuses again ",
+     "info": "Batrider's Arsonist, Magnus' Diminishing Return, Meepo's More Meepo, Monkey King's Simian Stride, Night Stalker's Voidbringer, and Silencer's Synaptic Split"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    },
+    {
+     "indent_level": 1,
+     "note": "Tier 4 Towers now have a Barracks Reinforcement buff. Each allied barracks that has not been destroyed provides +4 armor to both Tier 4 towers"
+    },
+    {
+     "indent_level": 2,
+     "note": "Bonus is for each individual building, totaling in +24 Armor for 6 Barracks"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    },
+    {
+     "indent_level": 1,
+     "note": "Assist Gold Formula Reworked"
+    },
+    {
+     "indent_level": 2,
+     "note": "OLD: 60 + ( ( VictimNetworth * 0.037 ) / NumHeroes )"
+    },
+    {
+     "indent_level": 2,
+     "note": "NEW: 15 + ( ( 50 + ( VictimNetworth * 0.037 ) ) / NumHeroes )"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    },
+    {
+     "indent_level": 1,
+     "note": "Melee Creep: Gold Bounty now increases by 1 per lane creep upgrade interval (every 7:30)"
+    },
+    {
+     "indent_level": 1,
+     "note": "Flagbearer Creep: Gold Bounty now increases by 1 per lane creep upgrade interval"
+    },
+    {
+     "indent_level": 1,
+     "note": "Flagbearer Creep: AoE Bounty Radius increased from 1200 to 1500"
+    },
+    {
+     "indent_level": 1,
+     "note": "Flagbearer Creep: When killed by a player controlled unit, the Flagbearer Creep always grants Bonus Bounty to the killer's hero regardless of the hero's proximity to the Flagbearer Creep"
+    },
+    {
+     "indent_level": 1,
+     "note": "Flagbearer Creep: Bonus Gold from killing Flagbearers is now classified as creep gold instead of ability gold ",
+     "info": "Has no gameplay effect, but makes a post game gold breakdown more accurate"
+    },
+    {
+     "indent_level": 1,
+     "note": "Flagbearer Creep: Inspiration Aura no longer affects heroes"
+    },
+    {
+     "indent_level": 1,
+     "note": "Flagbearer Creep: Inspiration Aura now also provides a magic resistance bonus to affected creeps starting with 0% and improving by 4% with every lane creep upgrade interval, up to a maximum of 15 upgrades"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    },
+    {
+     "indent_level": 1,
+     "note": "Courier respawn time decreased from (60s + 6s per Hero Level) to (45s + 5s per Hero Level)"
+    },
+    {
+     "indent_level": 1,
+     "note": "Courier no longer has a 15% movement speed penalty while carrying a Clarity, Enchanted Mango, Faerie Fire, Healing Salve, or Tango"
+    },
+    {
+     "indent_level": 1,
+     "note": "Flying Courier will now go to a more obscure shopping area within range of the Secret Shop when using Go To Secret Shop"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    },
+    {
+     "indent_level": 1,
+     "note": "All illusions now have 800 daytime vision and 400 nighttime vision"
+    }
+   ]
+  }
+ ],
+ "neutral_items": [
+  {
+   "ability_id": 2097,
+   "postfix_lines": 1,
+   "ability_notes": [
+    {
+     "indent_level": 1,
+     "note": "Returning as a Tier 1 Neutral Artifact"
+    },
+    {
+     "indent_level": 2,
+     "note": "Passive: Boldness. Provides 20 attack speed if there are any enemy heroes within 1200 units"
+    }
+   ]
+  }
+ ],
+ "heroes": [
+  {
+   "hero_id": 9,
+   "subsections": [
+    {
+     "title": "Starstruck",
+     "style": "hero_facet",
+     "facet": "mirana_starstruck",
+     "facet_icon": "no_vision",
+     "facet_color": "Blue1",
+     "abilities": [
+      {
+       "ability_id": 5051,
+       "ability_notes": [
+        {
+         "indent_level": 1,
+         "note": "Second Meteor Damage decreased from 100% to 70/80/90/100%"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "talent_notes": [
+    {
+     "indent_level": 1,
+     "note": "Level 20 Talent -20s Moonlight Shadow Cooldown replaced with +200 Starstorm Damage"
+    },
+    {
+     "indent_level": 1,
+     "note": "Level 25 Talent +250 Starstorm Damage replaced with -30s Moonlight Shadow Cooldown"
+    }
+   ],
+   "abilities": [
+    {
+     "ability_id": 5051,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "Second Meteor Damage increased from 60% to 70%"
+      }
+     ]
+    },
+    {
+     "ability_id": 1213,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "Cooldown decreased from 140/120/100s to 120/110/100s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hero_id": 1961,
+   "title": "<span class=\"New\">New Hero?</span>",
+   "hero_notes": [
+    {
+     "indent_level": 1,
+     "note": "Now counts as a Universal melee hero instead of a creep in the following cases"
+    },
+    {
+     "indent_level": 2,
+     "note": "Spirit Bear's attacks now count as melee hero attacks against:"
+    },
+    {
+     "indent_level": 3,
+     "note": "Roshan's Banner, Clinkz' Skeleton Archers, Lich's Ice Spire, Phoenix's Supernova, Pugna's Nether Ward, Templar Assassin's Psionic Traps, and Undying's Tombstone"
+    },
+    {
+     "indent_level": 4,
+     "note": "Spirit Bear already did hero damage to Shadow Shaman's Mass Serpent Wards, Couriers, Observer Wards and Sentry Wards",
+     "icon": "damage"
+    },
+    {
+     "indent_level": 2,
+     "note": "Spirit Bear can now be targeted or affected as a hero by the following abilities:"
+    },
+    {
+     "indent_level": 3,
+     "note": "Axe's Culling Blade, Bounty Hunter's Track, Earth Spirit's Petrify, Legion Commander's Duel, Lion's Finger of Death, Mars' Spear of Mars, Necrophos' Reaper's Scythe, Slark's Pounce, Terrorblade's Reflection, Terrorblade's Sunder (only if the Bear is not Debuff Immune), and Underlord's Atrophy Aura"
+    },
+    {
+     "indent_level": 2,
+     "note": "At the same time, Bounty Hunter will not steal Lone Druid's gold anymore by hitting Spirit Bear with Jinada or by using skills with Cutpurse facet on it"
+    },
+    {
+     "indent_level": 2,
+     "note": "Now can also break enemy Smoke of Deceit"
+    },
+    {
+     "indent_level": 2,
+     "note": "Spirit Bear's death will not provide charges for these spells:"
+    },
+    {
+     "indent_level": 3,
+     "note": "Charges for Urn of Shadows and its upgrades, Pudge's permanent Strength from Flesh Heap, Silencer's permanent Int from Brain Drain, Slark's permanent Agility from Essence Shift, and Storm Spirit's stacks for Galvanized",
+     "icon": "strength"
+    },
+    {
+     "indent_level": 4,
+     "note": "Temporary attribute losses from Silencer's, Slark's and other similar spells still work"
+    },
+    {
+     "indent_level": 1,
+     "note": "Can now capture Watchers and Outposts"
+    },
+    {
+     "indent_level": 1,
+     "note": "Now starts with a Town Portal Scroll on cooldown the first time it is summoned"
+    },
+    {
+     "indent_level": 1,
+     "note": "Spirit Bear now receives a copy of Lone Druid's Neutral Item. This copy has an independent cooldown"
+    },
+    {
+     "indent_level": 1,
+     "note": "Ability order has been changed"
+    },
+    {
+     "indent_level": 2,
+     "note": "OLD: Return, Demolish, Savage Roar, Entangling Claws, Fetch"
+    },
+    {
+     "indent_level": 2,
+     "note": "NEW: Demolish (innate, hidden), Return, Entangling Claws, Savage Roar, Spirit Link, Fetch"
+    },
+    {
+     "indent_level": 2,
+     "hide_dot": true,
+     "note": "<br>"
+    },
+    {
+     "indent_level": 1,
+     "note": "Base HP rescaled from 1100/1400/1700/2000 to 1500"
+    },
+    {
+     "indent_level": 1,
+     "note": "Base HP Regen decreased from 5/6/7/8 to 3"
+    },
+    {
+     "indent_level": 1,
+     "note": "Base Attack Time rescaled from 1.75/1.65/1.55/1.45s to 1.5s",
+     "icon": "attack_time"
+    },
+    {
+     "indent_level": 1,
+     "note": "Base Attack Speed increased from 100 to 110",
+     "icon": "attack_speed"
+    },
+    {
+     "indent_level": 1,
+     "note": "Base Armor decreased from 0/2/4/6 to 0",
+     "icon": "armor"
+    },
+    {
+     "indent_level": 1,
+     "note": "Base Movement Speed rescaled from 300/330/360/390 to 310",
+     "icon": "movement"
+    },
+    {
+     "indent_level": 1,
+     "note": "Base Magic Resistance increased from 0% to 25% ",
+     "info": "Demolish ability no longer passively grants 33% magic resistance"
+    },
+    {
+     "indent_level": 1,
+     "note": "Daytime Vision Range increased from 1400 to 1800"
+    },
+    {
+     "indent_level": 1,
+     "note": "No longer gains 100 health and 5 damage per level",
+     "icon": "damage"
+    },
+    {
+     "indent_level": 1,
+     "note": "Now gains 4.5 Strength, 4.5 Agility and 0.5 Intelligence per level",
+     "icon": "strength"
+    },
+    {
+     "indent_level": 2,
+     "note": "Still has no base attributes, so they are all zeroes at level 1"
+    },
+    {
+     "indent_level": 1,
+     "note": "The Spirit Bear now has a separate Talent Tree"
+    }
+   ],
+   "talent_notes": [
+    {
+     "indent_level": 1,
+     "note": "Level 10 Talents: +10% Magic Resistance OR +20 Movement Speed"
+    },
+    {
+     "indent_level": 1,
+     "note": "Level 15 Talents: +4 Armor OR Return Has No Cooldown and -0.5s Channel Time"
+    },
+    {
+     "indent_level": 1,
+     "note": "Level 20 Talents: +500 Health OR +30 Damage"
+    },
+    {
+     "indent_level": 1,
+     "note": "Level 25 Talents: +15% Damage to Entangled Units OR +20% Demolish Bonus Building Damage"
+    }
+   ],
+   "abilities": [
+    {
+     "ability_id": 1348,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "Ability is now Innate to Spirit Bear"
+      },
+      {
+       "indent_level": 1,
+       "note": "Bonus Building Damage rescaled from 10/20/30/40% to 30%"
+      },
+      {
+       "indent_level": 1,
+       "note": "No longer passively grants 33% magic resistance"
+      }
+     ]
+    },
+    {
+     "ability_id": 1343,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "Now considered a Teleport for the \"Teleport Requires Hold/Cancel to Stop\" option"
+      }
+     ]
+    },
+    {
+     "ability_id": 1344,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "Ability reworked"
+      },
+      {
+       "indent_level": 2,
+       "note": "Passive, pierces Debuff Immunity, levels up with Lone Druid's Entangle"
+      },
+      {
+       "indent_level": 2,
+       "note": "Allows Spirit Bear to Entangle enemies once they gain 5 stacks of this ability. Entangled enemies are unable to move for 1.2/1.6/2/2.4s and take 60/70/80/90 damage per second. Spirit Bear's attacks are permanently empowered, making it apply 1 stack with each attack on enemy heroes. Enemies are protected from gaining new stacks while they're already Entangled"
+      },
+      {
+       "indent_level": 3,
+       "note": "Stacks are applied only to heroes, creep heroes and Roshan"
+      }
+     ]
+    },
+    {
+     "ability_id": 1347,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "After fetching an enemy, Spirit Bear will now have an attack command issued towards the target"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "success": true
+}

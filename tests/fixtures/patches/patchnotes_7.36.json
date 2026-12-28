@@ -1,0 +1,256 @@
+{
+ "patch_number": "7.36",
+ "patch_name": "7.36",
+ "patch_timestamp": 1716361200,
+ "heroes": [
+  {
+   "hero_id": 2,
+   "subsections": [
+    {
+     "title": "Innate Ability",
+     "style": "innate",
+     "facet": null,
+     "facet_icon": "aghs",
+     "facet_color": "",
+     "general_notes": [
+      {
+       "indent_level": 1,
+       "note": "New Innate ability. Passive, can't be leveled up"
+      },
+      {
+       "indent_level": 1,
+       "note": "Whenever Axe kills an enemy, he gains +1 permanent armor. Kills with Culling Blade gives 2x that amount"
+      }
+     ]
+    },
+    {
+     "title": "NO FACET TITLE",
+     "style": "hero_facet",
+     "facet": "axe_one_man_army",
+     "facet_icon": "strength",
+     "facet_color": "Red0",
+     "general_notes": [
+      {
+       "indent_level": 1,
+       "note": "Increases Axe's Strength by 60% of his armor, as long as there are no allied heroes within a 600 radius of him. Effect lingers for 5s after the ally walks within range",
+       "icon": "strength"
+      }
+     ]
+    },
+    {
+     "title": "Call Out",
+     "style": "hero_facet",
+     "facet": "axe_call_out",
+     "facet_icon": "armor",
+     "facet_color": "Red2",
+     "abilities": [
+      {
+       "ability_id": 5007,
+       "ability_notes": [
+        {
+         "indent_level": 1,
+         "note": "Increases bonus armor by 5. Taunted enemies gain +45 attack speed for the duration"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "talent_notes": [
+    {
+     "indent_level": 1,
+     "note": "Level 20 Talent +1 Bonus Armor per Culling Blade Stack replaced with +12 Berserker's Call Armor"
+    }
+   ],
+   "abilities": [
+    {
+     "ability_id": 5007,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "Bonus Armor decreased from 16/19/22/25 to 14/16/18/20"
+      },
+      {
+       "indent_level": 1,
+       "note": "Aghanim's Scepter upgrade moved to Aghanim's Shard. Still applies Battle Hunger to all affected units, but doesn't reduce Cooldown anymore",
+       "aghanims": "scepter"
+      }
+     ]
+    },
+    {
+     "ability_id": 5008,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "Now applies immediately after applying and every 0.5s after ",
+       "info": "This provides one extra tick of half damage"
+      },
+      {
+       "indent_level": 1,
+       "note": "Aghanim's Scepter upgrade moved to Aghanim's Shard. No longer provides armor to Axe, but now makes multiple Battle Hunger debuffs stackable",
+       "aghanims": "scepter"
+      }
+     ]
+    },
+    {
+     "ability_id": 5009,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "Aghanim's Shard upgrade moved to Aghanim's Scepter. Damage Reduction per stack increased from 15% to 20%, Max stacks decreased from 6 to 5",
+       "aghanims": "scepter"
+      },
+      {
+       "indent_level": 1,
+       "note": "Aghanim's Scepter now also allows Counter Helix counter to decrease when Axe attacks ",
+       "info": "This effect doesn't work on illusions of Axe",
+       "aghanims": "scepter"
+      }
+     ]
+    },
+    {
+     "ability_id": 5010,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "Bonus armor on kills moved to Innate ability"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hero_id": 136,
+   "subsections": [
+    {
+     "title": "Innate Ability",
+     "style": "innate",
+     "facet": null,
+     "facet_icon": "aghs",
+     "facet_color": "",
+     "abilities": [
+      {
+       "ability_id": 1428,
+       "ability_notes": [
+        {
+         "indent_level": 1,
+         "note": "New Innate ability. Passive, can't be leveled up"
+        },
+        {
+         "indent_level": 1,
+         "note": "Permanently increases the level of all allied couriers by 3 and hero attacks to kill by 1 ",
+         "info": "It's 2 melee hero attacks, 3 ranged hero attacks and 9 creep/tower hits. Max courier level is still capped at 30"
+        },
+        {
+         "indent_level": 1,
+         "note": "This means Marci's team starts with flying couriers"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Sidekick",
+     "style": "hero_facet",
+     "facet": "marci_sidekick",
+     "facet_icon": "healing",
+     "facet_color": "Gray3",
+     "general_notes": [
+      {
+       "indent_level": 1,
+       "note": "Sidekick: Marci's third basic ability when the facet is picked"
+      },
+      {
+       "indent_level": 1,
+       "note": "Sidekick: Bonus Damage changed from flat 6/12/24/48 to 12/18/24/30% of base damage",
+       "icon": "damage"
+      }
+     ],
+     "talent_notes": [
+      {
+       "indent_level": 1,
+       "note": "Level 25 Talent +65 Sidekick Damage replaced with +20% Sidekick Damage"
+      }
+     ]
+    },
+    {
+     "title": "Bodyguard Facet",
+     "style": "hero_facet",
+     "facet": "marci_bodyguard",
+     "facet_icon": "ricochet",
+     "facet_color": "Blue1",
+     "talent_notes": [
+      {
+       "indent_level": 1,
+       "note": "Level 25 Talent +65 Sidekick Damage replaced with +20% Bodyguard Damage"
+      }
+     ],
+     "abilities": [
+      {
+       "ability_id": 1427,
+       "ability_notes": [
+        {
+         "indent_level": 1,
+         "note": "New Marci's third basic ability when the facet is picked"
+        },
+        {
+         "indent_level": 1,
+         "note": "Passively grants Marci 10/15/20/25% Lifesteal and increases her attack damage by 12/18/24/30% of her base damage"
+        },
+        {
+         "indent_level": 1,
+         "note": "Can be activated to protect the targeted allied hero. For 6s, whenever the ally attacks or is attacked by an enemy, Marci attacks that enemy if they are within her attack range + 125. The ally also gains 4/6/8/10 armor for the duration"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "talent_notes": [
+    {
+     "indent_level": 1,
+     "note": "Level 15 Talent Dispose Damage increased from +90 to +100"
+    },
+    {
+     "indent_level": 1,
+     "note": "Level 20 Talent Unleash Movement Speed decreased from +15% to +12%"
+    },
+    {
+     "indent_level": 1,
+     "note": "Level 25 Talent +350 Dispose Throw Distance replaced with Unleash Duration Extended by 6s on Kill ",
+     "info": "It doesn't need to be the killing blow as long as the Unleash debuff is on the enemy"
+    }
+   ],
+   "abilities": [
+    {
+     "ability_id": 8192,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "Mana Cost rescaled from 75/80/85/90 to 80"
+      }
+     ]
+    },
+    {
+     "ability_id": 8235,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "No longer has a minimum jump distance"
+      }
+     ]
+    },
+    {
+     "ability_id": 8198,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "Strikes per Fury rescaled from 4/5/6 to 5"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "success": true
+}

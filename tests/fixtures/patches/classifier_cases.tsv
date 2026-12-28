@@ -1,0 +1,60 @@
+expected	hard	source	line
+buff	0	7.42 item 60s->50s	Barrier cooldown decreased from 60s to 50s
+buff	0	7.42 item	Movement Speed bonus increased from +45 to +50
+buff	0	7.42 item	Recipe cost decreased from 775 to 600. Total cost decreased from 2275g to 2100g
+buff	0	7.42a ability	Mana Cost decreased from 120 to 110
+buff	0	7.42a ability	Damage increased from 60/120/180/240 to 80/140/200/260
+buff	0	7.42a ability	Bonus DPS per Stack increased from 6/8/10/12 to 9/10/11/12
+buff	0	7.42a hero	Base Strength increased from 20 to 21
+buff	0	7.40 ability	Cast point improved from 0.35s to 0.3s
+buff	1	7.42 item	Recipe cost increased from 600 to 1350. Total cost decreased from 6400g to 6250g
+buff	1	7.41 talent	Level 15 Talent Solar Guardian Cooldown Reduction increased from 15s to 20s
+buff	1	7.42 neutral	Pupate armor loss improved from 45% to 30%
+buff	1	7.42 ability	Explosion delay decreased from 2s to 1.5s
+buff	1	7.40 ability	Creep penalty decreased from 50% to 35%
+buff	1	7.40 ability	Illusion Damage Taken decreased from 350% to 275%
+buff	1	7.40 ability	Charge loss on death decreased from 3 to 2
+buff	1	7.42 neutral	Spellover damage threshold decreased from 200 to 150
+buff	1	7.40 ability	Illusions that are outside 1200 radius no longer have a damage penalty
+buff	1	7.41e ability	Toggling on/off no longer breaks invisibility
+buff	1	7.40 general	Roar of Retribution: Disarm debuff is no longer dispellable
+buff	1	7.42 item	Frost now pierces debuff immunity
+buff	1	7.42 item	Now also provides +25 Attack Range (Melee Only)
+nerf	0	7.42a item	All Attributes bonus decreased from +35 to +32
+nerf	0	7.42a hero	Agility gain decreased from 1.7 to 1.5
+nerf	0	7.42a ability	Duration decreased from 5/5.5/6s to 4.5/5/5.5s
+nerf	0	7.42a ability	Cooldown increased from 14/13/12/11s to 15/14/13/12s
+nerf	0	7.42a item	Sling Grenade Health Cost increased from 75 to 100
+nerf	0	7.42a hero	Base Intelligence reduced from 25 to 23
+nerf	0	7.41f item	Recipe cost increased from 900 to 1000. Total cost increased from 5100g to 5200g
+nerf	0	7.42 hero	Base attack time worsened from 1.8 to 1.9
+nerf	1	7.42a ability	Mana cost increased from 100 to 100/125/150
+nerf	1	7.40c talent	Level 15 Talent Whirling Death Stat Loss decreased from +2.5% to +2%
+nerf	1	7.42 talent	Level 15 Talent Shadow Walk Damage Taken Reduction decreased from 30% to 20%
+nerf	1	7.41f ability	Base Charge Restore Time increased from 6s to 7s
+nerf	1	7.41b ability	Intelligence required for 1 movement speed increased from 2.5 to 3
+nerf	1	7.41c neutral	Intelligence penalty increased from 6% to 9%
+nerf	1	7.40 item	No longer provides +300 Mana, +3 Mana Regen, or +250 Cast Range
+nerf	1	7.42a ability	Can now be dispelled
+nerf	1	7.42 item	Barrier is now dispellable
+nerf	1	7.42 item	Poison Attack now only triggers when attacking heroes
+nerf	1	7.41 ability	Now has a 20 mana cost
+nerf	1	7.42a ability	Experience penalty time increased from 5s to 10s
+neutral	0	7.42 item	Break renamed to Respite
+neutral	0	7.42 neutral	Tier changed from 3 to 2
+neutral	0	7.42 item	Recipe changed
+neutral	1	7.42 item	Recipe cost decreased from 1050 to 625. Total cost unchanged at 3725
+neutral	1	7.42a ability	Movement Slow rescaled from 15/30/45/60% to 20/30/40/50%
+neutral	1	7.41 ability	No longer levels with Reaper's Scythe
+neutral	1	7.41c hero (Valve wording error)	Damage at level 1 decreased from 46-50 to 48-52
+neutral	1	7.42 ability	Whoopsie Radius whoopsied from 250 to 300
+rework	0	7.41 ability	Ability reworked
+rework	0	7.42 talent	Level 10 Talent +75 Silence AoE replaced with +20 Damage
+rework	1	7.42 creep	Steal Weapon: Ability Reworked
+new	0	7.41 ability	New innate ability. Passive, improves with Enigma's level
+new	0	7.40 neutral	Returning as a Tier 2 Neutral Artifact
+new	1	7.42 creep	Added an Odobenus camp: New Medium camp for Dire
+removed	0	7.42 item	Item removed from the game
+removed	0	7.42 neutral	Item Cycled Out
+removed	0	7.41 hero	Removed Tip The Scales innate ability
+removed	1	7.42 creep	Large Warpine Raider camp removed

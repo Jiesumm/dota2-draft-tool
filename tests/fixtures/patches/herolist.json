@@ -1,0 +1,368 @@
+{
+ "result": {
+  "data": {
+   "heroes": [
+    {
+     "id": 1,
+     "name": "npc_dota_hero_antimage",
+     "name_loc": "Anti-Mage",
+     "name_english_loc": "Anti-Mage",
+     "primary_attr": 1,
+     "complexity": 1
+    },
+    {
+     "id": 2,
+     "name": "npc_dota_hero_axe",
+     "name_loc": "Axe",
+     "name_english_loc": "Axe",
+     "primary_attr": 0,
+     "complexity": 1
+    },
+    {
+     "id": 8,
+     "name": "npc_dota_hero_juggernaut",
+     "name_loc": "Juggernaut",
+     "name_english_loc": "Juggernaut",
+     "primary_attr": 1,
+     "complexity": 1
+    },
+    {
+     "id": 9,
+     "name": "npc_dota_hero_mirana",
+     "name_loc": "Mirana",
+     "name_english_loc": "Mirana",
+     "primary_attr": 1,
+     "complexity": 2
+    },
+    {
+     "id": 10,
+     "name": "npc_dota_hero_morphling",
+     "name_loc": "Morphling",
+     "name_english_loc": "Morphling",
+     "primary_attr": 1,
+     "complexity": 3
+    },
+    {
+     "id": 12,
+     "name": "npc_dota_hero_phantom_lancer",
+     "name_loc": "Phantom Lancer",
+     "name_english_loc": "Phantom Lancer",
+     "primary_attr": 1,
+     "complexity": 2
+    },
+    {
+     "id": 16,
+     "name": "npc_dota_hero_sand_king",
+     "name_loc": "Sand King",
+     "name_english_loc": "Sand King",
+     "primary_attr": 3,
+     "complexity": 2
+    },
+    {
+     "id": 18,
+     "name": "npc_dota_hero_sven",
+     "name_loc": "Sven",
+     "name_english_loc": "Sven",
+     "primary_attr": 0,
+     "complexity": 1
+    },
+    {
+     "id": 19,
+     "name": "npc_dota_hero_tiny",
+     "name_loc": "Tiny",
+     "name_english_loc": "Tiny",
+     "primary_attr": 0,
+     "complexity": 2
+    },
+    {
+     "id": 25,
+     "name": "npc_dota_hero_lina",
+     "name_loc": "Lina",
+     "name_english_loc": "Lina",
+     "primary_attr": 2,
+     "complexity": 1
+    },
+    {
+     "id": 27,
+     "name": "npc_dota_hero_shadow_shaman",
+     "name_loc": "Shadow Shaman",
+     "name_english_loc": "Shadow Shaman",
+     "primary_attr": 2,
+     "complexity": 1
+    },
+    {
+     "id": 32,
+     "name": "npc_dota_hero_riki",
+     "name_loc": "Riki",
+     "name_english_loc": "Riki",
+     "primary_attr": 1,
+     "complexity": 1
+    },
+    {
+     "id": 33,
+     "name": "npc_dota_hero_enigma",
+     "name_loc": "Enigma",
+     "name_english_loc": "Enigma",
+     "primary_attr": 3,
+     "complexity": 2
+    },
+    {
+     "id": 36,
+     "name": "npc_dota_hero_necrolyte",
+     "name_loc": "Necrophos",
+     "name_english_loc": "Necrophos",
+     "primary_attr": 2,
+     "complexity": 1
+    },
+    {
+     "id": 38,
+     "name": "npc_dota_hero_beastmaster",
+     "name_loc": "Beastmaster",
+     "name_english_loc": "Beastmaster",
+     "primary_attr": 3,
+     "complexity": 2
+    },
+    {
+     "id": 41,
+     "name": "npc_dota_hero_faceless_void",
+     "name_loc": "Faceless Void",
+     "name_english_loc": "Faceless Void",
+     "primary_attr": 1,
+     "complexity": 2
+    },
+    {
+     "id": 42,
+     "name": "npc_dota_hero_skeleton_king",
+     "name_loc": "Wraith King",
+     "name_english_loc": "Wraith King",
+     "primary_attr": 0,
+     "complexity": 1
+    },
+    {
+     "id": 44,
+     "name": "npc_dota_hero_phantom_assassin",
+     "name_loc": "Phantom Assassin",
+     "name_english_loc": "Phantom Assassin",
+     "primary_attr": 1,
+     "complexity": 1
+    },
+    {
+     "id": 50,
+     "name": "npc_dota_hero_dazzle",
+     "name_loc": "Dazzle",
+     "name_english_loc": "Dazzle",
+     "primary_attr": 3,
+     "complexity": 1
+    },
+    {
+     "id": 53,
+     "name": "npc_dota_hero_furion",
+     "name_loc": "Nature's Prophet",
+     "name_english_loc": "Nature's Prophet",
+     "primary_attr": 3,
+     "complexity": 2
+    },
+    {
+     "id": 57,
+     "name": "npc_dota_hero_omniknight",
+     "name_loc": "Omniknight",
+     "name_english_loc": "Omniknight",
+     "primary_attr": 0,
+     "complexity": 1
+    },
+    {
+     "id": 59,
+     "name": "npc_dota_hero_huskar",
+     "name_loc": "Huskar",
+     "name_english_loc": "Huskar",
+     "primary_attr": 0,
+     "complexity": 1
+    },
+    {
+     "id": 61,
+     "name": "npc_dota_hero_broodmother",
+     "name_loc": "Broodmother",
+     "name_english_loc": "Broodmother",
+     "primary_attr": 1,
+     "complexity": 2
+    },
+    {
+     "id": 72,
+     "name": "npc_dota_hero_gyrocopter",
+     "name_loc": "Gyrocopter",
+     "name_english_loc": "Gyrocopter",
+     "primary_attr": 1,
+     "complexity": 1
+    },
+    {
+     "id": 77,
+     "name": "npc_dota_hero_lycan",
+     "name_loc": "Lycan",
+     "name_english_loc": "Lycan",
+     "primary_attr": 0,
+     "complexity": 2
+    },
+    {
+     "id": 78,
+     "name": "npc_dota_hero_brewmaster",
+     "name_loc": "Brewmaster",
+     "name_english_loc": "Brewmaster",
+     "primary_attr": 3,
+     "complexity": 3
+    },
+    {
+     "id": 79,
+     "name": "npc_dota_hero_shadow_demon",
+     "name_loc": "Shadow Demon",
+     "name_english_loc": "Shadow Demon",
+     "primary_attr": 2,
+     "complexity": 2
+    },
+    {
+     "id": 80,
+     "name": "npc_dota_hero_lone_druid",
+     "name_loc": "Lone Druid",
+     "name_english_loc": "Lone Druid",
+     "primary_attr": 1,
+     "complexity": 3
+    },
+    {
+     "id": 81,
+     "name": "npc_dota_hero_chaos_knight",
+     "name_loc": "Chaos Knight",
+     "name_english_loc": "Chaos Knight",
+     "primary_attr": 0,
+     "complexity": 1
+    },
+    {
+     "id": 82,
+     "name": "npc_dota_hero_meepo",
+     "name_loc": "Meepo",
+     "name_english_loc": "Meepo",
+     "primary_attr": 3,
+     "complexity": 3
+    },
+    {
+     "id": 89,
+     "name": "npc_dota_hero_naga_siren",
+     "name_loc": "Naga Siren",
+     "name_english_loc": "Naga Siren",
+     "primary_attr": 1,
+     "complexity": 2
+    },
+    {
+     "id": 92,
+     "name": "npc_dota_hero_visage",
+     "name_loc": "Visage",
+     "name_english_loc": "Visage",
+     "primary_attr": 3,
+     "complexity": 3
+    },
+    {
+     "id": 94,
+     "name": "npc_dota_hero_medusa",
+     "name_loc": "Medusa",
+     "name_english_loc": "Medusa",
+     "primary_attr": 1,
+     "complexity": 1
+    },
+    {
+     "id": 95,
+     "name": "npc_dota_hero_troll_warlord",
+     "name_loc": "Troll Warlord",
+     "name_english_loc": "Troll Warlord",
+     "primary_attr": 1,
+     "complexity": 2
+    },
+    {
+     "id": 96,
+     "name": "npc_dota_hero_centaur",
+     "name_loc": "Centaur Warrunner",
+     "name_english_loc": "Centaur Warrunner",
+     "primary_attr": 0,
+     "complexity": 1
+    },
+    {
+     "id": 98,
+     "name": "npc_dota_hero_shredder",
+     "name_loc": "Timbersaw",
+     "name_english_loc": "Timbersaw",
+     "primary_attr": 0,
+     "complexity": 2
+    },
+    {
+     "id": 99,
+     "name": "npc_dota_hero_bristleback",
+     "name_loc": "Bristleback",
+     "name_english_loc": "Bristleback",
+     "primary_attr": 0,
+     "complexity": 1
+    },
+    {
+     "id": 102,
+     "name": "npc_dota_hero_abaddon",
+     "name_loc": "Abaddon",
+     "name_english_loc": "Abaddon",
+     "primary_attr": 3,
+     "complexity": 1
+    },
+    {
+     "id": 121,
+     "name": "npc_dota_hero_grimstroke",
+     "name_loc": "Grimstroke",
+     "name_english_loc": "Grimstroke",
+     "primary_attr": 2,
+     "complexity": 2
+    },
+    {
+     "id": 128,
+     "name": "npc_dota_hero_snapfire",
+     "name_loc": "Snapfire",
+     "name_english_loc": "Snapfire",
+     "primary_attr": 3,
+     "complexity": 1
+    },
+    {
+     "id": 136,
+     "name": "npc_dota_hero_marci",
+     "name_loc": "Marci",
+     "name_english_loc": "Marci",
+     "primary_attr": 3,
+     "complexity": 2
+    },
+    {
+     "id": 137,
+     "name": "npc_dota_hero_primal_beast",
+     "name_loc": "Primal Beast",
+     "name_english_loc": "Primal Beast",
+     "primary_attr": 0,
+     "complexity": 1
+    },
+    {
+     "id": 145,
+     "name": "npc_dota_hero_kez",
+     "name_loc": "Kez",
+     "name_english_loc": "Kez",
+     "primary_attr": 1,
+     "complexity": 3
+    },
+    {
+     "id": 155,
+     "name": "npc_dota_hero_largo",
+     "name_loc": "Largo",
+     "name_english_loc": "Largo",
+     "primary_attr": 0,
+     "complexity": 2
+    },
+    {
+     "id": 150,
+     "name": "npc_dota_hero_bex",
+     "name_loc": "Bex & Bogg",
+     "name_english_loc": "Bex & Bogg",
+     "primary_attr": 2,
+     "complexity": 2
+    }
+   ]
+  }
+ }
+}

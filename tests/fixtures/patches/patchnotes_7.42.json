@@ -1,0 +1,1025 @@
+{
+ "patch_number": "7.42",
+ "patch_name": "7.42",
+ "patch_timestamp": 1794988800,
+ "general_notes": [
+  {
+   "title": "Global Mechanics",
+   "generic": [
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<span class=\"Subtitle\">Hero Stats</span>"
+    },
+    {
+     "indent_level": 1,
+     "note": "Base hero Health increased from 120 to 200"
+    },
+    {
+     "indent_level": 1,
+     "note": "Health gained per point of Strength decreased from 22 to 20"
+    },
+    {
+     "indent_level": 1,
+     "note": "Magic Resistance gained per point of Intelligence increased from 0.1% to 0.125%",
+     "info": "8 intelligence for 1% magic resistance"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<span class=\"Subtitle\">Gold and Experience</span>"
+    },
+    {
+     "indent_level": 1,
+     "note": "Passive gold per minute no longer scales over game time",
+     "info": "Used to increase from 90 to 111 at 60:00. Now it's a constant 90 gold per minute"
+    },
+    {
+     "indent_level": 1,
+     "note": "Hero kill bounty rescaled",
+     "info": "OLD: 125 + (8 * VictimLevel) + KillstreakFactor<br>NEW: 100 + (10 * VictimLevel) + KillstreakFactor"
+    },
+    {
+     "indent_level": 1,
+     "note": "Buildings no longer have variable last hit bounties"
+    },
+    {
+     "indent_level": 1,
+     "note": "Building bounty decreased"
+    },
+    {
+     "indent_level": 2,
+     "note": "Tier 1 tower last hit gold decreased from 110-130 to 100"
+    },
+    {
+     "indent_level": 2,
+     "note": "Tier 1 tower gold per player decreased from 90 to 75"
+    },
+    {
+     "indent_level": 2,
+     "note": "Tier 2 tower last hit gold decreased from 130-150 to 125"
+    },
+    {
+     "indent_level": 2,
+     "note": "Tier 2 tower gold per player decreased from 110 to 100"
+    },
+    {
+     "indent_level": 2,
+     "note": "Tier 3 tower last hit gold decreased from 150-170 to 150"
+    },
+    {
+     "indent_level": 2,
+     "note": "Tier 4 tower last hit gold rescaled from 170-190 to 175"
+    },
+    {
+     "indent_level": 2,
+     "note": "Tier 4 tower gold per player increased from 145 to 150"
+    },
+    {
+     "indent_level": 2,
+     "note": "Barracks last hit gold rescaled from 90-135 to 100"
+    },
+    {
+     "indent_level": 2,
+     "note": "Melee Barracks gold per player decreased from 155 to 125"
+    },
+    {
+     "indent_level": 2,
+     "note": "Ranged Barracks gold per player increased from 90 to 100"
+    },
+    {
+     "indent_level": 1,
+     "note": "Roshan gold per player decreased from 135 to 125"
+    },
+    {
+     "indent_level": 1,
+     "note": "All heroes now passively receive 50 experience per minute after the starting horn",
+     "info": "Experience is gained even while dead"
+    },
+    {
+     "indent_level": 1,
+     "note": "Total amount of experience needed to reach level 30 increased from 64400 to 66600",
+     "info": "Level -- Old -- New -- Total Increase<br>2 -- 240 -- 250 -- 10<br>3 -- 400 -- 400 -- 10<br>4 -- 520 -- 550 -- 40<br>5 -- 600 -- 800 -- 240<br>6 -- 680 -- 850 -- 410<br>7 -- 760 -- 925 -- 575<br>8 -- 800 -- 1050 -- 825<br>9 -- 900 -- 1150 -- 1075<br>10 -- 1000 -- 1225 -- 1300<br>11 -- 1100 -- 1300 -- 1500<br>12 -- 1200 -- 1375 -- 1675<br>13 -- 1300 -- 1450 -- 1825<br>14 -- 1400 -- 1525 -- 1950<br>15 -- 1500 -- 1600 -- 2050<br>16 -- 1600 -- 1675 -- 2125<br>17 -- 1700 -- 1750 -- 2175<br>18 -- 1800 -- 1825 -- 2200<br>19 -- 1900 -- 1900 -- 2200<br>20 -- 2000 -- 2000 -- 2200<br>21 -- 2200 -- 2200 -- 2200<br>22 -- 2400 -- 2400 -- 2200<br>23 -- 2600 -- 2600 -- 2200<br>24 -- 2800 -- 2800 -- 2200<br>25 -- 3000 -- 3000 -- 2200<br>26 -- 4000 -- 4000 -- 2200<br>27 -- 5000 -- 5000 -- 2200<br>28 -- 6000 -- 6000 -- 2200<br>29 -- 7000 -- 7000 -- 2200<br>30 -- 8000 -- 8000 -- 2200<br><br>An easy way to approximate the xp needed per level is to use this formula: 0.000976484x^5 − 0.0159378x^4 − 0.247763x^3 + 1.81832x^2 + 132.642x + 147.113 where X is the current level of the hero"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<span class=\"Subtitle\">Pip Health</span>"
+    },
+    {
+     "indent_level": 1,
+     "note": "Standardized rules for units that take a fixed number of hits to destroy and unified the terminology"
+    },
+    {
+     "indent_level": 1,
+     "note": "All units are now able to damage units with health bar pips ",
+     "info": "* Couriers<br>* Observer Wards<br>* Sentry Wards<br>* Clinkz' Skeleton Archers<br>* Clockwerk's Power Cogs<br>* Grimstroke's Phantom's Embrace<br>* Gyrocopter's Homing Missile<br>* Juggernaut's Healing Ward<br>* Keeper of the Light's Will-O-Wisp<br>* Lich's Ice Spire<br>* Phoenix's Supernova<br>* Pugna's Nether Ward<br>* Radigull's Eggstremism<br>* Roshan's Banner<br>* Shadow Shaman's Mass Serpent Wards<br>* Shadow Shaman's Urnaconda<br>* Techies' M.A.D.<br>* Techies' Proximity Mines<br>* Templar Assassin's Psionic Trap<br>* Tidehunter's Dead in the Water<br>* Treant Protector's Eyes in the Forest<br>* Undying's Tombstone<br>* Undying's Tombstone Zombies<br>* Weaver's The Swarm<br>* Zeus' Nimbus"
+    },
+    {
+     "indent_level": 2,
+     "note": "Attacks from heroes, Roshan, towers, and the fountain deal 1 full pip per attack"
+    },
+    {
+     "indent_level": 2,
+     "note": "Attacks from illusions and creeps deal 1/4 pip per attack"
+    },
+    {
+     "indent_level": 1,
+     "note": "Some units have a Fragile debuff that causes them to take two pips of damage from melee heroes",
+     "info": "Courier, Templar Assassin's Psionic Trap, Zeus's Nimbus, and Roshan's Banner"
+    },
+    {
+     "indent_level": 2,
+     "note": "When playing as a melee hero, Fragile health bar pips have a visual indicator to show that your attacks will do two full pips each"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<span class=\"Subtitle\">Spell Mechanics</span>"
+    },
+    {
+     "indent_level": 1,
+     "note": "Leashes that do not expressly pierce debuff immunity (such as Slark's Pounce) will no longer prevent movement-based abilities from being executed"
+    },
+    {
+     "indent_level": 1,
+     "note": "Abilities that pierce debuff immunity no longer ignore the magic resistance provided by debuff immunity",
+     "info": "* Ancient Apparition: Ice Blast <br> * Batrider: Flaming Lasso <br> * Beastmaster: Primal Roar <br> * Clockwerk: Hookshot <br> * Dark Seer: Wall of Replica <br> * Dawnbreaker: Solar Guardian <br> * Dragon Knight: Elder Dragon Form (Corrosive Breath) <br> * Earth Spirit: Magnetize <br> * Elder Titan: Earth Splitter <br> * Faceless Void: Time Lock <br> * Huskar: Life Break <br> * Lifestealer: Infest <br> * Lone Druid: Entangle <br> * Magnus: Reverse Polarity <br> * Phoenix: Supernova <br> * Primal Beast: Pulverize <br> * Pudge: Dismember <br> * Shadow Demon: Demonic Purge <br> * Spirit Breaker: Nether Strike <br> * Treant Protector: Overgrowth <br> * Vengeful Spirit: Nether Swap <br> * Viper: Viper Strike <br> * Void Spirit: Astral Step <br> * Warlock: Chaotic Offering (Permanent Immolation)"
+    },
+    {
+     "indent_level": 1,
+     "note": "Spell Lifesteal from multiple copies of the same item now stack additively (e.g. two Voodoo Masks will provide +30%)",
+     "info": "Previously they did not stack at all"
+    },
+    {
+     "indent_level": 1,
+     "note": "Breakability rules of many innates updated"
+    },
+    {
+     "indent_level": 2,
+     "note": "Specifics for this changes can be found in the corresponding ability notes"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<span class=\"Subtitle\">Spell Power Reduction</span>"
+    },
+    {
+     "indent_level": 1,
+     "note": "Decreased most item contributions to ability scaling, including Spell Amplification, Area of Effect, and Cast Range"
+    },
+    {
+     "indent_level": 1,
+     "note": "Decreased damage of the majority of Magic and Pure damage spells"
+    },
+    {
+     "indent_level": 1,
+     "note": "Decreased duration of some long duration slows"
+    },
+    {
+     "indent_level": 1,
+     "note": "Specifics for any of these changes can be found in the corresponding ability or item notes"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<span class=\"Subtitle\">Item Potency</span>"
+    },
+    {
+     "indent_level": 1,
+     "note": "Attacks from heroes (and hero-like units, including illusions) now have an attribute called Item Potency"
+    },
+    {
+     "indent_level": 1,
+     "note": "Some properties of items that apply on-hit effects, like Desolator or Eye of Skadi, are now scaled by the attack’s Item Potency",
+     "info": "For example, the amount of armor reduced by Orb of Blight or the stun chance of Skull Basher"
+    },
+    {
+     "indent_level": 1,
+     "note": "The default Item Potency value for an attack is 100%"
+    },
+    {
+     "indent_level": 1,
+     "note": "When debuffs are applied from multiple sources, whichever source had the highest Item Potency will be used"
+    },
+    {
+     "indent_level": 2,
+     "note": "Examples"
+    },
+    {
+     "indent_level": 3,
+     "note": "Any hero attacking with a Tier 4 Evolved Enchantment has +20% Item Potency, so if they have a Desolator the attack would reduce armor by 7.2",
+     "info": "6 * 120%"
+    },
+    {
+     "indent_level": 3,
+     "note": "Attacks from Pangolier’s Swashbuckle now have 60% Item Potency, so if he has a Desolator the strikes would reduce armor by 3.6",
+     "info": "6 * 60%"
+    },
+    {
+     "indent_level": 1,
+     "note": "Illusions have a default Item Potency of 20% and can now apply most item on hit effects",
+     "info": "Excluding Skull Basher and a few other items. Specific details can be found in the associated item and ability changes"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    }
+   ]
+  },
+  {
+   "title": "Lane Creeps, Towers and Bases",
+   "generic": [
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<span class=\"Subtitle\">Creep Spawn Intervals</span>"
+    },
+    {
+     "indent_level": 1,
+     "note": "Number of melee creeps spawned no longer increases at 30:00"
+    },
+    {
+     "indent_level": 1,
+     "note": "Now makes Flagbearer creep spawn every wave after the 30:00 mark (instead of every other wave)"
+    },
+    {
+     "indent_level": 1,
+     "note": "Time at which 1 Ranged creep is added changed from 40:00 to 35:00"
+    },
+    {
+     "indent_level": 1,
+     "note": "Reworked Siege creep spawn count after the 30:00 mark"
+    },
+    {
+     "indent_level": 2,
+     "note": "OLD:"
+    },
+    {
+     "indent_level": 3,
+     "note": "0:00-29:59: Every 5 minutes, 1 siege creep spawns per wave"
+    },
+    {
+     "indent_level": 3,
+     "note": "30:00-59:59: Every 5 minutes, 2 siege creeps spawn per wave"
+    },
+    {
+     "indent_level": 3,
+     "note": "60:00+: Every 5 minutes, 3 siege creeps spawn per wave"
+    },
+    {
+     "indent_level": 2,
+     "note": "NEW:"
+    },
+    {
+     "indent_level": 3,
+     "note": "0:00-29:59: Every 5 minutes, 1 siege creep spawns per wave"
+    },
+    {
+     "indent_level": 3,
+     "note": "30:00-59:59: Every 2.5 minutes, 1 siege creep spawns per wave"
+    },
+    {
+     "indent_level": 3,
+     "note": "60:00+: Every 2.5 minutes, 2 siege creeps spawn per wave"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<span class=\"Subtitle\">Glyph of Fortification</span>"
+    },
+    {
+     "indent_level": 1,
+     "note": "No longer resets cooldown when specific buildings are destroyed"
+    },
+    {
+     "indent_level": 1,
+     "note": "Now has 2 charges with a 6 minute replenish time and a 7s cooldown between uses"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<span class=\"Subtitle\">Miscellaneous</span>"
+    },
+    {
+     "indent_level": 1,
+     "note": "Couriers now have fragile pip health",
+     "info": "As a part of the comprehensive Pip Health Standardization"
+    },
+    {
+     "indent_level": 1,
+     "note": "Lane creeps now move up to 25% slower if they are pulled out of lane",
+     "info": "Slow builds up over 10s"
+    },
+    {
+     "indent_level": 2,
+     "note": "Pulls near Tier 1 safelane towers don't count and apply no slow"
+    },
+    {
+     "indent_level": 1,
+     "note": "Siege creeps no longer switch aggro to the towers that attack heroes"
+    },
+    {
+     "indent_level": 1,
+     "note": "Fountain's True Sight radius increased from 1200 to 1800"
+    },
+    {
+     "indent_level": 1,
+     "note": "Dire fountain moved ~300 units closer to the Dire Ancient",
+     "info": "Now closer to the distance between Radiant fountain and Ancient"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    }
+   ]
+  },
+  {
+   "title": "Map Objectives",
+   "generic": [
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<span class=\"Subtitle\">Tormentor</span>"
+    },
+    {
+     "indent_level": 1,
+     "note": "Initial spawn time decreased from 20:00 to 15:00"
+    },
+    {
+     "indent_level": 1,
+     "note": "Unyielding Shield: Base barrier increased from 3000 to 4000"
+    },
+    {
+     "indent_level": 1,
+     "note": "Reflect: Base damage reflection decreased from 35% to 15% + 5% per Tormentor death, up to 30%",
+     "info": "Still grows over time"
+    },
+    {
+     "indent_level": 1,
+     "note": "Gold reward per player changed from 175 to 125 + 50 per Tormentor's death"
+    },
+    {
+     "indent_level": 1,
+     "note": "Now drops several items, similarly to Roshan"
+    },
+    {
+     "indent_level": 2,
+     "note": "Now always drops Greater Horn of Battle"
+    },
+    {
+     "indent_level": 3,
+     "note": "New consumable item that summons a wave of Mega creeps on each of your lanes"
+    },
+    {
+     "indent_level": 2,
+     "note": "Starting with the 2nd death, always drops Aghanim's Shard with the same automatic distribution mechanics as before",
+     "info": "If everyone on the killing team has an Aghanim’s Shard, a gold bounty is awarded instead"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<span class=\"Subtitle\">Roshan</span>"
+    },
+    {
+     "indent_level": 1,
+     "note": "Base respawn timer now decreases by 1 minute every time Roshan is defeated, to a minimum of 5 minutes"
+    },
+    {
+     "indent_level": 1,
+     "note": "Timer now visualizes the timer for the Aegis and who is carrying it"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<span class=\"Subtitle\">Miscellaneous</span>"
+    },
+    {
+     "indent_level": 1,
+     "note": "Outposts can now be captured while silenced"
+    },
+    {
+     "indent_level": 1,
+     "note": "Wisdom Shrine experience decreased from 200 + 300 per subsequent use to 200 + 200 per subsequent use"
+    },
+    {
+     "indent_level": 1,
+     "note": "Invisibility Rune now also provides Disguise buff, that provides True Sight protection as long as you're not near enemy heroes or buildings. This effect is enabled 2s after the rune activation"
+    },
+    {
+     "indent_level": 2,
+     "note": "This effect is similar to Smoke of Deceit, but doesn't provide bonus movement speed"
+    },
+    {
+     "indent_level": 1,
+     "note": "Illusions created by Illusion Rune now have 40% Item Potency"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "ability_id": -1,
+   "postfix_lines": 1,
+   "title": "Basic Items",
+   "is_general_note": true
+  },
+  {
+   "ability_id": 1951,
+   "postfix_lines": 1,
+   "title": "<span class=\"New\">New Item</span>",
+   "ability_notes": [
+    {
+     "indent_level": 2,
+     "note": "Dropped from Tormentor on every death"
+    },
+    {
+     "indent_level": 2,
+     "note": "Use: Grand Call to Arms. Summons a wave of mega creeps on each of your lanes. The number of creeps depends on the current creep amount in a wave, but always summons at least 1 siege unit and 1 flagbearer on each lane"
+    },
+    {
+     "indent_level": 2,
+     "note": "Global Cast Range. No Mana Cost. Cooldown: 30s"
+    },
+    {
+     "indent_level": 2,
+     "note": "Has 1 charge. Doesn't stack in inventory. Can be used from backpack"
+    }
+   ]
+  },
+  {
+   "ability_id": 10,
+   "postfix_lines": 2,
+   "title": "<span class=\"New\">Returning Item</span>",
+   "ability_notes": [
+    {
+     "indent_level": 2,
+     "note": "Costs 900g"
+    },
+    {
+     "indent_level": 2,
+     "note": "Provides +10 Damage and +10 Attack Speed"
+    }
+   ]
+  },
+  {
+   "ability_id": 7,
+   "postfix_lines": 1,
+   "ability_notes": [
+    {
+     "indent_level": 1,
+     "note": "Item removed from the game"
+    }
+   ]
+  },
+  {
+   "ability_id": 1942,
+   "postfix_lines": 1,
+   "title": "<span class=\"New\">New Item</span>",
+   "ability_notes": [
+    {
+     "indent_level": 2,
+     "note": "Requires Sage Mask (175), Mantle of Intelligence (140), Mantle of Intelligence (140), Blood Grenade (50), and a recipe (420). Total cost: 925g"
+    },
+    {
+     "indent_level": 2,
+     "note": "Provides +100 Health, +8 Intelligence and +1.25 Mana Regen"
+    },
+    {
+     "indent_level": 2,
+     "note": "Active: Sling Grenade. Launch a grenade at the target area. Enemies in the area will take 50 impact damage and get their movement speed slowed by 30%. The slow gradually decreases down to 15% over the 5s duration, dealing 15 magical damage per second to affected enemies. Radius: 300. Cast Range: 1200. Health Cost: 75. Cooldown: 30s"
+    },
+    {
+     "indent_level": 3,
+     "note": "Shares cooldown with Blood Grenade"
+    },
+    {
+     "indent_level": 3,
+     "note": "Compared to Blood Grenade:"
+    },
+    {
+     "indent_level": 4,
+     "note": "Cast range increased from 900 to 1200. Projectile speed increased from 1100 to 1400. Slow increased from 15% to 30% which returns to 15% over the duration"
+    }
+   ]
+  },
+  {
+   "ability_id": 50,
+   "postfix_lines": 1,
+   "ability_notes": [
+    {
+     "indent_level": 1,
+     "note": "Movement Speed bonus changed from +50 to +45/55 for Ranged/Melee Heroes"
+    },
+    {
+     "indent_level": 1,
+     "note": "Damage bonus changed from +18/12 for melee/ranged heroes to +15 for any wearer"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    }
+   ]
+  }
+ ],
+ "neutral_items": [
+  {
+   "ability_id": -1,
+   "postfix_lines": 2,
+   "title": "Global Changes",
+   "is_general_note": true,
+   "ability_notes": [
+    {
+     "indent_level": 1,
+     "note": "Number of item tiers decreased from 5 to 4"
+    },
+    {
+     "indent_level": 2,
+     "note": "Tier 1 - 0:00"
+    },
+    {
+     "indent_level": 2,
+     "note": "Tier 2 - 15:00"
+    },
+    {
+     "indent_level": 2,
+     "note": "Tier 3 - 30:00"
+    },
+    {
+     "indent_level": 2,
+     "note": "Tier 4 - 50:00"
+    },
+    {
+     "indent_level": 2,
+     "note": "Infinite Madstone - 65:00"
+    },
+    {
+     "indent_level": 1,
+     "note": "Madstone cost for Tier 4 items increased from 10 to 14"
+    },
+    {
+     "indent_level": 1,
+     "note": "Madstone cost increment for recrafting Tier 4 items decreased from 10 to 6"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    }
+   ]
+  },
+  {
+   "ability_id": -1,
+   "postfix_lines": 1,
+   "title": "Artifact Changes",
+   "is_general_note": true
+  },
+  {
+   "ability_id": 1077,
+   "postfix_lines": 1,
+   "ability_notes": [
+    {
+     "indent_level": 1,
+     "note": "Item Cycled Out"
+    }
+   ]
+  },
+  {
+   "ability_id": 334,
+   "postfix_lines": 1,
+   "title": "<span class=\"New\">Returning Tier 2 Artifact</span>",
+   "ability_notes": [
+    {
+     "indent_level": 2,
+     "note": "Passive: Critical Strike. Empowers your next attack, causing it to be a critical strike dealing 130% damage. Cooldown: 7s"
+    },
+    {
+     "indent_level": 3,
+     "note": "Dormant Curio increases critical strike damage to 169%"
+    }
+   ]
+  },
+  {
+   "ability_id": 911,
+   "postfix_lines": 1,
+   "title": "<span class=\"New\">Reworked into Tier 3 Artifact</span>",
+   "ability_notes": [
+    {
+     "indent_level": 2,
+     "note": "Passive: Ghastly Strike. Grants each attack a 15% chance to deal an additional 50% of the attack's damage as bonus magical damage. Counts as a critical strike and does not work against buildings."
+    },
+    {
+     "indent_level": 3,
+     "note": "Dormant Curio increases magical damage to 65%"
+    }
+   ]
+  },
+  {
+   "ability_id": 1864,
+   "postfix_lines": 1,
+   "ability_notes": [
+    {
+     "indent_level": 1,
+     "note": "Spellover damage threshold decreased from 200 to 150"
+    }
+   ]
+  }
+ ],
+ "neutral_creeps": [
+  {
+   "name": "#DOTA_Patch_7_42_General_changes_Title",
+   "localized_name": "General changes",
+   "is_general_note": true,
+   "neutral_creep_notes": [
+    {
+     "indent_level": 1,
+     "note": "Gold bounty no longer increases by 1 per cycle"
+    },
+    {
+     "indent_level": 1,
+     "note": "Now gold bounty upgrade alternates between +1 min gold bounty and +1 max bounty every cycle"
+    },
+    {
+     "indent_level": 1,
+     "note": "XP bounty upgrade decreased from 5 to 4 per cycle"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    },
+    {
+     "indent_level": 1,
+     "note": "Neutral creeps can now walk through both Radiant and Dire defender's gates"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    },
+    {
+     "indent_level": 1,
+     "note": "Each non-amphibian and non-ancient Neutral camp unit now has a \"home jungle\", meaning it will spawn only on its own side of the map"
+    },
+    {
+     "indent_level": 2,
+     "note": "Radiant Jungle"
+    },
+    {
+     "indent_level": 3,
+     "note": "Small camps: Kobold camp; Hill Troll Berserker and Kobold camp; Hill Troll camp"
+    },
+    {
+     "indent_level": 3,
+     "note": "Medium camps: Wolf camp; Ogre camp; Radigull camp (new!)"
+    },
+    {
+     "indent_level": 3,
+     "note": "Large camps: Centaur camp; Wildwing camp; Eimermole camp (new!)"
+    },
+    {
+     "indent_level": 2,
+     "note": "Dire Jungle"
+    },
+    {
+     "indent_level": 3,
+     "note": "Small camps: Vhoul camp; Ghost camp; Harpy camp"
+    },
+    {
+     "indent_level": 3,
+     "note": "Medium camps: Satyr camp; Golem camp; Odobenus camp (new!)"
+    },
+    {
+     "indent_level": 3,
+     "note": "Large camps: Large Satyr camp; Hellbear camp; Dark Troll camp"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    },
+    {
+     "indent_level": 1,
+     "note": "Medium Centaur camp removed"
+    },
+    {
+     "indent_level": 1,
+     "note": "Large Warpine Raider camp removed"
+    },
+    {
+     "indent_level": 1,
+     "note": "Ancient Thunderhide camp removed"
+    },
+    {
+     "indent_level": 1,
+     "note": "Satyr Banisher in Large Satyr camp replaced with the second Satyr Mindstealer"
+    },
+    {
+     "indent_level": 1,
+     "note": "Amount of Kobolds in Kobold camp decreased from 3 to 2"
+    },
+    {
+     "indent_level": 1,
+     "note": "Added a Radigull camp: New Medium camp for Radiant",
+     "info": "Each camp consists of 2 Radigulls"
+    },
+    {
+     "indent_level": 1,
+     "note": "Added an Odobenus camp: New Medium camp for Dire",
+     "info": "Each camp consists of 1 Odobenus Frostmage and 2 Odobenus Footmen"
+    },
+    {
+     "indent_level": 1,
+     "note": "Added an Eimermole camp: New Large camp for Radiant",
+     "info": "Each camp consists of 1 Eimermole Foreman and 1 Eimermole"
+    },
+    {
+     "indent_level": 1,
+     "note": "Added an Ancient Ogre Seal camp: New Ancient camp",
+     "info": " Each camp consists of 1 Ancient Ogre Seal and 2 Ancient Ogre Seal Pups"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    },
+    {
+     "indent_level": 1,
+     "note": "Updated neutral creep cast behavior to be less deterministic for most neutral creeps"
+    },
+    {
+     "indent_level": 1,
+     "note": "Satyr Tormenter, Ancient Black Dragon, Ancient Ice Shaman, Mud Golems, are now more likely to cast their active abilities"
+    },
+    {
+     "indent_level": 1,
+     "hide_dot": true,
+     "note": "<br>"
+    }
+   ]
+  },
+  {
+   "name": "npc_dota_neutral_kobold",
+   "localized_name": "Kobold",
+   "neutral_creep_notes": [
+    {
+     "indent_level": 1,
+     "note": "Health increased from 240 to 280"
+    },
+    {
+     "indent_level": 1,
+     "note": "Damage increased from 15-16 to 18-19"
+    },
+    {
+     "indent_level": 1,
+     "note": "Gold Bounty increased from 3-5 to 6-8"
+    },
+    {
+     "indent_level": 1,
+     "note": "XP Bounty increased from 14 to 18"
+    }
+   ]
+  },
+  {
+   "name": "npc_dota_neutral_radigull",
+   "localized_name": "Radigull",
+   "neutral_creep_notes": [
+    {
+     "indent_level": 1,
+     "note": "New Level 4 Ranged Creep",
+     "info": "800 Health<br>30-32 Damage<br>400 Mana<br>0 Armor<br>30% Magic Resistance<br>400 Attack Range<br>310 Movement Speed<br>34-36 Gold Bounty<br>62 XP Bounty"
+    },
+    {
+     "indent_level": 1,
+     "note": "Eggstremism: Active Ability"
+    },
+    {
+     "indent_level": 2,
+     "note": "Radigull places 2 eggs on both sides near the aggressor. Eggs explode 2s later, dealing 125/150/175/200 magical damage and silencing enemies caught in the 150 AoE. Eggs have 1 pip of health and can be destroyed to prevent the explosion. Silence Duration: 2s"
+    },
+    {
+     "indent_level": 2,
+     "note": "Cast Range: 400. Mana Cost: 75. Cooldown: 15s. Cast Point: 0.4s"
+    }
+   ]
+  }
+ ],
+ "heroes": [
+  {
+   "hero_id": 1,
+   "talent_notes": [
+    {
+     "indent_level": 1,
+     "note": "Level 10 Talent +200 Mana Void Radius replaced with +10% Mana Break Mana Burned As Damage"
+    },
+    {
+     "indent_level": 1,
+     "note": "Level 10 Talent +3 Health Regeneration replaced with +25% Counterspell Reflected Spell Debuff Duration"
+    },
+    {
+     "indent_level": 1,
+     "note": "Level 15 Talent +0.2 Mana Void Damage Multiplier replaced with +10% Counterspell Magic Resistance"
+    }
+   ]
+  },
+  {
+   "hero_id": 12,
+   "hero_notes": [
+    {
+     "indent_level": 1,
+     "note": "Agility gain decreased from 3.4 to 3.2",
+     "icon": "agility"
+    }
+   ],
+   "talent_notes": [
+    {
+     "indent_level": 1,
+     "note": "Level 10 Talent +3% Juxtapose Illusion Trigger Chance replaced with +125 Doppelganger Cast Range"
+    },
+    {
+     "indent_level": 1,
+     "note": "Level 15 Talent +125 Doppelganger Cast Range replaced with +4% Juxtapose Illusion Trigger Chance"
+    },
+    {
+     "indent_level": 1,
+     "note": "Level 15 Talent 50% Illusion Spirit Lance Damage replaced with +80 Spirit Lance Damage"
+    },
+    {
+     "indent_level": 1,
+     "note": "Level 20 Talent +100 Spirit Lance Damage replaced with 40% Illusion Spirit Lance Damage"
+    },
+    {
+     "indent_level": 1,
+     "note": "Level 25 Talent Doppelganger Cooldown Reduction decreased from 4s to 3s"
+    }
+   ],
+   "abilities": [
+    {
+     "ability_id": 1221,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "Aghanim's Scepter bonus max rush distance decreased from 575 to 525",
+       "info": "From 1175/1250/1325/1400 to 1125/1200/1275/1350",
+       "aghanims": "scepter"
+      }
+     ]
+    },
+    {
+     "ability_id": 5067,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "Illusion duration on illusions created from Phantom Lancer decreased from 8s to 7s"
+      },
+      {
+       "indent_level": 1,
+       "note": "Aghanim's Shard Cooldown increased from 18s to 20s",
+       "aghanims": "shard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hero_id": 19,
+   "hero_notes": [
+    {
+     "indent_level": 1,
+     "note": "Base Intelligence increased from 17 to 19",
+     "icon": "intelligence"
+    }
+   ],
+   "talent_notes": [
+    {
+     "indent_level": 1,
+     "note": "Level 10 Talent Tree Grab Attacks increased from +2 to +3"
+    },
+    {
+     "indent_level": 1,
+     "note": "Level 10 Talent +150 Avalanche Cast Range also increases the Avalanche projectile speed by 250"
+    }
+   ],
+   "abilities": [
+    {
+     "ability_id": 5106,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "Projectile speed increased from 1200 to 1500"
+      }
+     ]
+    },
+    {
+     "ability_id": 5108,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "Cast Range increased from 200 to 275"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hero_id": 1961,
+   "hero_notes": [
+    {
+     "indent_level": 1,
+     "note": "Aghanim's Scepter Disarm Range bonus changed from Global to +200 (from 1100 to 1300)",
+     "aghanims": "scepter"
+    }
+   ],
+   "abilities": [
+    {
+     "ability_id": 1888,
+     "ability_notes": [
+      {
+       "indent_level": 1,
+       "note": "New ability granted with Aghanim's Scepter",
+       "aghanims": "scepter"
+      },
+      {
+       "indent_level": 2,
+       "note": "Has both Passive and Active components"
+      },
+      {
+       "indent_level": 2,
+       "note": "Passive. Not breakable"
+      },
+      {
+       "indent_level": 2,
+       "note": "If Lone Druid were to die within the leash range of the Spirit Bear, he is not killed. His spirit is stored with the Spirit Bear until the druid is summoned with an active cast of this ability. Killing the Spirit Bear while it keeps Lone Druid's spirit will kill the druid as well"
+      },
+      {
+       "indent_level": 2,
+       "note": "Active. No target. Active 0.5s after Lone Druid's 'death'"
+      },
+      {
+       "indent_level": 2,
+       "note": "Mana Cost: 100. Cooldown: 120s. Cast point: 0.5s"
+      },
+      {
+       "indent_level": 2,
+       "note": "Summons Lone Druid at Spirit Bear's current position with full health and mana"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "success": true
+}

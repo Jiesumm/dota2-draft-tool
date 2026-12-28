@@ -1,0 +1,61 @@
+# Dota 2 draft tool
+
+Shows which items to buy for your hero in a draft, and everything the current patch changed.
+Runs on your own computer. Needs Python 3.13 and an internet connection, nothing else.
+
+```powershell
+python app.py
+```
+
+Run it in this folder. It opens http://127.0.0.1:8742/ in your browser. The first start downloads
+the match data, so the item list takes a few minutes to appear. Press Ctrl+C in the console to stop it.
+
+## How to read the item list
+
+- **Win effect:** how much more often pro teams won after buying the item than their gold lead at
+  that minute predicted, in percentage points, with a 95% interval. It sets the order. If the
+  interval includes zero, the item may be no better than average.
+- **Bought more often:** what pros do against these enemies compared with normal. It is a sign of
+  what fits, not proof that it wins more.
+- **Pros buy most:** the most common item of that stage, in case you prefer the safe choice.
+- **Reasons:** which enemy ability the item answers. These are written by hand, not measured.
+- **Win chance before items:** from ranked games. With a STRATZ token it follows the rank you pick
+  and covers up to four weeks of the current patch. Without one it covers all ranks for about a day.
+- **Your rank:** how often and when players at the rank you pick buy the item (needs a STRATZ token).
+
+## Numbers for your own rank
+
+These come from STRATZ and need a free token:
+
+1. Open https://stratz.com/api and log in with Steam.
+2. Copy your token from "My Tokens".
+3. Paste it into a text file called `stratz_token.txt`, next to `app.py`, and save. Git ignores
+   this file, so it is never uploaded.
+
+`python -m dota.stratz` checks it. The token is a password: do not share the file. The tool sends
+it to STRATZ only. A token lasts about a year; after that, copy a new one.
+
+## Limits
+
+- The item order comes from pro matches. Ranked win rates per item are shown in the details only:
+  without gold leads they cannot be corrected for teams that were already ahead, and a test on pro
+  matches showed errors of 2 to 4 points while real differences are about 1.
+- STRATZ does not count Bottle, Aghanim's Shard, Ghost Scepter, Essence Distiller, Consecrated
+  Wraps, wards, dust and gems reliably, so those have no ranked numbers.
+- There is no win rate per item against one enemy: about 9 games each is far too few.
+- Most differences between good items are small, often below 1 point.
+- Buff and nerf labels marked "best guess" can be wrong.
+
+## Staying current
+
+While it runs, the tool looks for a new patch every 30 minutes and rebuilds the match data once a
+day or after a new patch. "Refresh data" does it at once. After a new major patch, the reasons in
+`dota/data/` need a check by hand; the page says so until `REASONS_PATCH` in `dota/recommend.py`
+is raised.
+
+Data: Valve's patch notes, OpenDota and, with a token, STRATZ. Nothing about you is sent, apart from
+the token to STRATZ.
+
+## For developers
+
+`DESIGN.md` describes the modules and the API. Run the tests with `python -m unittest`.

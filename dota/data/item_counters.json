@@ -1,0 +1,5263 @@
+{
+ "dust": {
+  "id": 40,
+  "name": "Dust of Appearance",
+  "cost": 80,
+  "category": "consumable",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "invisibility",
+    "weight": 3,
+    "reason": "Reveals and slows invisible heroes within 1050 range for 12 seconds."
+   }
+  ],
+  "synergy": [],
+  "notes": []
+ },
+ "ward_sentry": {
+  "id": 43,
+  "name": "Sentry Ward",
+  "cost": 50,
+  "category": "consumable",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "invisibility",
+    "weight": 3,
+    "reason": "Grants True Sight in a 1050 radius for 7 minutes, revealing invisible units and wards."
+   }
+  ],
+  "synergy": [],
+  "notes": []
+ },
+ "ward_observer": {
+  "id": 42,
+  "name": "Observer Ward",
+  "cost": 0,
+  "category": "consumable",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "long_range_initiation",
+    "weight": 1,
+    "reason": "Gives 1600 range vision for 6 minutes so you can see an initiator coming."
+   },
+   {
+    "tag": "global_presence",
+    "weight": 1,
+    "reason": "Shows who is missing from the map before a cross-map gank lands."
+   }
+  ],
+  "synergy": [],
+  "notes": []
+ },
+ "smoke_of_deceit": {
+  "id": 188,
+  "name": "Smoke of Deceit",
+  "cost": 50,
+  "category": "consumable",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [],
+  "synergy": [
+   {
+    "tag": "blink_initiator",
+    "weight": 2,
+    "applies_to": "either",
+    "reason": "Hides the whole team and adds 25% movement speed, so a close-range initiator can get in range unseen."
+   },
+   {
+    "tag": "long_range_initiation",
+    "weight": 1,
+    "applies_to": "either",
+    "reason": "Hides the approach before a long-range opener."
+   }
+  ],
+  "notes": []
+ },
+ "gem": {
+  "id": 30,
+  "name": "Gem of True Sight",
+  "cost": 900,
+  "category": "consumable",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "invisibility",
+    "weight": 3,
+    "reason": "Shows invisible units and wards to your team within 900 range of the carrier, but it drops on death."
+   }
+  ],
+  "synergy": [],
+  "notes": []
+ },
+ "infused_raindrop": {
+  "id": 265,
+  "name": "Infused Raindrops",
+  "cost": 225,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "magic_burst",
+    "weight": 2,
+    "reason": "Blocks 120 magic damage from each hit above 75, for 6 charges."
+   }
+  ],
+  "synergy": [],
+  "notes": []
+ },
+ "magic_stick": {
+  "id": 34,
+  "name": "Magic Stick",
+  "cost": 200,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "magic_sustained",
+    "weight": 1,
+    "reason": "Gains a charge whenever a visible enemy within 1200 range casts, then restores 15 health and mana per charge."
+   }
+  ],
+  "synergy": [],
+  "notes": []
+ },
+ "magic_wand": {
+  "id": 36,
+  "name": "Magic Wand",
+  "cost": 460,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "magic_sustained",
+    "weight": 2,
+    "reason": "Gains a charge from each nearby enemy cast and restores 15 health and mana per charge, up to 20 charges."
+   },
+   {
+    "tag": "magic_burst",
+    "weight": 1,
+    "reason": "Gives an instant heal of up to 300 health at full charges."
+   },
+   {
+    "tag": "mana_burn",
+    "weight": 1,
+    "reason": "Restores 15 mana per charge after your mana is drained."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "mana_dependent",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Gives a cheap burst of mana for one more spell."
+   }
+  ],
+  "notes": []
+ },
+ "bracer": {
+  "id": 73,
+  "name": "Bracer",
+  "cost": 505,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "magic_burst",
+    "weight": 1,
+    "reason": "Adds 50 health plus 5 Strength for early survival."
+   },
+   {
+    "tag": "physical_dps",
+    "weight": 1,
+    "reason": "Adds cheap health and 0.75 health regeneration for the lane."
+   }
+  ],
+  "synergy": [],
+  "notes": []
+ },
+ "wraith_band": {
+  "id": 75,
+  "name": "Wraith Band",
+  "cost": 505,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 5 Agility, 10 attack speed and 1.75 armor cheaply."
+   }
+  ],
+  "notes": []
+ },
+ "null_talisman": {
+  "id": 77,
+  "name": "Null Talisman",
+  "cost": 505,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [
+   59
+  ],
+  "answers": [],
+  "synergy": [
+   {
+    "tag": "mana_dependent",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 60 mana and 1 mana regeneration cheaply."
+   }
+  ],
+  "notes": []
+ },
+ "bottle": {
+  "id": 41,
+  "name": "Bottle",
+  "cost": 675,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [],
+  "synergy": [
+   {
+    "tag": "mana_dependent",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Restores 110 health and 60 mana per charge and stores runes."
+   }
+  ],
+  "notes": []
+ },
+ "blood_grenade": {
+  "id": 1123,
+  "name": "Blood Grenade",
+  "cost": 50,
+  "category": "consumable",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "squishy",
+    "weight": 1,
+    "reason": "Deals 50 damage plus 15 per second and slows, which helps finish fragile lane heroes."
+   }
+  ],
+  "synergy": [],
+  "notes": []
+ },
+ "bloodslinger": {
+  "id": 1942,
+  "name": "Bloodslinger",
+  "cost": 925,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support"
+   ],
+   "attributes": [
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "squishy",
+    "weight": 1,
+    "reason": "Throws a grenade from 1200 range that deals 50 damage plus 15 per second and slows by up to 30%."
+   },
+   {
+    "tag": "high_mobility",
+    "weight": 1,
+    "reason": "Its slow lasts 5 seconds, although it does not stop blinks."
+   }
+  ],
+  "synergy": [],
+  "notes": []
+ },
+ "soul_ring": {
+  "id": 178,
+  "name": "Soul Ring",
+  "cost": 805,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "str",
+    "agi",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [
+   59
+  ],
+  "answers": [],
+  "synergy": [
+   {
+    "tag": "mana_dependent",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Trades health for 170 temporary mana every 30 seconds."
+   }
+  ],
+  "notes": []
+ },
+ "orb_of_corrosion": {
+  "id": 569,
+  "name": "Orb of Corrosion",
+  "cost": 880,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "heavy_healing",
+    "weight": 2,
+    "reason": "Attacks cut the target's health restoration by 18% for a low price."
+   },
+   {
+    "tag": "high_mobility",
+    "weight": 1,
+    "reason": "Attacks slow by 16% against ranged and 8% against melee targets."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Attacks remove 2 armor and slow the target."
+   }
+  ],
+  "notes": []
+ },
+ "falcon_blade": {
+  "id": 596,
+  "name": "Falcon Blade",
+  "cost": 1125,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [],
+  "synergy": [
+   {
+    "tag": "mana_dependent",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Adds 1.8 mana regeneration and 200 health to an attacking core."
+   },
+   {
+    "tag": "physical_dps",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Adds 14 damage and 200 health cheaply."
+   }
+  ],
+  "notes": []
+ },
+ "aghanims_shard": {
+  "id": 609,
+  "name": "Aghanim's Shard",
+  "cost": 1400,
+  "category": "core",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [],
+  "synergy": [
+   {
+    "tag": "aoe_ultimate",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Upgrades an ability or adds a new one, so its value depends on the hero."
+   }
+  ],
+  "notes": [
+   "Judge per hero from the shard text and win-rate data, not from these tags."
+  ]
+ },
+ "power_treads": {
+  "id": 63,
+  "name": "Power Treads",
+  "cost": 1400,
+  "category": "boots",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 25 attack speed and 10 to a chosen attribute."
+   },
+   {
+    "tag": "mana_dependent",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Switching to Intelligence before casting stretches a small mana pool."
+   }
+  ],
+  "notes": []
+ },
+ "phase_boots": {
+  "id": 50,
+  "name": "Phase Boots",
+  "cost": 1450,
+  "category": "boots",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "str",
+    "agi",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "slow",
+    "weight": 1,
+    "reason": "Phase adds 20% movement speed on melee heroes for 3 seconds to chase through slows."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 15 damage and 4 armor and lets you run through units."
+   }
+  ],
+  "notes": []
+ },
+ "berserkers_sabatons": {
+  "id": 1953,
+  "name": "Sabatons of Mordiggian",
+  "cost": 5950,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "str",
+    "agi",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "slow",
+    "weight": 2,
+    "reason": "While toggled it gives up to 40% slow resistance, falling as your health falls."
+   },
+   {
+    "tag": "physical_dps",
+    "weight": 1,
+    "reason": "Adds 10 armor, plus 5 more while toggled."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "The toggle adds 40 damage and 30 Strength on top of 40 base damage, but drains 45 health per second."
+   },
+   {
+    "tag": "heavy_healing",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Strong lifesteal or regeneration offsets the 45 health per second drain."
+   }
+  ],
+  "notes": []
+ },
+ "tranquil_boots": {
+  "id": 214,
+  "name": "Tranquil Boots",
+  "cost": 900,
+  "category": "boots",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [],
+  "synergy": [
+   {
+    "tag": "squishy",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Gives 14 health regeneration out of combat for a cheap price."
+   },
+   {
+    "tag": "blink_initiator",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Gives 65 movement speed for roaming until you are hit."
+   }
+  ],
+  "notes": []
+ },
+ "arcane_boots": {
+  "id": 180,
+  "name": "Arcane Boots",
+  "cost": 1500,
+  "category": "boots",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support",
+    "core"
+   ],
+   "attributes": [
+    "int",
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [
+   59
+  ],
+  "answers": [
+   {
+    "tag": "mana_burn",
+    "weight": 2,
+    "reason": "Restores 150 mana to all nearby allies after it is burned."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "mana_dependent",
+    "weight": 3,
+    "applies_to": "either",
+    "reason": "Restores 150 mana to nearby allies on use and gives a mana aura."
+   }
+  ],
+  "notes": []
+ },
+ "travel_boots": {
+  "id": 48,
+  "name": "Boots of Travel",
+  "cost": 2500,
+  "category": "boots",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "global_presence",
+    "weight": 2,
+    "reason": "Lets you teleport to allied units on a 40 second cooldown to answer fights across the map."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "illusions",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Helps you split push and rejoin fights while illusions push lanes."
+   }
+  ],
+  "notes": []
+ },
+ "travel_boots_2": {
+  "id": 220,
+  "name": "Boots of Travel 2",
+  "cost": 4500,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "global_presence",
+    "weight": 2,
+    "reason": "Lets you teleport to allied heroes with a 2 second channel to answer fights across the map."
+   }
+  ],
+  "synergy": [],
+  "notes": []
+ },
+ "guardian_greaves": {
+  "id": 231,
+  "name": "Guardian Greaves",
+  "cost": 4350,
+  "category": "support",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support",
+    "core"
+   ],
+   "attributes": [
+    "str",
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "silence",
+    "weight": 3,
+    "reason": "Mend removes most negative effects from the caster and can be used while silenced."
+   },
+   {
+    "tag": "dispellable_debuffs",
+    "weight": 2,
+    "reason": "Mend applies a basic dispel to the caster only."
+   },
+   {
+    "tag": "root",
+    "weight": 2,
+    "reason": "Mend dispels basic roots from the caster."
+   },
+   {
+    "tag": "magic_sustained",
+    "weight": 2,
+    "reason": "Restores 325 health to nearby allies during long fights."
+   },
+   {
+    "tag": "mana_burn",
+    "weight": 2,
+    "reason": "Restores 200 mana to nearby allies."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "summons",
+    "weight": 1,
+    "applies_to": "either",
+    "reason": "Its heal and auras also affect nearby allied units."
+   }
+  ],
+  "notes": []
+ },
+ "boots_of_bearing": {
+  "id": 931,
+  "name": "Boots of Bearing",
+  "cost": 4225,
+  "category": "support",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "slow",
+    "weight": 3,
+    "reason": "Makes nearby allies immune to slows for 1.5 seconds and speeds them up by 15%."
+   },
+   {
+    "tag": "physical_dps",
+    "weight": 1,
+    "reason": "Its burst of movement speed helps allies disengage from or kite attackers."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "applies_to": "ally",
+    "reason": "Gives nearby allies 50 attack speed for 6 seconds."
+   },
+   {
+    "tag": "blink_initiator",
+    "weight": 1,
+    "applies_to": "either",
+    "reason": "Speeds up the whole team to follow an initiation."
+   }
+  ],
+  "notes": []
+ },
+ "ancient_janggo": {
+  "id": 185,
+  "name": "Drum of Endurance",
+  "cost": 1625,
+  "category": "support",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support"
+   ],
+   "attributes": [
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "slow",
+    "weight": 1,
+    "reason": "Gives nearby allies 13% movement speed for 6 seconds."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "applies_to": "ally",
+    "reason": "Gives nearby allies 35 attack speed for 6 seconds."
+   },
+   {
+    "tag": "summons",
+    "weight": 1,
+    "applies_to": "either",
+    "reason": "Its aura gives movement speed and regeneration to nearby allies."
+   }
+  ],
+  "notes": []
+ },
+ "mekansm": {
+  "id": 79,
+  "name": "Mekansm",
+  "cost": 1775,
+  "category": "support",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support",
+    "core"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "magic_sustained",
+    "weight": 2,
+    "reason": "Heals allies within 1200 range for 250 health."
+   },
+   {
+    "tag": "aoe_ultimate",
+    "weight": 1,
+    "reason": "A team heal of 250 helps the team survive area damage."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "summons",
+    "weight": 1,
+    "applies_to": "either",
+    "reason": "The heal and aura also affect allied units."
+   }
+  ],
+  "notes": []
+ },
+ "urn_of_shadows": {
+  "id": 92,
+  "name": "Urn of Shadows",
+  "cost": 875,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "squishy",
+    "weight": 1,
+    "reason": "Deals 25 damage per second for 8 seconds, enough to finish fragile heroes."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "save_ally",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Heals an ally for 30 health per second between fights."
+   }
+  ],
+  "notes": []
+ },
+ "spirit_vessel": {
+  "id": 267,
+  "name": "Spirit Vessel",
+  "cost": 2725,
+  "category": "support",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "heavy_healing",
+    "weight": 3,
+    "reason": "Cuts the target's health restoration by 70% for 8 seconds."
+   },
+   {
+    "tag": "high_hp_tank",
+    "weight": 3,
+    "reason": "Drains 4% of current health per second, so it hurts large health pools most."
+   },
+   {
+    "tag": "save_ally",
+    "weight": 2,
+    "reason": "The 70% restoration cut also weakens heals cast to save the target."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "save_ally",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Heals an ally for 40 health per second out of combat."
+   }
+  ],
+  "notes": []
+ },
+ "essence_distiller": {
+  "id": 1852,
+  "name": "Essence Distiller",
+  "cost": 1775,
+  "category": "support",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "invisibility",
+    "weight": 3,
+    "reason": "Gives True Sight and vision of the affected enemy for 8 seconds."
+   },
+   {
+    "tag": "physical_dps",
+    "weight": 1,
+    "reason": "Adds 6 armor for a low price."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "long_range_initiation",
+    "weight": 1,
+    "applies_to": "either",
+    "reason": "Can be placed on the ground as a trap that reveals the first enemy within 450 range."
+   }
+  ],
+  "notes": []
+ },
+ "force_staff": {
+  "id": 102,
+  "name": "Force Staff",
+  "cost": 2200,
+  "category": "support",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support",
+    "core"
+   ],
+   "attributes": [
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "long_range_initiation",
+    "weight": 2,
+    "reason": "Pushes you or an ally 600 units out of a follow-up."
+   },
+   {
+    "tag": "blink_initiator",
+    "weight": 2,
+    "reason": "Pushes an ally 600 units away from a close-range initiator."
+   },
+   {
+    "tag": "aoe_ultimate",
+    "weight": 2,
+    "reason": "Moves an ally 600 units out of an area ultimate, but not out of Chronosphere, Duel or Black Hole."
+   },
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "reason": "Creates distance from melee attackers."
+   },
+   {
+    "tag": "root",
+    "weight": 1,
+    "reason": "Forced movement can carry you when you cannot walk, but this was not confirmed for every root."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "squishy",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Gives a slow hero without an escape a 600 unit reposition."
+   },
+   {
+    "tag": "save_ally",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds another way to pull allies out of danger."
+   }
+  ],
+  "notes": [
+   "The live note says Force Staff does not interrupt the target's actions, so it does not cancel channels."
+  ]
+ },
+ "hurricane_pike": {
+  "id": 263,
+  "name": "Hurricane Pike",
+  "cost": 4550,
+  "category": "core",
+  "buyers": {
+   "attack": "ranged",
+   "attack_restriction": "usual",
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "blink_initiator",
+    "weight": 3,
+    "reason": "Pushes you and a jumping enemy 425 units apart."
+   },
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "reason": "Breaks contact with melee attackers."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Adds 130 attack range for ranged heroes and 5 attacks without range limits after the push."
+   },
+   {
+    "tag": "squishy",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Gives a fragile ranged core a self-save and stats."
+   },
+   {
+    "tag": "multi_attack",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "The 5 unrestricted attacks come with 100 attack speed."
+   }
+  ],
+  "notes": []
+ },
+ "caduceus": {
+  "id": 1955,
+  "name": "Caduceus",
+  "cost": 5400,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support"
+   ],
+   "attributes": [
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "long_range_initiation",
+    "weight": 2,
+    "reason": "Keeps the Force Staff push of 600 units to break a follow-up."
+   },
+   {
+    "tag": "squishy",
+    "weight": 1,
+    "reason": "Its next unit-target spell deals 175 extra damage and slows by 40%."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "save_ally",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Your next unit-target spell on an ally heals 200 and adds 20% movement speed."
+   },
+   {
+    "tag": "single_target_disable",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Your next unit-target spell on an enemy deals 175 extra damage and slows by 40%."
+   }
+  ],
+  "notes": []
+ },
+ "phylactery": {
+  "id": 1107,
+  "name": "Phylactery",
+  "cost": 2600,
+  "category": "core",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "int",
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "squishy",
+    "weight": 2,
+    "reason": "The next unit-target spell deals 130 extra damage and slows by 40%."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "single_target_disable",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Procs every 8 seconds on unit-target spells for 130 extra damage."
+   },
+   {
+    "tag": "single_target_ultimate",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 130 damage to a targeted nuke."
+   }
+  ],
+  "notes": []
+ },
+ "glimmer_cape": {
+  "id": 254,
+  "name": "Glimmer Cape",
+  "cost": 2150,
+  "category": "support",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "magic_burst",
+    "weight": 3,
+    "reason": "Gives you or an ally a 375 magic damage barrier and invisibility for 5 seconds."
+   },
+   {
+    "tag": "magic_sustained",
+    "weight": 2,
+    "reason": "Adds 20% magic resistance and an absorbing barrier."
+   },
+   {
+    "tag": "single_target_ultimate",
+    "weight": 1,
+    "reason": "Hiding an ally can stop an enemy from targeting them."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "channeled_ability",
+    "weight": 3,
+    "applies_to": "either",
+    "reason": "Can be cast while channeling, so it hides you during your own channel."
+   },
+   {
+    "tag": "squishy",
+    "weight": 3,
+    "applies_to": "either",
+    "reason": "Hides and shields a fragile hero cheaply."
+   },
+   {
+    "tag": "save_ally",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds a second way to protect an ally."
+   }
+  ],
+  "notes": []
+ },
+ "holy_locket": {
+  "id": 269,
+  "name": "Holy Locket",
+  "cost": 2250,
+  "category": "support",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "magic_sustained",
+    "weight": 1,
+    "reason": "Restores 17 health per stored charge to an ally."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "heavy_healing",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Amplifies the heals you provide by 10%."
+   },
+   {
+    "tag": "save_ally",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Gives an ally 15% more incoming healing and an instant heal from charges."
+   }
+  ],
+  "notes": []
+ },
+ "pipe": {
+  "id": 90,
+  "name": "Pipe of Insight",
+  "cost": 3725,
+  "category": "support",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "str",
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "magic_burst",
+    "weight": 3,
+    "reason": "Gives every nearby ally a barrier that absorbs 425 magic damage."
+   },
+   {
+    "tag": "magic_sustained",
+    "weight": 3,
+    "reason": "Gives the holder 20% magic resistance and allies 8% as an aura."
+   },
+   {
+    "tag": "aoe_ultimate",
+    "weight": 2,
+    "reason": "Its team barrier softens area magic ultimates."
+   },
+   {
+    "tag": "percent_hp_damage",
+    "weight": 1,
+    "reason": "Magic resistance also cuts percentage damage when that damage is magical."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "high_hp_tank",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Its 14 health regeneration and resistance suit frontliners."
+   }
+  ],
+  "notes": [
+   "Since 7.42 the barrier is dispellable, so Nullifier-type dispels can remove it."
+  ]
+ },
+ "pavise": {
+  "id": 1128,
+  "name": "Pavise",
+  "cost": 1250,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "reason": "Gives an ally a 250 physical damage barrier for 7 seconds."
+   }
+  ],
+  "synergy": [],
+  "notes": []
+ },
+ "solar_crest": {
+  "id": 229,
+  "name": "Solar Crest",
+  "cost": 2575,
+  "category": "support",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "reason": "Gives an ally a 350 physical damage barrier and 5 armor."
+   },
+   {
+    "tag": "armor_reduction",
+    "weight": 2,
+    "reason": "Adds 5 armor to an ally to offset armor reduction."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "applies_to": "ally",
+    "reason": "Gives an allied attacker 60 attack speed and 15% movement speed."
+   }
+  ],
+  "notes": []
+ },
+ "vladmir": {
+  "id": 81,
+  "name": "Vladmir's Offering",
+  "cost": 2200,
+  "category": "support",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "str",
+    "agi",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "applies_to": "either",
+    "reason": "Gives nearby allies 20% lifesteal and 18% bonus damage."
+   },
+   {
+    "tag": "summons",
+    "weight": 3,
+    "applies_to": "either",
+    "reason": "Its damage and lifesteal aura also helps summoned units."
+   },
+   {
+    "tag": "illusions",
+    "weight": 1,
+    "applies_to": "either",
+    "reason": "Its lifesteal aura helps nearby illusions sustain."
+   }
+  ],
+  "notes": []
+ },
+ "ristuls_devotion": {
+  "id": 1944,
+  "name": "Ristul's Devotion",
+  "cost": 3800,
+  "category": "support",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "str",
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "physical_dps",
+    "weight": 1,
+    "reason": "Adds 8 armor to the holder and 2 to nearby allies."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "applies_to": "either",
+    "reason": "Gives nearby allies 20% lifesteal and 18% bonus damage."
+   },
+   {
+    "tag": "magic_sustained",
+    "weight": 3,
+    "applies_to": "either",
+    "reason": "Gives nearby allies 18% spell lifesteal."
+   },
+   {
+    "tag": "summons",
+    "weight": 2,
+    "applies_to": "either",
+    "reason": "Its damage and lifesteal aura also helps summoned units."
+   }
+  ],
+  "notes": []
+ },
+ "helm_of_the_dominator": {
+  "id": 164,
+  "name": "Helm of the Dominator",
+  "cost": 2550,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "str",
+    "agi",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "summons",
+    "weight": 2,
+    "reason": "Can take control of enemy summoned units and lane creeps."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "summons",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds a controlled creep with at least 1000 health to a summoner's army."
+   }
+  ],
+  "notes": []
+ },
+ "crimson_guard": {
+  "id": 242,
+  "name": "Crimson Guard",
+  "cost": 3725,
+  "category": "core",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "reason": "Guard makes nearby allied heroes block 70 plus 2% of your max health from every attack for 7 seconds."
+   },
+   {
+    "tag": "illusions",
+    "weight": 3,
+    "reason": "Flat block on every attack is strongest against many weak hits."
+   },
+   {
+    "tag": "summons",
+    "weight": 3,
+    "reason": "Flat block on every attack makes summoned units nearly harmless while Guard lasts."
+   },
+   {
+    "tag": "multi_attack",
+    "weight": 3,
+    "reason": "Blocks a flat amount from each hit, so rapid attacks lose the most."
+   },
+   {
+    "tag": "armor_reduction",
+    "weight": 1,
+    "reason": "Damage block still works after your armor has been removed."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "high_hp_tank",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Guard's block grows with 2% of the caster's max health."
+   }
+  ],
+  "notes": [
+   "Since 7.42 Guard is dispellable."
+  ]
+ },
+ "vanguard": {
+  "id": 125,
+  "name": "Vanguard",
+  "cost": 1700,
+  "category": "early",
+  "buyers": {
+   "attack": "melee",
+   "attack_restriction": "usual",
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "reason": "Has a 60% chance to block 50 damage on melee heroes."
+   },
+   {
+    "tag": "illusions",
+    "weight": 2,
+    "reason": "Damage block is strong against many small hits."
+   },
+   {
+    "tag": "summons",
+    "weight": 2,
+    "reason": "Damage block is strong against many small hits."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "high_hp_tank",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 250 health and 4.5 regeneration for a frontliner."
+   }
+  ],
+  "notes": []
+ },
+ "blade_mail": {
+  "id": 127,
+  "name": "Blade Mail",
+  "cost": 2350,
+  "category": "core",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "str",
+    "agi",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "reason": "Returns 85% of damage taken for 5.5 seconds, plus a small passive return on every attack."
+   },
+   {
+    "tag": "magic_burst",
+    "weight": 2,
+    "reason": "Returns 85% of burst damage to the caster, measured before reductions."
+   },
+   {
+    "tag": "pure_damage",
+    "weight": 2,
+    "reason": "Returned damage keeps the type it was received as, so pure damage goes back as pure."
+   },
+   {
+    "tag": "multi_attack",
+    "weight": 2,
+    "reason": "Passively returns 10 plus 15% of the damage of every attack."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "high_hp_tank",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "A hero that is hard to kill can force enemies to hurt themselves."
+   },
+   {
+    "tag": "blink_initiator",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Punishes the enemies you jump or taunt into hitting you."
+   }
+  ],
+  "notes": [
+   "Debuff-immune enemies using BKB are immune to reflected damage."
+  ]
+ },
+ "consecrated_wraps": {
+  "id": 1854,
+  "name": "Consecrated Wraps",
+  "cost": 2600,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "magic_burst",
+    "weight": 2,
+    "reason": "Stores up to a 360 all-damage barrier that triggers when you are hit."
+   },
+   {
+    "tag": "pure_damage",
+    "weight": 2,
+    "reason": "Its barrier absorbs all damage types, including pure."
+   },
+   {
+    "tag": "percent_hp_damage",
+    "weight": 1,
+    "reason": "Its barrier absorbs up to 360 damage of any type."
+   },
+   {
+    "tag": "magic_sustained",
+    "weight": 1,
+    "reason": "Adds 12% magic resistance and 250 health, though the barrier only recharges out of combat."
+   }
+  ],
+  "synergy": [],
+  "notes": []
+ },
+ "aeon_disk": {
+  "id": 256,
+  "name": "Aeon Disk",
+  "cost": 3000,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "magic_burst",
+    "weight": 3,
+    "reason": "Below 70% health it applies a strong dispel and stops all damage for 2.5 seconds."
+   },
+   {
+    "tag": "bkb_piercing_disable",
+    "weight": 2,
+    "reason": "Its strong dispel removes most stuns, but not undispellable effects such as Doom."
+   },
+   {
+    "tag": "single_target_ultimate",
+    "weight": 2,
+    "reason": "Survives one focused combo when you are the target."
+   },
+   {
+    "tag": "blink_initiator",
+    "weight": 2,
+    "reason": "Triggers by itself when you are jumped."
+   },
+   {
+    "tag": "long_range_initiation",
+    "weight": 2,
+    "reason": "Triggers by itself when you are caught alone."
+   },
+   {
+    "tag": "hard_disable",
+    "weight": 2,
+    "reason": "Its strong dispel removes stuns when it triggers."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "squishy",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Protects fragile heroes that are killed in one combo."
+   },
+   {
+    "tag": "channeled_ability",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Gives 2.5 seconds of safety when you are focused."
+   }
+  ],
+  "notes": [
+   "Cooldown grows each time it triggers (105/125/145/165 seconds)."
+  ]
+ },
+ "lotus_orb": {
+  "id": 226,
+  "name": "Lotus Orb",
+  "cost": 3850,
+  "category": "support",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "str",
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "single_target_disable",
+    "weight": 3,
+    "reason": "Re-casts most targeted spells back at the caster for 5 seconds."
+   },
+   {
+    "tag": "single_target_ultimate",
+    "weight": 3,
+    "reason": "Reflects most targeted ultimates, although the shielded unit still takes the damage."
+   },
+   {
+    "tag": "dispellable_debuffs",
+    "weight": 3,
+    "reason": "Applies a basic dispel to you or an ally when cast."
+   },
+   {
+    "tag": "silence",
+    "weight": 3,
+    "reason": "Can dispel a silence from you or an ally."
+   },
+   {
+    "tag": "root",
+    "weight": 3,
+    "reason": "Can dispel a basic root from you or an ally."
+   },
+   {
+    "tag": "physical_dps",
+    "weight": 1,
+    "reason": "Adds 10 armor."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "save_ally",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds a targeted dispel to a protective support."
+   }
+  ],
+  "notes": [
+   "Spell Steal, Replicate and several line spells are marked in the live notes as not triggering spell reflect."
+  ]
+ },
+ "sphere": {
+  "id": 123,
+  "name": "Linken's Sphere",
+  "cost": 4800,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "single_target_disable",
+    "weight": 3,
+    "reason": "Blocks most targeted spells once every 14 seconds."
+   },
+   {
+    "tag": "single_target_ultimate",
+    "weight": 3,
+    "reason": "Blocks most targeted ultimates once every 14 seconds."
+   },
+   {
+    "tag": "bkb_piercing_disable",
+    "weight": 2,
+    "reason": "Can block a targeted disable that goes through debuff immunity."
+   },
+   {
+    "tag": "long_range_initiation",
+    "weight": 1,
+    "reason": "Can block a targeted opener, but not skillshots or area spells."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "mana_dependent",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Adds 4.25 mana regeneration."
+   },
+   {
+    "tag": "channeled_ability",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Blocks one targeted spell that would interrupt your channel."
+   }
+  ],
+  "notes": [
+   "Spellblock can be moved to an ally for 14 seconds."
+  ]
+ },
+ "black_king_bar": {
+  "id": 116,
+  "name": "Black King Bar",
+  "cost": 4050,
+  "category": "core",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "hard_disable",
+    "weight": 3,
+    "reason": "Enemy spell effects do nothing to you for 9/8/7 seconds unless they pierce debuff immunity."
+   },
+   {
+    "tag": "silence",
+    "weight": 3,
+    "reason": "Applies a basic dispel and prevents new silences while active."
+   },
+   {
+    "tag": "root",
+    "weight": 3,
+    "reason": "Dispels basic roots and prevents new ones while active."
+   },
+   {
+    "tag": "magic_burst",
+    "weight": 3,
+    "reason": "Gives 60% magic resistance while active."
+   },
+   {
+    "tag": "magic_sustained",
+    "weight": 3,
+    "reason": "Gives 60% magic resistance while active."
+   },
+   {
+    "tag": "pure_damage",
+    "weight": 3,
+    "reason": "Grants immunity to pure and reflected damage while active."
+   },
+   {
+    "tag": "dispellable_debuffs",
+    "weight": 3,
+    "reason": "Applies a basic dispel on use."
+   },
+   {
+    "tag": "single_target_disable",
+    "weight": 3,
+    "reason": "Targeted disables that do not pierce debuff immunity have no effect."
+   },
+   {
+    "tag": "aoe_ultimate",
+    "weight": 2,
+    "reason": "Protects against area ultimates that do not pierce debuff immunity."
+   },
+   {
+    "tag": "slow",
+    "weight": 2,
+    "reason": "Slows from most enemy spells have no effect while active."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Lets an attacking core keep hitting through disables."
+   },
+   {
+    "tag": "channeled_ability",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Protects your channel from most interrupts."
+   },
+   {
+    "tag": "blink_initiator",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Lets an initiator finish a combo without being stopped."
+   }
+  ],
+  "notes": [
+   "Weak against heroes tagged bkb_piercing_disable. Duration drops to 7 seconds with repeated use."
+  ]
+ },
+ "shivas_guard": {
+  "id": 119,
+  "name": "Shiva's Guard",
+  "cost": 4500,
+  "category": "core",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "str",
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "reason": "Adds 17 armor and slows the attack speed of nearby enemies by 40."
+   },
+   {
+    "tag": "multi_attack",
+    "weight": 3,
+    "reason": "Its aura lowers enemy attack speed by 40."
+   },
+   {
+    "tag": "illusions",
+    "weight": 2,
+    "reason": "Arctic Blast deals 225 damage to every enemy around you."
+   },
+   {
+    "tag": "summons",
+    "weight": 2,
+    "reason": "Arctic Blast hits every summoned unit around you for 225."
+   },
+   {
+    "tag": "armor_reduction",
+    "weight": 1,
+    "reason": "Its 17 armor offsets armor reduction."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "magic_sustained",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Adds 60 area of effect to your area spells."
+   }
+  ],
+  "notes": [
+   "It no longer reduces healing in the current text, so do not buy it as an anti-heal item."
+  ]
+ },
+ "assault": {
+  "id": 112,
+  "name": "Assault Cuirass",
+  "cost": 5125,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "str",
+    "agi",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "high_armor",
+    "weight": 2,
+    "reason": "Its aura lowers nearby enemy armor by 5."
+   },
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "reason": "Gives the holder 10 armor and nearby allies 5."
+   },
+   {
+    "tag": "armor_reduction",
+    "weight": 3,
+    "reason": "Restores armor to the whole team."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "applies_to": "either",
+    "reason": "Gives nearby allies 30 attack speed and lowers enemy armor by 5."
+   },
+   {
+    "tag": "summons",
+    "weight": 3,
+    "applies_to": "either",
+    "reason": "Its attack speed and armor aura affects allied units."
+   },
+   {
+    "tag": "illusions",
+    "weight": 2,
+    "applies_to": "either",
+    "reason": "Its attack speed aura affects nearby illusions."
+   }
+  ],
+  "notes": []
+ },
+ "heart": {
+  "id": 114,
+  "name": "Heart of Tarrasque",
+  "cost": 5300,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "magic_sustained",
+    "weight": 2,
+    "reason": "Regenerates 1% of max health plus 1.5% of missing health per second."
+   },
+   {
+    "tag": "physical_dps",
+    "weight": 1,
+    "reason": "Adds 40 Strength worth of health."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "high_hp_tank",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Its regeneration scales with max and missing health."
+   },
+   {
+    "tag": "illusions",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "The 40 Strength makes strength-hero illusions tougher."
+   }
+  ],
+  "notes": []
+ },
+ "armlet": {
+  "id": 151,
+  "name": "Armlet of Mordiggian",
+  "cost": 2500,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "str",
+    "agi"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "The toggle adds 35 damage and 25 Strength for a 45 health per second drain."
+   },
+   {
+    "tag": "heavy_healing",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Lifesteal and regeneration offset the health drain."
+   }
+  ],
+  "notes": []
+ },
+ "veil_of_discord": {
+  "id": 190,
+  "name": "Veil of Discord",
+  "cost": 1700,
+  "category": "support",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [],
+  "synergy": [
+   {
+    "tag": "magic_burst",
+    "weight": 3,
+    "applies_to": "either",
+    "reason": "Makes enemy heroes take 8% more spell damage for 16 seconds."
+   },
+   {
+    "tag": "magic_sustained",
+    "weight": 3,
+    "applies_to": "either",
+    "reason": "Makes enemy heroes take 8% more spell damage and gives you 18% spell lifesteal."
+   },
+   {
+    "tag": "channeled_ability",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Can be cast while channeling."
+   }
+  ],
+  "notes": []
+ },
+ "bloodstone": {
+  "id": 121,
+  "name": "Bloodstone",
+  "cost": 4700,
+  "category": "core",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "magic_burst",
+    "weight": 1,
+    "reason": "Adds 625 health."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "magic_sustained",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Spell lifesteal rises to 70% for 5 seconds."
+   },
+   {
+    "tag": "mana_dependent",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 450 mana and 625 health."
+   },
+   {
+    "tag": "magic_burst",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Its aura makes nearby enemies take 8% more spell damage."
+   }
+  ],
+  "notes": []
+ },
+ "kaya": {
+  "id": 259,
+  "name": "Kaya",
+  "cost": 2000,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [],
+  "synergy": [
+   {
+    "tag": "magic_burst",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 6% spell amplification."
+   },
+   {
+    "tag": "magic_sustained",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 6% spell amplification and 20% mana regeneration amplification."
+   },
+   {
+    "tag": "mana_dependent",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Amplifies mana regeneration by 20%."
+   }
+  ],
+  "notes": []
+ },
+ "kaya_and_sange": {
+  "id": 273,
+  "name": "Kaya and Sange",
+  "cost": 4000,
+  "category": "core",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "int",
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "mana_burn",
+    "weight": 3,
+    "reason": "Cuts mana costs and mana loss by 25%."
+   },
+   {
+    "tag": "slow",
+    "weight": 2,
+    "reason": "Gives 25% slow resistance."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "magic_sustained",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 10% spell amplification and 20% more health restoration."
+   },
+   {
+    "tag": "mana_dependent",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Cuts mana costs and mana loss by 25%."
+   }
+  ],
+  "notes": []
+ },
+ "yasha_and_kaya": {
+  "id": 277,
+  "name": "Yasha and Kaya",
+  "cost": 4000,
+  "category": "core",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "int",
+    "agi",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [],
+  "synergy": [
+   {
+    "tag": "magic_burst",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 10% spell amplification and 25% cast speed."
+   },
+   {
+    "tag": "mana_dependent",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Amplifies mana regeneration by 25%."
+   },
+   {
+    "tag": "high_mobility",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Adds 10% movement speed."
+   }
+  ],
+  "notes": []
+ },
+ "sange": {
+  "id": 162,
+  "name": "Sange",
+  "cost": 2000,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "slow",
+    "weight": 2,
+    "reason": "Gives 25% slow resistance."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "heavy_healing",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Raises health restoration by 16%."
+   }
+  ],
+  "notes": []
+ },
+ "yasha": {
+  "id": 170,
+  "name": "Yasha",
+  "cost": 2000,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 16 Agility, 15 attack speed and 6% movement speed."
+   },
+   {
+    "tag": "illusions",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Agility and speed carry over to illusions and it builds into Manta Style."
+   }
+  ],
+  "notes": []
+ },
+ "sange_and_yasha": {
+  "id": 154,
+  "name": "Sange and Yasha",
+  "cost": 4000,
+  "category": "core",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "str",
+    "agi",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "slow",
+    "weight": 3,
+    "reason": "Gives 30% slow resistance."
+   },
+   {
+    "tag": "hard_disable",
+    "weight": 2,
+    "reason": "Its 16% status resistance shortens stuns and most other disables."
+   },
+   {
+    "tag": "silence",
+    "weight": 1,
+    "reason": "Its 16% status resistance shortens silences."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds attributes, 20 attack speed and 10% movement speed."
+   },
+   {
+    "tag": "heavy_healing",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Raises health restoration by 20%."
+   }
+  ],
+  "notes": []
+ },
+ "aether_lens": {
+  "id": 232,
+  "name": "Aether Lens",
+  "cost": 2100,
+  "category": "support",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support",
+    "core"
+   ],
+   "attributes": [
+    "int",
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [
+   59
+  ],
+  "answers": [],
+  "synergy": [
+   {
+    "tag": "single_target_disable",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Adds 200 cast range to targeted spells."
+   },
+   {
+    "tag": "save_ally",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 200 cast range so you can save allies from further back."
+   },
+   {
+    "tag": "squishy",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Lets a fragile caster stand further from the fight."
+   }
+  ],
+  "notes": []
+ },
+ "rod_of_atos": {
+  "id": 206,
+  "name": "Rod of Atos",
+  "cost": 2250,
+  "category": "support",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support",
+    "core"
+   ],
+   "attributes": [
+    "int",
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "high_mobility",
+    "weight": 3,
+    "reason": "Roots a target for 2 seconds, which stops blinks and dashes."
+   },
+   {
+    "tag": "invisibility",
+    "weight": 1,
+    "reason": "Holds a revealed hero in place for 2 seconds."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "long_range_initiation",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Holds a target so a skillshot can land."
+   },
+   {
+    "tag": "magic_burst",
+    "weight": 1,
+    "applies_to": "either",
+    "reason": "Holds a target still for area nukes."
+   }
+  ],
+  "notes": []
+ },
+ "gungir": {
+  "id": 1466,
+  "name": "Gleipnir",
+  "cost": 4650,
+  "category": "core",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "int",
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "high_mobility",
+    "weight": 3,
+    "reason": "Roots every enemy in a 400 radius for 2 seconds."
+   },
+   {
+    "tag": "illusions",
+    "weight": 2,
+    "reason": "Roots a whole group of illusions along with the real hero."
+   },
+   {
+    "tag": "evasion",
+    "weight": 1,
+    "reason": "Roots elusive attackers without needing an attack to hit."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "magic_sustained",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Roots a group inside your area damage and adds 60 area of effect."
+   },
+   {
+    "tag": "aoe_ultimate",
+    "weight": 2,
+    "applies_to": "either",
+    "reason": "Holds a group in place for area ultimates."
+   }
+  ],
+  "notes": []
+ },
+ "cyclone": {
+  "id": 100,
+  "name": "Eul's Scepter of Divinity",
+  "cost": 2600,
+  "category": "support",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support",
+    "core"
+   ],
+   "attributes": [
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "silence",
+    "weight": 3,
+    "reason": "Can be used on yourself while silenced and dispels basic debuffs."
+   },
+   {
+    "tag": "dispellable_debuffs",
+    "weight": 3,
+    "reason": "Self-cast removes basic debuffs."
+   },
+   {
+    "tag": "dispellable_buffs",
+    "weight": 2,
+    "reason": "Lifting an enemy applies a basic dispel that strips their buffs."
+   },
+   {
+    "tag": "root",
+    "weight": 3,
+    "reason": "Self-cast dispels basic roots."
+   },
+   {
+    "tag": "channeled_ability",
+    "weight": 3,
+    "reason": "Lifts the target for 2.5 seconds, which interrupts a channel."
+   },
+   {
+    "tag": "single_target_ultimate",
+    "weight": 1,
+    "reason": "Makes you invulnerable for 2.5 seconds to dodge a slow projectile."
+   },
+   {
+    "tag": "blink_initiator",
+    "weight": 1,
+    "reason": "Removes one jumping enemy from the fight for 2.5 seconds."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "mana_dependent",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Adds 2.5 mana regeneration."
+   },
+   {
+    "tag": "hard_disable",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Lifting an enemy for a fixed 2.5 seconds sets up a timed stun."
+   }
+  ],
+  "notes": []
+ },
+ "wind_waker": {
+  "id": 610,
+  "name": "Wind Waker",
+  "cost": 6800,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support",
+    "core"
+   ],
+   "attributes": [
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "aoe_ultimate",
+    "weight": 2,
+    "reason": "Makes you or an ally invulnerable for 2.5 seconds, and you can steer it when it is cast on yourself."
+   },
+   {
+    "tag": "silence",
+    "weight": 3,
+    "reason": "Self-cast dispels a silence and keeps you moving."
+   },
+   {
+    "tag": "dispellable_debuffs",
+    "weight": 3,
+    "reason": "Dispels basic debuffs from you or an ally."
+   },
+   {
+    "tag": "root",
+    "weight": 3,
+    "reason": "Dispels a basic root and lets you move while invulnerable."
+   },
+   {
+    "tag": "blink_initiator",
+    "weight": 3,
+    "reason": "Lets you or an ally leave after being jumped."
+   },
+   {
+    "tag": "channeled_ability",
+    "weight": 2,
+    "reason": "Interrupts a channeling enemy for 2.5 seconds."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "save_ally",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Can be cast on allies to make them invulnerable."
+   },
+   {
+    "tag": "squishy",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Gives a fragile hero a strong escape."
+   }
+  ],
+  "notes": []
+ },
+ "meteor_hammer": {
+  "id": 223,
+  "name": "Meteor Hammer",
+  "cost": 2750,
+  "category": "core",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support",
+    "core"
+   ],
+   "attributes": [
+    "int",
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "illusions",
+    "weight": 1,
+    "reason": "Damages every enemy in a 400 radius for 150 plus burn."
+   },
+   {
+    "tag": "summons",
+    "weight": 1,
+    "reason": "Damages every enemy in a 400 radius for 150 plus burn."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "root",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Your root holds the target for the 2 second channel."
+   },
+   {
+    "tag": "hard_disable",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Your long disable covers the 2 second channel."
+   }
+  ],
+  "notes": []
+ },
+ "starforge": {
+  "id": 1946,
+  "name": "Starforge",
+  "cost": 6000,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "high_hp_tank",
+    "weight": 3,
+    "reason": "The impact deals 15% of max health to each non-building unit."
+   },
+   {
+    "tag": "illusions",
+    "weight": 1,
+    "reason": "Damages every enemy in a 400 radius."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "hard_disable",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "After any of your disables ends, the target burns for 60 damage per second for 3 seconds."
+   },
+   {
+    "tag": "root",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Your root holds the target for the 2 second channel."
+   }
+  ],
+  "notes": []
+ },
+ "dagon": {
+  "id": 104,
+  "name": "Dagon",
+  "cost": 3000,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "squishy",
+    "weight": 3,
+    "reason": "Deals 400/500/600/700/800 magic damage instantly to one target, depending on level."
+   },
+   {
+    "tag": "illusions",
+    "weight": 2,
+    "reason": "Instantly kills an illusion."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "magic_burst",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Adds an instant targeted nuke to a burst combo."
+   },
+   {
+    "tag": "invisibility",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Lets a hero who starts from stealth finish a target quickly."
+   }
+  ],
+  "notes": []
+ },
+ "orchid": {
+  "id": 98,
+  "name": "Orchid Malevolence",
+  "cost": 3275,
+  "category": "core",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "high_mobility",
+    "weight": 3,
+    "reason": "Silences a target for 5 seconds, which stops blinks and escape spells."
+   },
+   {
+    "tag": "magic_burst",
+    "weight": 2,
+    "reason": "Silences a caster for 5 seconds before the combo."
+   },
+   {
+    "tag": "save_ally",
+    "weight": 2,
+    "reason": "Silences a support before they can cast a saving spell."
+   },
+   {
+    "tag": "channeled_ability",
+    "weight": 2,
+    "reason": "A silence stops a channeled spell."
+   },
+   {
+    "tag": "squishy",
+    "weight": 2,
+    "reason": "Adds 30% of damage dealt during the silence as magic damage."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 35 attack speed, 20 damage and mana regeneration."
+   },
+   {
+    "tag": "invisibility",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Lets a stealth hero lock down a target on arrival."
+   }
+  ],
+  "notes": []
+ },
+ "bloodthorn": {
+  "id": 250,
+  "name": "Bloodthorn",
+  "cost": 6250,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "evasion",
+    "weight": 3,
+    "reason": "Your attacks have True Strike against the silenced target."
+   },
+   {
+    "tag": "high_mobility",
+    "weight": 3,
+    "reason": "Silences a target for 5 seconds, which stops blinks and escape spells."
+   },
+   {
+    "tag": "magic_burst",
+    "weight": 2,
+    "reason": "Silences a caster for 5 seconds."
+   },
+   {
+    "tag": "save_ally",
+    "weight": 2,
+    "reason": "Silences a support before they can cast a saving spell."
+   },
+   {
+    "tag": "channeled_ability",
+    "weight": 2,
+    "reason": "A silence stops a channeled spell."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Attacks on the silenced target deal 50 extra damage."
+   },
+   {
+    "tag": "multi_attack",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Each hit on the silenced target adds 50 damage, so fast attackers gain the most."
+   },
+   {
+    "tag": "summons",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "True Strike also applies to units you control."
+   }
+  ],
+  "notes": []
+ },
+ "sheepstick": {
+  "id": 96,
+  "name": "Scythe of Vyse",
+  "cost": 5200,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "high_mobility",
+    "weight": 3,
+    "reason": "Hexes a target for 2.8 seconds, which silences, mutes and disarms it."
+   },
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "reason": "Disarms and hexes an attacker for 2.8 seconds."
+   },
+   {
+    "tag": "channeled_ability",
+    "weight": 3,
+    "reason": "Hex interrupts a channel at once."
+   },
+   {
+    "tag": "save_ally",
+    "weight": 2,
+    "reason": "Hexes a support so they cannot use spells or items."
+   },
+   {
+    "tag": "illusions",
+    "weight": 1,
+    "reason": "Instantly destroys an illusion."
+   },
+   {
+    "tag": "magic_burst",
+    "weight": 2,
+    "reason": "Stops a caster from using spells or items for 2.8 seconds."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "mana_dependent",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 8.5 mana regeneration."
+   }
+  ],
+  "notes": []
+ },
+ "octarine_core": {
+  "id": 235,
+  "name": "Octarine Core",
+  "cost": 5100,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "int",
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [],
+  "synergy": [
+   {
+    "tag": "aoe_ultimate",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Cuts cooldowns by 20%, so big ultimates come up more often."
+   },
+   {
+    "tag": "magic_sustained",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Cuts cooldowns by 20% for frequent spells."
+   },
+   {
+    "tag": "mana_dependent",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 450 mana and 6 mana regeneration."
+   },
+   {
+    "tag": "save_ally",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Cuts the cooldown of saving spells by 20%."
+   }
+  ],
+  "notes": []
+ },
+ "refresher": {
+  "id": 110,
+  "name": "Refresher Orb",
+  "cost": 5000,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [],
+  "synergy": [
+   {
+    "tag": "aoe_ultimate",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Resets all ability cooldowns so you can use your ultimate twice."
+   },
+   {
+    "tag": "single_target_ultimate",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Resets a targeted ultimate for a second use."
+   },
+   {
+    "tag": "bkb_piercing_disable",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Doubles a disable that goes through debuff immunity."
+   }
+  ],
+  "notes": [
+   "Needs a large mana pool. The live text says it resets abilities and does not mention items."
+  ]
+ },
+ "ultimate_scepter": {
+  "id": 108,
+  "name": "Aghanim's Scepter",
+  "cost": 4200,
+  "category": "core",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [],
+  "synergy": [
+   {
+    "tag": "aoe_ultimate",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Upgrades the ultimate and some abilities, so its value depends on the hero."
+   },
+   {
+    "tag": "single_target_ultimate",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Upgrades the ultimate and some abilities, so its value depends on the hero."
+   }
+  ],
+  "notes": [
+   "Judge per hero from the scepter text and win-rate data, not from these tags."
+  ]
+ },
+ "crellas_crozier": {
+  "id": 1856,
+  "name": "Crella's Crozier",
+  "cost": 4800,
+  "category": "core",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "int",
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "heavy_healing",
+    "weight": 3,
+    "reason": "Its aura cuts health restoration of enemy heroes within 900 range by 30%, rising to 90% while active."
+   },
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "reason": "Its active makes you immune to physical damage for 4 seconds."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "magic_sustained",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Suits casters who fight close enough to keep enemies inside the 900 radius aura."
+   },
+   {
+    "tag": "high_hp_tank",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Adds 450 health to a hero who stays in the middle of the fight."
+   }
+  ],
+  "notes": [
+   "The ghost form takes 30% more magic damage and ends if you become debuff immune."
+  ]
+ },
+ "ghost": {
+  "id": 37,
+  "name": "Ghost Scepter",
+  "cost": 1500,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "support",
+    "core"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "reason": "Makes you immune to physical damage for 4 seconds."
+   },
+   {
+    "tag": "multi_attack",
+    "weight": 3,
+    "reason": "Attacks cannot hurt you for 4 seconds."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "squishy",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Cheap protection for a fragile hero against attackers."
+   }
+  ],
+  "notes": [
+   "You take 30% more magic damage while ethereal, so avoid it against magic burst."
+  ]
+ },
+ "ethereal_blade": {
+  "id": 176,
+  "name": "Ethereal Blade",
+  "cost": 5200,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "agi",
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "reason": "Makes you, an ally or an attacker ethereal for 4 seconds, which stops physical attacks."
+   },
+   {
+    "tag": "squishy",
+    "weight": 2,
+    "reason": "Slows a target by 80% and makes it take 30% more magic damage."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "magic_burst",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Makes the target take 30% more magic damage before your nukes."
+   },
+   {
+    "tag": "single_target_ultimate",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Amplifies a targeted magic ultimate by 30%."
+   },
+   {
+    "tag": "high_mobility",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Its 25 to all attributes adds burst for agile casters."
+   }
+  ],
+  "notes": []
+ },
+ "nullifier": {
+  "id": 225,
+  "name": "Nullifier",
+  "cost": 4350,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "dispellable_buffs",
+    "weight": 3,
+    "reason": "Continuously dispels the target for 4 seconds."
+   },
+   {
+    "tag": "save_ally",
+    "weight": 3,
+    "reason": "Strips saving buffs and cuts allied forced movement on the target by 60%."
+   },
+   {
+    "tag": "evasion",
+    "weight": 1,
+    "reason": "Removes evasion that comes from a dispellable buff, such as Windrun, but not passive evasion."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Adds 75 damage and 10 armor and keeps a target from being saved."
+   }
+  ],
+  "notes": []
+ },
+ "manta": {
+  "id": 147,
+  "name": "Manta Style",
+  "cost": 4550,
+  "category": "core",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "silence",
+    "weight": 3,
+    "reason": "Applies a basic dispel to yourself and can be used while silenced."
+   },
+   {
+    "tag": "dispellable_debuffs",
+    "weight": 3,
+    "reason": "Applies a basic dispel to yourself on use."
+   },
+   {
+    "tag": "root",
+    "weight": 3,
+    "reason": "Dispels basic roots."
+   },
+   {
+    "tag": "slow",
+    "weight": 2,
+    "reason": "Dispels most slows."
+   },
+   {
+    "tag": "single_target_disable",
+    "weight": 1,
+    "reason": "You are invulnerable for 0.1 seconds during the cast, which can dodge a projectile."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "illusions",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Adds 2 more illusions with 35% item potency."
+   },
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 26 Agility and illusions that deal damage."
+   }
+  ],
+  "notes": []
+ },
+ "diffusal_blade": {
+  "id": 174,
+  "name": "Diffusal Blade",
+  "cost": 2500,
+  "category": "core",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "mana_dependent",
+    "weight": 3,
+    "reason": "Each attack burns 40 mana from the target."
+   },
+   {
+    "tag": "high_mobility",
+    "weight": 2,
+    "reason": "Its active slows a target for 4 seconds, and burned mana limits escape spells."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "multi_attack",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Burns 40 mana per hit and deals that much damage, so fast attackers gain the most."
+   },
+   {
+    "tag": "illusions",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Mana burn works on illusions at reduced item potency."
+   },
+   {
+    "tag": "mana_burn",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Stacks with your own mana burn to empty the target."
+   }
+  ],
+  "notes": []
+ },
+ "disperser": {
+  "id": 1097,
+  "name": "Disperser",
+  "cost": 6100,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "dispellable_buffs",
+    "weight": 3,
+    "reason": "Dispels the enemy target and slows it for 4 seconds."
+   },
+   {
+    "tag": "silence",
+    "weight": 2,
+    "reason": "Dispels you or an ally, which removes a silence."
+   },
+   {
+    "tag": "root",
+    "weight": 3,
+    "reason": "Dispels roots from you or an ally and adds a burst of speed."
+   },
+   {
+    "tag": "slow",
+    "weight": 3,
+    "reason": "Dispels slows and gives 40% slow resistance."
+   },
+   {
+    "tag": "mana_dependent",
+    "weight": 2,
+    "reason": "Each attack burns 40 mana from the target."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "multi_attack",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Burns 40 mana on every hit."
+   },
+   {
+    "tag": "illusions",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Mana burn works on illusions at reduced item potency."
+   }
+  ],
+  "notes": []
+ },
+ "silver_edge": {
+  "id": 249,
+  "name": "Silver Edge",
+  "cost": 5700,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "passive_reliant",
+    "weight": 3,
+    "reason": "Attacking out of invisibility disables the target's passive abilities for 5 seconds."
+   },
+   {
+    "tag": "high_hp_tank",
+    "weight": 1,
+    "reason": "Turns off passive damage reduction for 5 seconds."
+   },
+   {
+    "tag": "evasion",
+    "weight": 1,
+    "reason": "Break should turn off evasion that comes from a passive ability, but not evasion from items."
+   },
+   {
+    "tag": "high_mobility",
+    "weight": 1,
+    "reason": "Caps the target's movement speed at 200 for 5 seconds."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Adds 70 damage and a 300 damage opening hit."
+   },
+   {
+    "tag": "blink_initiator",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Gives a hero without a blink a way to reach the back line."
+   }
+  ],
+  "notes": [
+   "The only purchasable source of Break in 7.42a. Many stacking passives keep their existing stacks through Break and only stop gaining new ones."
+  ]
+ },
+ "invis_sword": {
+  "id": 152,
+  "name": "Shadow Blade",
+  "cost": 3250,
+  "category": "core",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "squishy",
+    "weight": 2,
+    "reason": "Lets you reach a fragile back-line hero and opens with 175 bonus damage."
+   },
+   {
+    "tag": "long_range_initiation",
+    "weight": 1,
+    "reason": "Gives invisibility for 17 seconds to escape a follow-up if the enemy has no detection."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 25 damage, 35 attack speed and an opening hit."
+   }
+  ],
+  "notes": []
+ },
+ "mage_slayer": {
+  "id": 598,
+  "name": "Mage Slayer",
+  "cost": 3100,
+  "category": "core",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "magic_burst",
+    "weight": 3,
+    "reason": "Attacks make the target deal 40% less spell damage for 3 seconds."
+   },
+   {
+    "tag": "magic_sustained",
+    "weight": 3,
+    "reason": "Attacks cut the target's spell damage by 40% and you gain 18% magic resistance."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "multi_attack",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Fast attacks keep the 3 second debuff on the target."
+   },
+   {
+    "tag": "illusions",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "The debuff now works on illusions at reduced item potency."
+   }
+  ],
+  "notes": []
+ },
+ "heavens_halberd": {
+  "id": 210,
+  "name": "Heaven's Halberd",
+  "cost": 2400,
+  "category": "core",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "reason": "Disarms a target for 3 seconds on a 15 second cooldown."
+   },
+   {
+    "tag": "multi_attack",
+    "weight": 3,
+    "reason": "A 3 second disarm removes a whole window of rapid attacks."
+   },
+   {
+    "tag": "single_target_ultimate",
+    "weight": 1,
+    "reason": "Disarm weakens attack-based ultimates such as Focus Fire."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "high_hp_tank",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 12 Strength and 4.5 armor to a frontliner."
+   }
+  ],
+  "notes": [
+   "Its evasion was removed in 7.42. Its cast range is now 500, and the live data does not say that it pierces debuff immunity."
+  ]
+ },
+ "skypiercer": {
+  "id": 1948,
+  "name": "Skypiercer",
+  "cost": 6000,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "reason": "Disarms for 3 seconds with a faster cooldown near enemy heroes, and adds 25% evasion."
+   },
+   {
+    "tag": "multi_attack",
+    "weight": 3,
+    "reason": "Repeated disarms remove windows of rapid attacks."
+   },
+   {
+    "tag": "slow",
+    "weight": 2,
+    "reason": "Gives 25% slow resistance."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "high_hp_tank",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Adds 35 Strength for a hero who stays within 500 range of enemies."
+   },
+   {
+    "tag": "heavy_healing",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Raises health restoration by 20%."
+   }
+  ],
+  "notes": []
+ },
+ "desolator": {
+  "id": 168,
+  "name": "Desolator",
+  "cost": 3500,
+  "category": "core",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "high_armor",
+    "weight": 3,
+    "reason": "Attacks remove 6 armor for 7 seconds."
+   },
+   {
+    "tag": "squishy",
+    "weight": 1,
+    "reason": "Extra physical damage kills low-armor heroes faster."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Adds 55 damage and removes 6 armor."
+   },
+   {
+    "tag": "armor_reduction",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds to your own armor reduction for very high physical damage."
+   },
+   {
+    "tag": "illusions",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Its armor reduction now works on illusions at reduced item potency."
+   },
+   {
+    "tag": "summons",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "The armor reduction also raises the damage of your units."
+   }
+  ],
+  "notes": []
+ },
+ "bfury": {
+  "id": 145,
+  "name": "Battle Fury",
+  "cost": 3900,
+  "category": "core",
+  "buyers": {
+   "attack": "melee",
+   "attack_restriction": "hard",
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "str"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "illusions",
+    "weight": 3,
+    "reason": "Attacks cleave 60% damage to units in a cone up to 650 range."
+   },
+   {
+    "tag": "summons",
+    "weight": 3,
+    "reason": "Attacks cleave for 60% (40% on creeps) in a cone."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 50 damage and speeds up farming."
+   },
+   {
+    "tag": "mana_dependent",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Adds 2.75 mana regeneration to a melee core."
+   }
+  ],
+  "notes": []
+ },
+ "maelstrom": {
+  "id": 166,
+  "name": "Maelstrom",
+  "cost": 2950,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "illusions",
+    "weight": 3,
+    "reason": "Has a 25% chance to hit 4 targets for 110 magic damage."
+   },
+   {
+    "tag": "summons",
+    "weight": 3,
+    "reason": "Has a 25% chance to hit 4 targets for 110 magic damage."
+   },
+   {
+    "tag": "evasion",
+    "weight": 2,
+    "reason": "Its lightning procs pierce evasion."
+   },
+   {
+    "tag": "high_armor",
+    "weight": 1,
+    "reason": "Its magic damage ignores armor."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "multi_attack",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "More attacks mean more 25% lightning procs."
+   },
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 25 attack speed and area damage for farming."
+   }
+  ],
+  "notes": []
+ },
+ "mjollnir": {
+  "id": 158,
+  "name": "Mjollnir",
+  "cost": 5500,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "illusions",
+    "weight": 3,
+    "reason": "Has a 25% chance to hit up to 12 targets for 180 magic damage."
+   },
+   {
+    "tag": "summons",
+    "weight": 3,
+    "reason": "Has a 25% chance to hit up to 12 targets for 180 magic damage."
+   },
+   {
+    "tag": "evasion",
+    "weight": 2,
+    "reason": "Its lightning procs pierce evasion."
+   },
+   {
+    "tag": "high_armor",
+    "weight": 2,
+    "reason": "Its magic damage ignores armor."
+   },
+   {
+    "tag": "multi_attack",
+    "weight": 2,
+    "reason": "Static Charge shocks attackers for 225 damage with a 20% chance."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "multi_attack",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "More attacks mean more 25% lightning procs."
+   },
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 90 attack speed."
+   }
+  ],
+  "notes": []
+ },
+ "radiance": {
+  "id": 137,
+  "name": "Radiance",
+  "cost": 4700,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "illusions",
+    "weight": 3,
+    "reason": "Burns every enemy within 650 range for 60 damage per second."
+   },
+   {
+    "tag": "summons",
+    "weight": 3,
+    "reason": "Burns every enemy within 650 range for 60 damage per second."
+   },
+   {
+    "tag": "blink_initiator",
+    "weight": 1,
+    "reason": "Its constant burn should keep nearby enemies from using Blink Dagger, which locks after hero damage."
+   },
+   {
+    "tag": "physical_dps",
+    "weight": 1,
+    "reason": "Gives 25% evasion."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "illusions",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Your illusions also burn for 35 damage per second."
+   },
+   {
+    "tag": "high_hp_tank",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Suits a hero who stays among enemies for a long time."
+   },
+   {
+    "tag": "evasion",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Adds 25% evasion."
+   }
+  ],
+  "notes": []
+ },
+ "basher": {
+  "id": 143,
+  "name": "Skull Basher",
+  "cost": 2875,
+  "category": "core",
+  "buyers": {
+   "attack": "melee",
+   "attack_restriction": "usual",
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "str",
+    "agi"
+   ]
+  },
+  "excluded_hero_ids": [
+   71,
+   41,
+   28,
+   145
+  ],
+  "answers": [
+   {
+    "tag": "high_mobility",
+    "weight": 2,
+    "reason": "Has a 25% chance on hit to stun for 1.2 seconds, even through debuff immunity."
+   },
+   {
+    "tag": "channeled_ability",
+    "weight": 1,
+    "reason": "A bash interrupts a channel, but it is random."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "multi_attack",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "More attacks mean more chances to stun."
+   },
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Keeps a target in place while you attack."
+   }
+  ],
+  "notes": [
+   "Spirit Breaker, Faceless Void, Slardar and Kez in Sai mode cannot trigger it. Ranged chance is only 10%."
+  ]
+ },
+ "abyssal_blade": {
+  "id": 208,
+  "name": "Abyssal Blade",
+  "cost": 6150,
+  "category": "luxury",
+  "buyers": {
+   "attack": "melee",
+   "attack_restriction": "usual",
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "str",
+    "agi"
+   ]
+  },
+  "excluded_hero_ids": [
+   71,
+   41,
+   28,
+   145
+  ],
+  "answers": [
+   {
+    "tag": "high_mobility",
+    "weight": 3,
+    "reason": "Stuns a target for 1.6 seconds and pierces debuff immunity."
+   },
+   {
+    "tag": "channeled_ability",
+    "weight": 3,
+    "reason": "Its targeted stun interrupts a channel through debuff immunity."
+   },
+   {
+    "tag": "save_ally",
+    "weight": 1,
+    "reason": "Holds a target for 1.6 seconds so it dies before it can be saved."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Adds 35 damage, 30 Strength and a guaranteed stun."
+   },
+   {
+    "tag": "multi_attack",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "More attacks mean more 25% bash chances."
+   }
+  ],
+  "notes": [
+   "Excluded heroes cannot trigger the bash part; the targeted stun is not covered by that note."
+  ]
+ },
+ "monkey_king_bar": {
+  "id": 135,
+  "name": "Monkey King Bar",
+  "cost": 5000,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "evasion",
+    "weight": 3,
+    "reason": "Each attack has a 80% chance to pierce evasion and deal 70 bonus magic damage."
+   },
+   {
+    "tag": "high_armor",
+    "weight": 2,
+    "reason": "Its 70 magic damage per proc ignores armor."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "multi_attack",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Adds 70 magic damage on 80% of hits."
+   },
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 55 damage and 50 attack speed."
+   }
+  ],
+  "notes": []
+ },
+ "satanic": {
+  "id": 156,
+  "name": "Satanic",
+  "cost": 5050,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "str",
+    "agi"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "reason": "Raises lifesteal to 175% for 6 seconds to win a trade of attacks."
+   },
+   {
+    "tag": "silence",
+    "weight": 1,
+    "reason": "Can be used while silenced and applies a basic dispel."
+   },
+   {
+    "tag": "dispellable_debuffs",
+    "weight": 2,
+    "reason": "Applies a basic dispel on use."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Heals for a share of physical damage dealt."
+   },
+   {
+    "tag": "multi_attack",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Frequent large hits turn into healing."
+   }
+  ],
+  "notes": [
+   "Lifesteal is much weaker if the enemy buys Spirit Vessel, Eye of Skadi or Crella's Crozier."
+  ]
+ },
+ "butterfly": {
+  "id": 139,
+  "name": "Butterfly",
+  "cost": 5000,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "reason": "Gives 30% evasion."
+   },
+   {
+    "tag": "multi_attack",
+    "weight": 2,
+    "reason": "Makes 30% of enemy attacks miss."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Adds 30 Agility, 30 attack speed and 30 damage."
+   },
+   {
+    "tag": "illusions",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Agility carries over to illusions."
+   }
+  ],
+  "notes": [
+   "Loses value once the enemy has Monkey King Bar or Bloodthorn."
+  ]
+ },
+ "rapier": {
+  "id": 133,
+  "name": "Divine Rapier",
+  "cost": 5600,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "high_armor",
+    "weight": 1,
+    "reason": "Adds enough raw damage to push through armor."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Adds 100 damage plus 250 more in attack mode, but drops on death."
+   },
+   {
+    "tag": "multi_attack",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Large flat damage applies to every hit."
+   },
+   {
+    "tag": "magic_burst",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Its other mode gives 25% spell amplification."
+   }
+  ],
+  "notes": []
+ },
+ "lesser_crit": {
+  "id": 149,
+  "name": "Crystalys",
+  "cost": 2000,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "str"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "squishy",
+    "weight": 1,
+    "reason": "Has a 30% chance to deal 160% damage."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Has a 30% chance to deal 160% damage."
+   }
+  ],
+  "notes": []
+ },
+ "greater_crit": {
+  "id": 141,
+  "name": "Daedalus",
+  "cost": 5200,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "str"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "squishy",
+    "weight": 2,
+    "reason": "Has a 30% chance to deal 225% damage, which kills low-health heroes quickly."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Adds 88 damage and a 30% chance to deal 225% damage."
+   },
+   {
+    "tag": "armor_reduction",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Critical hits gain more when the target's armor is already lowered."
+   }
+  ],
+  "notes": []
+ },
+ "mask_of_madness": {
+  "id": 172,
+  "name": "Mask of Madness",
+  "cost": 1800,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "str"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "slow",
+    "weight": 1,
+    "reason": "Berserk gives melee heroes 30% slow resistance."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Gives 100 attack speed for 6 seconds but silences you and costs 7 armor."
+   },
+   {
+    "tag": "multi_attack",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Extra attack speed triggers on-hit effects more often."
+   }
+  ],
+  "notes": []
+ },
+ "hand_of_midas": {
+  "id": 65,
+  "name": "Hand of Midas",
+  "cost": 2200,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Adds 40 attack speed and turns a creep into 160 gold for a slow, greedy game."
+   }
+  ],
+  "notes": [
+   "An economy item. It answers no enemy trait."
+  ]
+ },
+ "moon_shard": {
+  "id": 247,
+  "name": "Moon Shard",
+  "cost": 4000,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 140 attack speed, or a permanent 60 when consumed."
+   },
+   {
+    "tag": "multi_attack",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Extra attack speed triggers on-hit effects more often."
+   }
+  ],
+  "notes": []
+ },
+ "dragon_lance": {
+  "id": 236,
+  "name": "Dragon Lance",
+  "cost": 2000,
+  "category": "early",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "blink_initiator",
+    "weight": 1,
+    "reason": "Extra range lets a ranged core stand further back."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 130 attack range on ranged heroes, or 25 on melee."
+   }
+  ],
+  "notes": []
+ },
+ "echo_sabre": {
+  "id": 252,
+  "name": "Echo Sabre",
+  "cost": 2700,
+  "category": "early",
+  "buyers": {
+   "attack": "melee",
+   "attack_restriction": "hard",
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "str",
+    "agi"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "high_mobility",
+    "weight": 1,
+    "reason": "Its double attack slows by 100% for 0.8 seconds."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Attacks twice in quick succession every 5 seconds."
+   },
+   {
+    "tag": "mana_dependent",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Adds 1.75 mana regeneration."
+   }
+  ],
+  "notes": []
+ },
+ "harpoon": {
+  "id": 939,
+  "name": "Harpoon",
+  "cost": 4700,
+  "category": "core",
+  "buyers": {
+   "attack": "melee",
+   "attack_restriction": "hard",
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "str",
+    "agi"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "high_mobility",
+    "weight": 2,
+    "reason": "Pulls you and the target together from 700 range."
+   },
+   {
+    "tag": "squishy",
+    "weight": 1,
+    "reason": "Pulls a back-line hero towards you."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Adds 30 Strength, a double attack and a way to close the gap."
+   }
+  ],
+  "notes": []
+ },
+ "witch_blade": {
+  "id": 534,
+  "name": "Witch Blade",
+  "cost": 2775,
+  "category": "early",
+  "buyers": {
+   "attack": "ranged",
+   "attack_restriction": "usual",
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "evasion",
+    "weight": 1,
+    "reason": "Its empowered attack has True Strike once per cooldown."
+   },
+   {
+    "tag": "high_armor",
+    "weight": 1,
+    "reason": "Its poison scales with Intelligence rather than attack damage."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "magic_sustained",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Poison deals 0.75x your Intelligence as damage per second for 4 seconds."
+   },
+   {
+    "tag": "pure_damage",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Empowers an Intelligence attacker's next hit every 9 seconds."
+   }
+  ],
+  "notes": []
+ },
+ "devastator": {
+  "id": 1806,
+  "name": "Parasma",
+  "cost": 5975,
+  "category": "luxury",
+  "buyers": {
+   "attack": "ranged",
+   "attack_restriction": "usual",
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "evasion",
+    "weight": 1,
+    "reason": "Its empowered attack has True Strike once per cooldown."
+   },
+   {
+    "tag": "high_armor",
+    "weight": 2,
+    "reason": "Its poison scales with Intelligence rather than attack damage."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "magic_burst",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Attacks lower the target's magic resistance by 15% for 4 seconds."
+   },
+   {
+    "tag": "magic_sustained",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Poison deals 0.85x your Intelligence as damage per second."
+   }
+  ],
+  "notes": []
+ },
+ "specialists_array": {
+  "id": 1076,
+  "name": "Specialist's Array",
+  "cost": 2550,
+  "category": "early",
+  "buyers": {
+   "attack": "ranged",
+   "attack_restriction": "hard",
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "illusions",
+    "weight": 2,
+    "reason": "Has a 30% chance to hit up to 2 more nearby enemies."
+   },
+   {
+    "tag": "summons",
+    "weight": 2,
+    "reason": "Has a 30% chance to hit up to 2 more nearby enemies."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds area damage to a ranged attacker."
+   }
+  ],
+  "notes": []
+ },
+ "hydras_breath": {
+  "id": 1858,
+  "name": "Hydra's Breath",
+  "cost": 5900,
+  "category": "luxury",
+  "buyers": {
+   "attack": "ranged",
+   "attack_restriction": "hard",
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "high_hp_tank",
+    "weight": 3,
+    "reason": "Attacks deal 2.5% of the target's max health per second as magic damage for 3 seconds."
+   },
+   {
+    "tag": "high_armor",
+    "weight": 2,
+    "reason": "Its poison is magic damage, so armor does not reduce it."
+   },
+   {
+    "tag": "illusions",
+    "weight": 2,
+    "reason": "Has a 30% chance to hit up to 3 more nearby enemies."
+   },
+   {
+    "tag": "summons",
+    "weight": 2,
+    "reason": "Has a 30% chance to hit up to 3 more nearby enemies."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Adds 150 attack range and extra projectiles."
+   },
+   {
+    "tag": "multi_attack",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Extra projectiles also apply the poison."
+   }
+  ],
+  "notes": []
+ },
+ "blink": {
+  "id": 1,
+  "name": "Blink Dagger",
+  "cost": 2250,
+  "category": "core",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "any"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "squishy",
+    "weight": 3,
+    "reason": "Jumps up to 1200 units onto a fragile back-line hero."
+   },
+   {
+    "tag": "long_range_initiation",
+    "weight": 1,
+    "reason": "Lets you reposition when you have not taken hero damage for 3 seconds."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "blink_initiator",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Puts close-range disables and ultimates on top of the enemy."
+   },
+   {
+    "tag": "aoe_ultimate",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Puts an area ultimate where it hits the most heroes."
+   }
+  ],
+  "notes": []
+ },
+ "overwhelming_blink": {
+  "id": 600,
+  "name": "Overwhelming Blink",
+  "cost": 6800,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "str",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "illusions",
+    "weight": 1,
+    "reason": "Damages every enemy within 800 range on landing."
+   },
+   {
+    "tag": "physical_dps",
+    "weight": 1,
+    "reason": "Slows attack speed by 70 for 4.5 seconds on landing."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "blink_initiator",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Landing damages and slows everyone within 800 range by 35%."
+   },
+   {
+    "tag": "high_hp_tank",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Its landing damage scales with your Strength."
+   }
+  ],
+  "notes": []
+ },
+ "swift_blink": {
+  "id": 603,
+  "name": "Swift Blink",
+  "cost": 6800,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "squishy",
+    "weight": 2,
+    "reason": "Jumps up to 1200 units and then adds 35 Agility for 6 seconds."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "physical_dps",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Adds 35 Agility and 40% movement speed after the jump."
+   },
+   {
+    "tag": "blink_initiator",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Keeps the initiation of Blink Dagger on an agility hero."
+   }
+  ],
+  "notes": []
+ },
+ "arcane_blink": {
+  "id": 604,
+  "name": "Arcane Blink",
+  "cost": 6800,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core",
+    "support"
+   ],
+   "attributes": [
+    "int",
+    "all"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "squishy",
+    "weight": 1,
+    "reason": "Jumps up to 1400 units onto a back-line hero."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "blink_initiator",
+    "weight": 3,
+    "applies_to": "self",
+    "reason": "Jumps 1400 units on a 9 second cooldown and restores 250 health and 100 mana."
+   },
+   {
+    "tag": "mana_dependent",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Restores 100 mana on every jump."
+   },
+   {
+    "tag": "aoe_ultimate",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Puts an area ultimate where it hits the most heroes."
+   }
+  ],
+  "notes": []
+ },
+ "skadi": {
+  "id": 160,
+  "name": "Eye of Skadi",
+  "cost": 5900,
+  "category": "luxury",
+  "buyers": {
+   "attack": "any",
+   "attack_restriction": null,
+   "roles": [
+    "core"
+   ],
+   "attributes": [
+    "agi",
+    "all",
+    "str"
+   ]
+  },
+  "excluded_hero_ids": [],
+  "answers": [
+   {
+    "tag": "heavy_healing",
+    "weight": 3,
+    "reason": "Attacks cut the target's health restoration by 50% for 3 seconds and pierce debuff immunity."
+   },
+   {
+    "tag": "high_mobility",
+    "weight": 2,
+    "reason": "Attacks slow ranged targets by 40% and melee targets by 20%."
+   },
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "reason": "Attacks lower the target's attack speed by 25%."
+   },
+   {
+    "tag": "high_hp_tank",
+    "weight": 1,
+    "reason": "Cuts the regeneration that tanky heroes rely on."
+   }
+  ],
+  "synergy": [
+   {
+    "tag": "illusions",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Its slow and healing cut now work on illusions at reduced item potency."
+   },
+   {
+    "tag": "physical_dps",
+    "weight": 2,
+    "applies_to": "self",
+    "reason": "Adds 32 to all attributes."
+   },
+   {
+    "tag": "multi_attack",
+    "weight": 1,
+    "applies_to": "self",
+    "reason": "Fast attacks keep the 3 second healing cut on the target."
+   }
+  ],
+  "notes": []
+ }
+}
