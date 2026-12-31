@@ -1,6 +1,7 @@
 # Dota 2 draft tool
 
 Shows which items to buy for your hero in a draft, and everything the current patch changed.
+
 **Open it in your browser: https://jiesumm.github.io/dota2-draft-tool/**
 
 The website needs nothing installed and works on any device. GitHub rebuilds it twice a day, so new
