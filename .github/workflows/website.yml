@@ -1,0 +1,55 @@
+name: Website
+
+on:
+  schedule:
+    - cron: "17 4,16 * * *"   # twice a day, so new patches and matches show up
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -m unittest
+      - name: Reuse earlier downloads
+        uses: actions/cache@v6
+        with:
+          path: cache
+          key: downloads-${{ github.run_id }}
+          restore-keys: downloads-
+      - run: python -m dota.website _site
+      - name: The website must pick the same items as the Python tool
+        run: |
+          python -m tests.parity_cases cases.json 400
+          node tests/parity.mjs _site cases.json
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v5

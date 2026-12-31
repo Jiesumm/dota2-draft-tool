@@ -1,7 +1,14 @@
 # Dota 2 draft tool
 
 Shows which items to buy for your hero in a draft, and everything the current patch changed.
-Runs on your own computer. Needs Python 3.13 and an internet connection, nothing else.
+**Open it in your browser: https://jiesumm.github.io/dota2-draft-tool/**
+
+The website needs nothing installed and works on any device. GitHub rebuilds it twice a day, so new
+patches and matches show up by themselves. It has everything except the numbers for your own rank.
+
+## Run it on your own computer
+
+This version also has the numbers for your own rank. It needs Python 3.13 and an internet connection.
 
 ```powershell
 python app.py
@@ -56,6 +63,15 @@ is raised.
 Data: Valve's patch notes, OpenDota and, with a token, STRATZ. Nothing about you is sent, apart from
 the token to STRATZ.
 
+## If the website stops updating
+
+GitHub pauses the automatic rebuild when nothing in this repository has changed for 60 days. Open the
+Actions tab, choose Website, and turn it on again.
+
 ## For developers
 
 `DESIGN.md` describes the modules and the API. Run the tests with `python -m unittest`.
+
+`python -m dota.website _site` builds the website. `website/recommend.js` is the ranking of
+`dota/recommend.py` in JavaScript: change both together. `tests/parity.mjs` compares them on 400 drafts,
+and GitHub does not publish the site when they differ.

@@ -1,3 +1,5 @@
+export const canRefresh = true;
+
 export class ApiError extends Error {
   constructor(message, status = 0, body = null) {
     super(message);

@@ -1,4 +1,4 @@
-import { get, post } from "./api.js";
+import { canRefresh, get, post } from "./api.js";
 import { day, el, message, number } from "./dom.js";
 import { createDraft } from "./draft.js";
 import { createPatch } from "./patch.js";
@@ -85,7 +85,8 @@ function drawNotice() {
   } else if (stats?.error && view === "draft") {
     notes.push(message("The last update of the match data failed.", { kind: "slim bad", detail: stats.error }));
   } else if (stats?.stale && view === "draft") {
-    notes.push(message(`The match data ends on ${day(stats.through)} and is out of date.`, { kind: "slim", detail: "Use \u201cRefresh data\u201d to update it." }));
+    notes.push(message(`The match data ends on ${day(stats.through)} and is out of date.`, { kind: "slim",
+      detail: canRefresh ? "Use \u201cRefresh data\u201d to update it." : "The website normally updates it every day." }));
   }
   if (status?.patch.stale) {
     notes.push(message("The patch list could not be checked, so a newer patch may be out.", { kind: "slim", detail: status.patch.error }));
@@ -134,6 +135,7 @@ async function loadPatches(force) {
   drawHeader();
 }
 
+refresh.hidden = !canRefresh;
 refresh.addEventListener("click", async () => {
   if (refresh.getAttribute("aria-disabled") === "true") return;
   checkingPatches = true;

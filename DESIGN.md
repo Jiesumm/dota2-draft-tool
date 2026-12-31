@@ -18,6 +18,8 @@ Python 3.13 standard library only, no packages, no build step, plain HTML/CSS/JS
 | `dota/ranked.py` | buy rates and matchups by rank, from STRATZ |
 | `dota/data/*.json` | hand-checked hero traits and item counters; `tags.json` defines the tags |
 | `web/*` | the page |
+| `dota/website.py`, `website/*` | the website version: data files, and the ranking in the browser |
+| `.github/workflows/website.yml` | builds and publishes the website twice a day |
 | `tests/*` | offline tests, `python -m unittest` from the project root |
 
 ## Rules for all modules
