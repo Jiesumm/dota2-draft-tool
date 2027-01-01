@@ -16,6 +16,7 @@ import time
 import traceback
 from collections import Counter, defaultdict, deque
 from dataclasses import dataclass, field
+from difflib import get_close_matches
 from datetime import datetime, timezone
 from pathlib import Path
 from statistics import median
@@ -26,7 +27,7 @@ from . import gamedata, net, patches
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 MODEL_NAME = "item_model.json"
-FORMAT = 2  # raise it when the model layout changes, so an old file is rebuilt
+FORMAT = 3  # raise it when the model layout changes, so an old file is rebuilt
 MODEL_MAX_AGE = net.DAY
 
 EXPLORER = "https://api.opendota.com/api/explorer?sql="
@@ -114,11 +115,15 @@ WITH ms AS (
  SELECT match_id, player_slot, string_agg(k || ':' || t, ',' ORDER BY t) AS buys FROM b GROUP BY 1,2
 )
 SELECT ms.match_id AS m, pm.hero_id AS h, (pm.player_slot<128)::int AS r, ms.radiant_win::int AS w,
- ms.start_time AS s, pm.net_worth AS n, bb.buys AS b,
+ ms.start_time AS s, pm.net_worth AS n, bb.buys AS b,{neutrals}
  CASE WHEN pm.player_slot=0 THEN array_to_string(ms.adv,',') END AS a
 FROM ms JOIN player_matches pm USING (match_id)
  LEFT JOIN bb ON bb.match_id=pm.match_id AND bb.player_slot=pm.player_slot
 ORDER BY ms.match_id, pm.player_slot"""
+# Artifact, enchantment and second of every neutral item, for the current patch only.
+NEUTRALS_SQL = """
+ (SELECT string_agg(concat(e->>'item_neutral', ':', e->>'item_neutral_enhancement', ':', e->>'time'), ',')
+  FROM unnest(pm.neutral_item_history) AS e) AS c,"""
 
 
 def _is_tracked(entry: dict) -> bool:
@@ -127,12 +132,12 @@ def _is_tracked(entry: dict) -> bool:
         a["tag"] == "invisibility" for a in entry["answers"])
 
 
-def _purchases_sql(patch: str, after: int) -> str:
+def _purchases_sql(patch: str, after: int, neutrals: bool = False) -> str:
     if not re.fullmatch(r"\d+\.\d+", patch):
         raise BuildError(f"Unexpected patch name {patch!r}.")
     cheap = sorted(key for key, entry in load_data("item_counters.json").items()
                    if entry["cost"] < 1300 and _is_tracked(entry))
-    return PURCHASES_SQL.format(patch=patch, after=after, limit=PAGE,
+    return PURCHASES_SQL.format(patch=patch, after=after, limit=PAGE, neutrals=NEUTRALS_SQL if neutrals else "",
                                 cheap=",".join(f"'{key}'" for key in cheap))
 
 
@@ -142,6 +147,7 @@ class Player:
     radiant: bool
     core: bool                    # farm rank 1-3 in the team, by final net worth
     buys: list[tuple[str, int]]   # (item key, second), in order
+    neutrals: list[tuple[str, str, int]] = field(default_factory=list)  # (artifact, enchantment, second)
 
 
 @dataclass(slots=True)
@@ -170,8 +176,10 @@ def _parse_matches(rows: list[dict], current: bool) -> list[Match]:
         players = []
         for row in group:
             buys = [entry.rsplit(":", 1) for entry in (row["b"] or "").split(",") if entry]
+            neutrals = [entry.split(":") for entry in (row.get("c") or "").split(",") if entry.count(":") == 2]
             players.append(Player(row["h"], bool(row["r"]), rank[row["h"]] < 3,
-                                  [(key, int(second)) for key, second in buys]))
+                                  [(key, int(second)) for key, second in buys],
+                                  sorted(((a, b, int(t or 0)) for a, b, t in neutrals), key=lambda n: n[2])))
         first = group[0]
         matches.append(Match(int(match_id), int(first["s"]), current, bool(first["w"]),
                              [int(x) for x in curve.split(",")], players))
@@ -184,7 +192,7 @@ def _download(patch: str, full_ttl: float, last_ttl: float, current: bool, progr
     matches, urls, after = [], [], 0
     while True:
         progress(f"Downloading {patch} matches ({len(matches):,} so far)")
-        sql = _purchases_sql(patch, after)
+        sql = _purchases_sql(patch, after, neutrals=current)
         page = explorer(sql, full_ttl)
         ids = {row["m"] for row in page.data["rows"]}
         if len(ids) < PAGE and page.age > last_ttl:  # the last page is still growing
@@ -677,6 +685,130 @@ def fit(matches: list[Match], items: dict[str, Item], progress=lambda text: None
     }
 
 
+# --- Neutral items --------------------------------------------------------
+
+# A player is offered one artifact from each pool of its tier, and all enchantments of the
+# hero's attribute. Measured on 850 matches of 7.42: what pros take can be predicted well in
+# unseen matches, best from role, attribute and the hero together. Win rates cannot be used:
+# two halves of the matches do not agree on them (0.11), the typical error is 2 points.
+ARTIFACT_PRIOR = 30       # pseudo-choices of similar heroes
+ENCHANTMENT_PRIOR = 10
+OTHER_NAMES = {"guardian_shell": "defiant_shell"}  # OpenDota's name for it
+MIN_OPTION = 0.005        # an enchantment seen less often is a leftover from another tier
+ATTRIBUTES = ("str", "agi", "int", "all")
+
+
+def _neutral_header(name: str) -> dict | None:
+    """The newest patch section with this title among the neutral items."""
+    for entry in patches.patch_list()["patches"][:20]:
+        for entity in patches.patch(entry["version"])["neutral_items"]:
+            if entity["kind"] == "header" and entity["name"] == name and entity["groups"]:
+                changes = [change for group in entity["groups"] for change in group["changes"]]
+                if any(change["children"] for change in changes):
+                    return changes
+    return None
+
+
+def neutral_rules() -> dict:
+    """{"pools": {tier: [[artifact, ...], ...]}, "from": {tier: "15:00"}}, as far as the notes say."""
+    by_name = {" ".join(re.findall(r"[a-z0-9]+", item["name"].lower())): item["key"]
+               for item in gamedata.items() if item["neutral_tier"]}
+    pools, starts = {}, {}
+    for change in _neutral_header("Artifact Pools") or []:
+        if tier := re.fullmatch(r"Tier (\d)", change["text"].strip()):
+            found = [[get_close_matches(" ".join(re.findall(r"[a-z0-9]+", name.lower())), by_name, 1, 0.8)
+                      for name in child["text"].split(",")] for child in change["children"]]
+            pools[int(tier[1])] = [[by_name[match[0]] for match in pool if match] for pool in found]
+    for change in _neutral_header("Global Changes") or []:
+        for child in change["children"]:
+            if start := re.fullmatch(r"Tier (\d) - (\d+:\d\d)", child["text"].strip()):
+                starts[int(start[1])] = start[2]
+    return {"pools": pools, "from": starts}
+
+
+def _preference(choices: list[tuple], levels: list, prior: float, options: dict):
+    """p(person, tier, option): the share that takes an option, from the widest group to the narrowest.
+
+    choices: (person, tier, option); levels: functions person -> group, widest first. Every
+    group leans on the one before it with the weight of prior choices.
+    """
+    tables = [defaultdict(Counter) for _ in levels]
+    for person, tier, option in choices:
+        for level, table in zip(levels, tables):
+            table[(tier, level(person))][option] += 1
+
+    def share(person, tier, option) -> float:
+        found = 1 / len(options[tier])
+        for level, table in zip(levels, tables):
+            seen = table[(tier, level(person))]
+            found = (seen[option] + prior * found) / (sum(seen.values()) + prior)
+        return found
+    return share
+
+
+def fit_neutrals(matches: list[Match], rules: dict) -> dict | None:
+    """How often pros take each artifact and enchantment, per hero and role, in percent."""
+    tier_of = {item["key"]: item["neutral_tier"] for item in gamedata.items() if item["neutral_tier"]}
+    attribute = {hero["id"]: hero["attr"] or "all" for hero in gamedata.heroes()}
+    artifacts, enchantments = [], []   # ((hero, attribute, is core), tier, key), the first choice in each tier
+    for match in matches:
+        for player in match.players:
+            person, done = (player.hero, attribute.get(player.hero, "all"), player.core), set()
+            for artifact, enchantment, _ in player.neutrals:
+                key = artifact.removesuffix("_broken")
+                key = OTHER_NAMES.get(key, key)
+                tier = tier_of.get(key)
+                if not tier or tier in done:
+                    continue
+                done.add(tier)
+                artifacts.append((person, tier, key))
+                if enchantment:
+                    enchantments.append((person, tier, enchantment))
+    tiers = sorted({tier for _, tier, _ in artifacts})
+    if not tiers:
+        return None
+
+    # With pools of equal size, each artifact is offered to one player in so many.
+    pools = {tier: rules["pools"].get(tier, []) for tier in tiers}
+    pooled = {key for found in pools.values() for pool in found for key in pool}
+    sizes = {len(pool) for found in pools.values() for pool in found}
+    known = sum(key in pooled for _, _, key in artifacts) >= 0.97 * len(artifacts)
+    offered = sizes.pop() if known and len(sizes) == 1 and all(pools.values()) else None
+    options = {tier: sorted(key for key, at in tier_of.items() if at == tier and (not offered or key in pooled))
+               for tier in tiers}
+    artifacts = [choice for choice in artifacts if choice[2] in options[choice[1]]]
+
+    seen = defaultdict(Counter)
+    for (_, attr, _), tier, key in enchantments:
+        seen[(attr, tier)][key] += 1
+    choices = {at: sorted(key for key, n in found.items() if n >= max(3, MIN_OPTION * sum(found.values())))
+               for at, found in seen.items()}
+    enchantments = [choice for choice in enchantments if choice[2] in choices[(choice[0][1], choice[1])]]
+
+    take = _preference(artifacts, [lambda p: 0, lambda p: p[2], lambda p: (p[2], p[1]), lambda p: (p[2], p[0])],
+                       ARTIFACT_PRIOR, options)
+    enchant = {attr: _preference([c for c in enchantments if c[0][1] == attr],
+                                 [lambda p: 0, lambda p: p[2], lambda p: (p[2], p[0])], ENCHANTMENT_PRIOR,
+                                 {tier: choices.get((attr, tier), []) for tier in tiers}) for attr in ATTRIBUTES}
+    games = Counter((player.hero, player.core) for match in matches for player in match.players if player.neutrals)
+    heroes = {}
+    for hero, attr in attribute.items():
+        core, support = games[(hero, True)], games[(hero, False)]
+        as_core = core / (core + support) if core + support else 0.5
+        mixes = {"any": ((True, as_core), (False, 1 - as_core)), "core": ((True, 1),), "support": ((False, 1),)}
+        heroes[hero] = {role: {
+            "games": {"any": core + support, "core": core, "support": support}[role],
+            "artifacts": [[round(min(100.0, 100 * (offered or 1) * sum(
+                part * take((hero, attr, is_core), tier, key) for is_core, part in mix))) for key in options[tier]]
+                for tier in tiers],
+            "enchantments": [[round(100 * sum(part * enchant[attr]((hero, attr, is_core), tier, key) for is_core, part in mix))
+                              for key in choices.get((attr, tier), [])] for tier in tiers]}
+            for role, mix in mixes.items()}
+    return {"offered": offered, "heroes": heroes, "tiers": [{
+        "tier": tier, "from": rules["from"].get(tier), "artifacts": options[tier],
+        "enchantments": {attr: choices.get((attr, tier), []) for attr in ATTRIBUTES}} for tier in tiers]}
+
+
 # --- Build, save, load ----------------------------------------------------
 
 _lock = threading.Lock()
@@ -720,6 +852,7 @@ def build() -> dict:
     if len(matches) < 500:
         raise BuildError(f"Only {len(matches)} matches were found, too few for a useful model.")
     model = fit(matches, items, _set_progress)
+    model["neutrals"] = fit_neutrals(new, neutral_rules())
     model |= {
         "format": FORMAT, "built_at": time.time(), "patches": [current, previous],
         "active": listing["active"],

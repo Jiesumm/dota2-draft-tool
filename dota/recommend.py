@@ -259,6 +259,27 @@ def _situational(model: dict, hero: dict, role: str, data_role: str, enemies: li
     return list(dict.fromkeys(must_have + others))[:MAX_SITUATIONAL]
 
 
+# --- Neutral items --------------------------------------------------------
+
+def _neutrals(model: dict, hero: dict, role: str) -> dict | None:
+    """What pros take on this hero, best first. Not every artifact is offered, so all are listed."""
+    data = model["neutrals"]
+    found = data and data["heroes"].get(str(hero["id"]), {}).get(role)
+    if not found:
+        return None
+
+    def ranked_list(keys: list[str], shares: list[int]) -> list[dict]:
+        rows = [(share, gamedata.item_by_key(key)) for key, share in zip(keys, shares)]
+        return [{"item": {name: item[name] for name in ("id", "key", "name", "icon")}, "pct": share}
+                for share, item in sorted(rows, key=lambda row: -row[0]) if item]
+
+    return {"games": found["games"], "patch": model["patches"][0], "offered": data["offered"], "tiers": [{
+        "tier": tier["tier"], "from": tier["from"],
+        "artifacts": ranked_list(tier["artifacts"], found["artifacts"][place]),
+        "enchantments": ranked_list(tier["enchantments"][hero["attr"] or "all"], found["enchantments"][place])}
+        for place, tier in enumerate(data["tiers"])]}
+
+
 # --- Output ---------------------------------------------------------------
 
 _verdicts_kept: tuple[float, dict[int, list[dict]]] = (0.0, {})
@@ -403,7 +424,7 @@ def recommend(hero: int, allies: list[int], enemies: list[int], role: str = "any
         "data": {"patches": model["patches"], "matches": model["matches"], "hero_games": total,
                  "hero_games_current": recent, "through": model["through"],
                  "stale": status["stale"], "notes": notes},
-        "stages": stages,
+        "stages": stages, "neutrals": _neutrals(model, me, used_role),
         "situational": [_rec(model, key, place, picks.get(key), me, allies, enemies, verdicts)
                         for place, key in enumerate(extra, 1)],
     }

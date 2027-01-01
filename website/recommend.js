@@ -180,6 +180,24 @@ export function createAdvisor({ config, model, counters, traits, verdicts }, { h
     return [...new Set([...mustHave, ...others])].slice(0, config.MAX_SITUATIONAL);
   }
 
+  // --- Neutral items ---
+
+  function neutrals(hero, role) {
+    const data = model.neutrals;
+    const found = data?.heroes[hero.id]?.[role];
+    if (!found) return null;
+    const rankedList = (keys, shares) => keys.map((key, i) => ({ found: itemByKey.get(key), pct: shares[i] }))
+      .filter((row) => row.found).sort((a, b) => b.pct - a.pct)
+      .map(({ found: { id, key, name, icon }, pct }) => ({ item: { id, key, name, icon }, pct }));
+    return {
+      games: found.games, patch: model.patches[0], offered: data.offered,
+      tiers: data.tiers.map((tier, i) => ({
+        tier: tier.tier, from: tier.from, artifacts: rankedList(tier.artifacts, found.artifacts[i]),
+        enchantments: rankedList(tier.enchantments[hero.attr || "all"], found.enchantments[i]),
+      })),
+    };
+  }
+
   // --- Output ---
 
   function confidence(pick, hero) {
@@ -262,6 +280,7 @@ export function createAdvisor({ config, model, counters, traits, verdicts }, { h
         through: model.through, stale: false, notes,
       },
       stages,
+      neutrals: neutrals(me, usedRole),
       situational: extra.map((key, i) => toRec(key, i + 1, picks.get(key) ?? null, me, allies, enemies)),
     };
   }

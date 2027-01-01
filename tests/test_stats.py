@@ -257,6 +257,79 @@ class ModelTest(unittest.TestCase):
         self.assertEqual(games["any"][0], games["core"][0] + games["support"][0])
 
 
+class NeutralItemTest(unittest.TestCase):
+    """Players with known tastes choose from one random artifact per pool."""
+
+    POOLS = {1: [["a1", "a2", "a3"], ["b1", "b2", "b3"]], 2: [["c1", "c2", "c3"], ["d1", "d2", "d3"]]}
+    HEROES = [{"id": n, "attr": "str" if n <= 10 else "agi"} for n in range(1, 22)]   # nobody plays hero 21
+
+    def setUp(self):
+        items = [{"key": key, "name": key.upper(), "neutral_tier": tier} for tier, pools in self.POOLS.items() for pool in pools for key in pool]
+        items.append({"key": "manta", "name": "Manta", "neutral_tier": None})
+        for name, value in (("items", items), ("heroes", self.HEROES)):
+            patcher = mock.patch.object(stats.gamedata, name, return_value=value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def games(self, count=500, leftover=True):
+        rng, matches = random.Random(8), simulate(count)
+        for match in matches:
+            for player in match.players:
+                offer = [rng.choice(pool) for pool in self.POOLS[1]]
+                # Hero 3 always wants b2, everyone else prefers pool a.
+                first = "b2" if player.hero == 3 and "b2" in offer else offer[0]
+                second = "d1" if player.core else "c1"
+                player.neutrals = [(first, "tough" if player.hero <= 10 else "alert", 300), ("a3", "brawny", 400),
+                                   (second + "_broken", "quickened", 1000), ("unknown_thing", "", 1100)]
+        if leftover:
+            matches[0].players[0].neutrals[0] = ("a1", "from_another_tier", 300)
+        return matches
+
+    def share(self, model, hero, role, tier, key):
+        place = [t["tier"] for t in model["tiers"]].index(tier)
+        return model["heroes"][hero][role]["artifacts"][place][model["tiers"][place]["artifacts"].index(key)]
+
+    def test_share_when_offered(self):
+        model = stats.fit_neutrals(self.games(), {"pools": self.POOLS, "from": {1: "0:00"}})
+        self.assertEqual((model["offered"], [(t["tier"], t["from"]) for t in model["tiers"]]), (3, [(1, "0:00"), (2, None)]))
+        self.assertGreater(self.share(model, 3, "any", 1, "b2"), 65)       # its own games count, blended with similar heroes
+        self.assertLess(self.share(model, 4, "any", 1, "b2"), 15)
+        self.assertGreater(self.share(model, 4, "any", 1, "a1"), 80)
+        self.assertEqual(self.share(model, 4, "core", 2, "d1"), 100)       # more often than a third: capped
+        self.assertLess(self.share(model, 4, "support", 2, "d1"), 5)
+        self.assertEqual(model["tiers"][0]["enchantments"]["str"], ["tough"])   # the first choice, without leftovers
+        self.assertEqual(model["heroes"][21]["any"]["games"], 0)
+        self.assertGreater(self.share(model, 21, "any", 1, "a1"), 60)      # similar heroes stand in
+        json.dumps(model, allow_nan=False)
+
+    def test_without_pools_it_is_the_plain_share(self):
+        model = stats.fit_neutrals(self.games(), {"pools": {}, "from": {}})
+        self.assertIsNone(model["offered"])
+        self.assertLess(self.share(model, 4, "any", 1, "a1"), 45)
+        self.assertIsNone(stats.fit_neutrals(simulate(20), {"pools": {}, "from": {}}))
+
+    def test_rules_come_from_the_newest_notes_that_have_them(self):
+        def change(text, *children):
+            return {"text": text, "children": [{"text": child} for child in children]}
+        def header(name, *changes):
+            return {"kind": "header", "name": name, "groups": [{"changes": list(changes)}]}
+        notes = {"9.02a": [], "9.02": [header("Global Changes", change("Fewer tiers", "Tier 1 - 0:00", "Tier 2 - 15:00")),
+                                       header("Artifact Pools", change("Each tier has pools"), change("Tier 1", "A1, A2s, A3", "B1, B2, B3"))],
+                 "9.01": [header("Artifact Pools", change("Tier 1", "A3, B3"))]}
+        with mock.patch.object(stats.patches, "patch_list", return_value=PATCHES, create=True), \
+                mock.patch.object(stats.patches, "patch", side_effect=lambda v: {"neutral_items": notes[v]}, create=True):
+            self.assertEqual(stats.neutral_rules(), {"pools": {1: [["a1", "a2", "a3"], ["b1", "b2", "b3"]]}, "from": {1: "0:00", 2: "15:00"}})
+
+    def test_choices_are_read_from_the_download(self):
+        rows = [{**row, "c": None} for row in fixture("purchases_page.json")["rows"]]
+        rows[0]["c"] = "kobold_cup:enhancement_alert:900,chipped_vest::200"
+        players = stats._parse_matches(rows, True)[0].players
+        self.assertEqual(players[0].neutrals, [("chipped_vest", "", 200), ("kobold_cup", "enhancement_alert", 900)])
+        self.assertEqual(players[1].neutrals, [])
+        self.assertIn("neutral_item_history", stats._purchases_sql("9.02", 0, neutrals=True))
+        self.assertNotIn("neutral_item_history", stats._purchases_sql("9.01", 0))
+
+
 class ExplorerTest(unittest.TestCase):
     def setUp(self):
         self.now, self.slept = 1000.0, []
@@ -321,6 +394,8 @@ class BuildTest(unittest.TestCase):
                 mock.patch.object(net, "CACHE_DIR", Path(folder.name)),
                 mock.patch.object(stats.patches, "patch_list", return_value=PATCHES, create=True),
                 mock.patch.object(stats, "_catalog", side_effect=lambda active: catalog()),
+                mock.patch.object(stats, "neutral_rules", return_value={"pools": {}, "from": {}}),
+                mock.patch.object(stats.gamedata, "items", return_value=[]), mock.patch.object(stats.gamedata, "heroes", return_value=[]),
                 mock.patch.object(stats, "explorer", side_effect=self.explorer),
                 mock.patch.object(stats, "PAGE", 300),
                 mock.patch.multiple(stats, _model=None, _model_checked=False, _building=False,

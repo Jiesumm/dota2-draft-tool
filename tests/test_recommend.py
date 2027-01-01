@@ -48,6 +48,7 @@ def make_model(rows, effects=None, lifts=None, core=950, steps=(), since=(), her
             "effects": {key: [effects.get(key, 0) / 100, 0.01] for key in rows},
             "steps": list(steps)}},
         "lifts": {"enemy": (lifts or {}).get("enemy", {}), "ally": (lifts or {}).get("ally", {})},
+        "neutrals": None,
     }
 
 
@@ -283,6 +284,22 @@ class SituationalTest(RecommendCase):
         rec = self.run_draft(enemies=[RIKI])["situational"][0]
         self.assertIsNone(rec["raw_win_pct"])
         self.assertEqual(rec["confidence"], "low")
+
+
+class NeutralTest(RecommendCase):
+    def test_everything_is_listed_best_first(self):
+        self.model = make_model({"manta": row()})
+        self.assertIsNone(self.run_draft()["neutrals"])
+        self.model["neutrals"] = {"offered": 3, "tiers": [{
+            "tier": 1, "from": "0:00", "artifacts": ["blink", "manta", "skadi"],
+            "enchantments": {"agi": ["bfury", "dust"], "str": ["gem"]}}],
+            "heroes": {str(AM): {role: {"games": 9, "artifacts": [[20, 70, 20]], "enchantments": [[10, 90]]} for role in stats.ROLES}}}
+        found = self.run_draft()["neutrals"]
+        tier = found["tiers"][0]
+        self.assertEqual((found["games"], found["patch"], found["offered"], tier["from"]), (9, "9.02", 3, "0:00"))
+        self.assertEqual([(a["item"]["key"], a["pct"]) for a in tier["artifacts"]], [("manta", 70), ("blink", 20), ("skadi", 20)])
+        self.assertEqual([a["item"]["key"] for a in tier["enchantments"]], ["dust", "bfury"])
+        self.assertIsNone(self.run_draft(hero=LINA)["neutrals"])
 
 
 class VerdictTest(unittest.TestCase):

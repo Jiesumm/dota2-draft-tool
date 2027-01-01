@@ -27,6 +27,10 @@ the match data, so the item list takes a few minutes to appear. Press Ctrl+C in 
   what fits, not proof that it wins more.
 - **Pros buy most:** the most common item of that stage, in case you prefer the safe choice.
 - **Reasons:** which enemy ability the item answers. These are written by hand, not measured.
+- **Neutral items:** every artifact and enchantment per tier, ranked by how often pros take it on your
+  hero. A game offers only 4 of the 12 artifacts in a tier, so take the highest one you are offered.
+  Win rates are not used here: in the matches so far they are off by about 2 points, more than most
+  artifacts differ.
 - **Win chance before items:** from ranked games. With a STRATZ token it follows the rank you pick
   and covers up to four weeks of the current patch. Without one it covers all ranks for about a day.
 - **Your rank:** how often and when players at the rank you pick buy the item (needs a STRATZ token).

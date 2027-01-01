@@ -166,6 +166,7 @@ export function createResults({ heroes, onRole, onRank, onChance }) {
             ? `More answers to this enemy draft. They are not ranked: pros rarely buy them on ${advice.hero.name} or, like dust and wards, buy them against almost anyone.`
             : `They answer this enemy draft, but there are no pro games on ${advice.hero.name}, so there is no ranking.`)),
         el("ul", { class: "situational" }, advice.situational.map(situational))),
+      neutralSection(advice.neutrals),
       hasRanking && advice.data.notes.length > 0 && el("div", { class: "notes" }, advice.data.notes.map((note) => el("p", {}, note))),
       ranked?.items && el("p", { class: "notes" },
         "Ranked numbers show what players at that rank buy. They do not change the order: without gold leads, ranked win rates cannot be corrected for teams that were already ahead. ",
@@ -184,6 +185,10 @@ export function createResults({ heroes, onRole, onRank, onChance }) {
             onchange: () => onRole(key),
           }), el("span", {}, name)))),
       ranks?.ready && el("label", { class: "rank-pick" }, "Ranked numbers ", rankPicker),
+      advice?.neutrals && el("button", {
+        type: "button", class: "link", data: { focus: "to-neutrals" },
+        onclick: () => document.getElementById("neutrals").scrollIntoView({ block: "start" }),
+      }, "Neutral items"),
       el("p", { class: "quiet" }, loading && advice ? "Updating for this draft\u2026"
         : data && `${plural(data.hero_games, "pro game")} on this hero, ${number(data.hero_games_current)} in ${data.patches[0]}. `
           + `Data to ${day(data.through)}${data.stale ? " (out of date)" : ""}.`),
@@ -412,6 +417,31 @@ export function createResults({ heroes, onRole, onRank, onChance }) {
         ownRank(rec) && el("p", { class: "quiet" }, `${ownText(ownRank(rec))}.`),
         el("p", { class: "quiet" }, rec.confidence_note)));
   }
+
+  // --- Neutral items ---
+
+  function neutralSection(data) {
+    if (!data) return null;
+    const count = data.tiers[0].artifacts.length;
+    return el("section", { class: "stage", id: "neutrals" },
+      el("div", { class: "stage-head plain" }, el("h3", {}, "Neutral items"),
+        el("p", { class: "quiet" }, data.offered
+          ? `Each game offers you ${count / data.offered} of the ${count} artifacts in a tier. Take the one that is highest in this list. The enchantments are the same every game.`
+          : "Not every artifact is offered in every game. Take the one that is highest in this list.")),
+      el("div", { class: "neutral-tiers" }, data.tiers.map((tier) => el("div", {},
+        el("h4", {}, `Tier ${tier.tier}`, tier.from && el("span", { class: "quiet" }, ` from ${tier.from}`)),
+        neutralList(tier.artifacts), el("h5", {}, "Enchantments"), neutralList(tier.enchantments)))),
+      el("p", { class: "quiet" }, `The number shows how often pros take it on ${advice.hero.name}${data.offered ? " when it is offered" : ""}, `
+        + `from ${plural(data.games, "game")} on ${data.patch}. When a hero has few games, similar heroes count more. `
+        + "Win rates are not used here, because they are still too uncertain to tell artifacts apart."));
+  }
+
+  const neutralList = (rows) => el("ol", { class: "neutral-list" }, rows.map(({ item, pct }, i) => {
+    const bar = el("span", { class: "share", "aria-hidden": "true" });
+    bar.style.width = `${pct}%`;
+    return el("li", {}, bar, el("span", { class: "neutral-rank" }, i + 1), picture(item.icon, item.name, "item neutral-icon"),
+      el("span", { class: "neutral-name" }, item.name), el("b", {}, `${pct}%`));
+  }));
 
   // --- Patch changes of the heroes in this draft ---
 
