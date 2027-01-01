@@ -14,7 +14,7 @@ import json
 import shutil
 from pathlib import Path
 
-from . import gamedata, net, patches, recommend, stats
+from . import gamedata, net, patches, recommend, stats, talent_effects
 
 WEB = net.ROOT / "web"
 OVERRIDES = net.ROOT / "website"
@@ -28,7 +28,8 @@ def config() -> dict:
     names = ("TITLES", "PER_STAGE", "DRAFT_WEIGHT", "ALLY_SHARE", "ONE_HERO_CAP", "MIN_DRAFT_RATE", "MIN_BUYS",
              "ENOUGH_BUYS", "COMMON_RATE", "MIN_ROLE_GAMES", "REASONS_PATCH", "TRAIT_WORDS", "STRONG",
              "SUPPORT_BUDGET", "MAX_SITUATIONAL", "MIN_SITUATIONAL_RATE", "MIN_PUBLIC_GAMES",
-             "BUILD_SIZE", "BUILD_RATE", "MAX_EARLY")
+             "BUILD_SIZE", "BUILD_RATE", "MAX_EARLY",
+             "TALENT_CLEAR", "TALENT_DOUBT", "TALENT_RARE", "TALENT_ALLY", "TALENT_REASONS")
     return {name: getattr(recommend, name) for name in names} | {
         "NO_REASONS": sorted(recommend.NO_REASONS), "NO_SLOT": sorted(recommend.NO_SLOT), "STAGES": stats.STAGES,
         "LIFT_PRIOR": stats.LIFT_PRIOR, "PUBLIC_SQL": " ".join(recommend.PUBLIC_SQL.split())}
@@ -38,7 +39,7 @@ def advice_data(model: dict) -> dict:
     """Everything the item ranking needs, for one download."""
     return {"config": config(), "model": {key: value for key, value in model.items() if key != "pages"},
             "counters": stats.load_data("item_counters.json"), "traits": stats.load_data("hero_traits.json"),
-            "verdicts": recommend._verdicts()}
+            "verdicts": recommend._verdicts(), "effects": talent_effects.EFFECTS}
 
 
 def build(out: Path) -> None:

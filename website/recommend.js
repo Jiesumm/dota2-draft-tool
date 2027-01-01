@@ -19,7 +19,7 @@ function toRow([games, gamesCurrent, buys, buysCurrent, wins, rate, minute]) {
   return { games, gamesCurrent, buys, buysCurrent, wins, rate, minute };
 }
 
-export function createAdvisor({ config, model, counters, traits, verdicts }, { heroes, items }) {
+export function createAdvisor({ config, model, counters, traits, verdicts, effects }, { heroes, items }) {
   const heroById = new Map(heroes.map((hero) => [hero.id, hero]));
   const itemByKey = new Map(items.map((item) => [item.key, item]));
   const noReasons = new Set(config.NO_REASONS);
@@ -128,18 +128,19 @@ export function createAdvisor({ config, model, counters, traits, verdicts }, { h
     return [...best.values()].sort((a, b) => b.value - a.value);
   }
 
+  const toReason = ({ hero: id, trait, reason: text }, kind, opening) => ({
+    text: `${opening} ${heroName(id)}'s ${trait.ability_name || (config.TRAIT_WORDS[trait.tag] ?? trait.tag.replaceAll("_", " "))}: ${text}`,
+    kind, hero_id: id, hero_name: heroName(id), ability: trait.ability_name,
+  });
+
   function reasons(key, hero, allies, enemies) {
-    const reason = ({ hero: id, trait, reason: text }, kind, opening) => ({
-      text: `${opening} ${heroName(id)}'s ${trait.ability_name || (config.TRAIT_WORDS[trait.tag] ?? trait.tag.replaceAll("_", " "))}: ${text}`,
-      kind, hero_id: id, hero_name: heroName(id), ability: trait.ability_name,
-    });
     const found = [];
     const entry = counters[key];
     if (entry && !noReasons.has(key)) {
-      found.push(...matches(entry.answers, enemies).slice(0, 3).map((match) => reason(match, "counter", "Against")));
+      found.push(...matches(entry.answers, enemies).slice(0, 3).map((match) => toReason(match, "counter", "Against")));
       for (const [targets, ids, opening] of [["self", [hero], "Suits"], ["ally", allies, "Helps"]]) {
         const fitting = entry.synergy.filter((s) => s.applies_to === targets || s.applies_to === "either");
-        found.push(...matches(fitting, ids).slice(0, 1).map((match) => reason(match, "synergy", opening)));
+        found.push(...matches(fitting, ids).slice(0, 1).map((match) => toReason(match, "synergy", opening)));
       }
     }
     for (const ally of allies) {
@@ -229,16 +230,51 @@ export function createAdvisor({ config, model, counters, traits, verdicts }, { h
 
   // --- Talents ---
 
-  function talents(hero, role) {
+  const effectProperties = (names, side) => names.flatMap((name) => Object.entries(effects[name][side] ?? {})
+    .map(([tag, [weight, reason]]) => ({ tag, weight, reason })));
+
+  const everyone = Object.keys(traits).map(Number);
+  const usualFits = new Map();
+  function usualFit(names, side) {
+    const key = `${side} ${names}`;
+    if (!usualFits.has(key)) usualFits.set(key, sum(matches(effectProperties(names, side), everyone).map(({ value }) => value)) / everyone.length);
+    return usualFits.get(key);
+  }
+
+  function talentFit(names, allies, enemies) {
+    let total = 0;
+    const found = [];
+    for (const [side, others, share, kind, opening] of [["answers", enemies, 1, "counter", "Against"],
+      ["helps", allies, config.TALENT_ALLY, "synergy", "Helps"]]) {
+      const fitting = matches(effectProperties(names, side), others);
+      total += share * (sum(fitting.map(({ value }) => value)) - others.length * usualFit(names, side));
+      found.push(...fitting.map((match) => ({ value: share * match.value, reason: toReason(match, kind, opening) })));
+    }
+    return { fit: total, why: found.sort((a, b) => b.value - a.value).slice(0, config.TALENT_REASONS).map(({ reason }) => reason) };
+  }
+
+  function talents(hero, role, allies, enemies) {
     const found = model.talents[hero.id];
     if (!found) return null;
-    const { games, left } = found.roles[role];
+    const { games, left: shares } = found.roles[role];
     return {
       games, patch: model.patches[0], previous: model.patches[1],
-      levels: found.names.map(([first, second], i) => ({
-        level: 10 + 5 * i, choices: found.choices[i],
-        left: { name: first, pct: left[i] }, right: { name: second, pct: 100 - left[i] },
-      })),
+      levels: found.names.map(([left, right], n) => {
+        const usual = shares[n];
+        const [a, b] = found.effects[n].map((names) => talentFit(names, allies, enemies));
+        const better = a.fit - b.fit;
+        const [share, why] = better > 0 ? [usual, a.why] : [100 - usual, b.why];
+        const clear = Math.abs(better) >= config.TALENT_CLEAR + config.TALENT_DOUBT * Math.max(0, 50 - share)
+          && share >= config.TALENT_RARE && why.length > 0;
+        const lean = clear || (usual === 50 && why.length > 0) ? better : usual - 50;
+        const fitting = lean > 0 ? a.why : lean < 0 ? b.why : [];
+        return {
+          level: 10 + 5 * n, choices: found.choices[n],
+          left: { name: left, pct: usual }, right: { name: right, pct: 100 - usual },
+          pick: lean > 0 ? "left" : lean < 0 ? "right" : null,
+          by: fitting.length ? "draft" : "usual", reasons: fitting,
+        };
+      }),
     };
   }
 
@@ -327,7 +363,7 @@ export function createAdvisor({ config, model, counters, traits, verdicts }, { h
       },
       stages,
       build: build(listed),
-      talents: talents(me, usedRole),
+      talents: talents(me, usedRole, allies, enemies),
       neutrals: neutrals(me, usedRole),
       situational: extra.map((key, i) => toRec(key, i + 1, picks.get(key) ?? null, me, allies, enemies)),
     };

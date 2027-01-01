@@ -357,14 +357,18 @@ kbd { padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 3px
 
 .talent-tree { margin: 8px 0 0; }
 .talent-tree li { display: grid; grid-template-columns: minmax(0, 1fr) 46px minmax(0, 1fr); align-items: stretch; margin-bottom: 5px; font-size: 12px; line-height: 1.25; }
-.talent { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 42px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink-2); }
-.talent span { min-width: 0; overflow-wrap: break-word; }
-.talent b { flex: none; }
+.talent { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 42px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink-3); }
+.talent > span { min-width: 0; overflow-wrap: break-word; }
 .talent.right { flex-direction: row-reverse; text-align: right; }
-.talent.take { border-color: var(--me); background: var(--raise); color: var(--ink); }
-.talent.take b { color: var(--me); }
+.talent.take { border-color: var(--me); background: var(--raise); color: var(--ink); font-weight: 600; }
+.talent.usual { border-style: dashed; border-color: var(--ink-3); color: var(--ink); }
+.talent-heroes { display: flex; flex: none; flex-direction: column; gap: 1px; }
+.talent-heroes .pic.mini { width: 18px; height: 18px; }
+.talent-why { margin-top: 6px; font-size: 13px; }
+.talent-why > summary { min-height: 24px; color: var(--ink-2); }
+.talent-why > div { padding: 5px 0; border-top: 1px solid var(--line); }
+.talent-why h4 { font-size: 13px; }
 .talent-level { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; text-align: center; }
-.talent-level small { color: var(--ink-3); font-size: 10px; font-weight: 400; line-height: 1.05; }
 
 @media (min-width: 1101px) and (min-height: 780px) {
   .side { position: sticky; top: 8px; }

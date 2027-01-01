@@ -12,7 +12,7 @@ import time
 from dataclasses import dataclass, field
 from functools import cache
 
-from . import gamedata, net, patches, ranked, stats, stratz
+from . import gamedata, net, patches, ranked, stats, stratz, talent_effects
 
 TITLES = {"early": "Early game", "mid": "Mid game", "late": "Late game"}
 PER_STAGE = 12
@@ -328,16 +328,60 @@ def _neutrals(model: dict, hero: dict, role: str) -> dict | None:
 
 # --- Talents --------------------------------------------------------------
 
-def _talents(model: dict, hero: dict, role: str) -> dict | None:
-    """Both talents of each level with the share of pros who take them."""
+# Judgement: how much better a talent must fit to be picked against what pros usually take. Players
+# who did that for the draft did not win more, so the more pros disagree, the clearer it must be.
+TALENT_CLEAR = 5.0
+TALENT_DOUBT = 0.2     # more for each percent below half that pros take it
+TALENT_RARE = 20       # a talent fewer pros take (in percent) is never picked
+TALENT_ALLY = 0.5      # pros lean the way the rules about enemies say, but not those about allies
+TALENT_REASONS = 3
+
+
+@cache
+def _usual_fit(effects: tuple[str, ...], side: str) -> float:
+    """What the talent is worth against (or with) an average hero."""
+    everyone = [int(hero) for hero in _traits()]
+    return sum(match.value for match in _matches(talent_effects.properties(effects, side), everyone)) / len(everyone)
+
+
+def _talent_fit(effects: list[str], allies: list[int], enemies: list[int]) -> tuple[float, list[dict]]:
+    """How much better a talent fits this draft than an average one, and why."""
+    total, found = 0.0, []
+    for side, others, share, kind, opening in (("answers", enemies, 1, "counter", "Against"),
+                                               ("helps", allies, TALENT_ALLY, "synergy", "Helps")):
+        matches = _matches(talent_effects.properties(effects, side), others)
+        total += share * (sum(match.value for match in matches) - len(others) * _usual_fit(tuple(effects), side))
+        found += [(share * match.value, {"text": match.sentence(opening), "kind": kind, "hero_id": match.hero,
+                                         "hero_name": _hero_name(match.hero), "ability": match.trait["ability_name"]})
+                  for match in matches]
+    return total, [reason for _, reason in sorted(found, key=lambda entry: -entry[0])[:TALENT_REASONS]]
+
+
+def _talents(model: dict, hero: dict, role: str, allies: list[int], enemies: list[int]) -> dict | None:
+    """The talent of each level for this draft: the usual one, unless the other clearly fits better.
+
+    "by" is "draft" when the picked talent works against or with heroes in this draft.
+    """
     found = model["talents"].get(str(hero["id"]))
     if not found:
         return None
+    levels = []
+    for n, ((left, right), effects) in enumerate(zip(found["names"], found["effects"])):
+        usual = found["roles"][role]["left"][n]
+        (fit_left, why_left), (fit_right, why_right) = (_talent_fit(side, allies, enemies) for side in effects)
+        better = fit_left - fit_right
+        share, why = (usual, why_left) if better > 0 else (100 - usual, why_right)
+        clear = (abs(better) >= TALENT_CLEAR + TALENT_DOUBT * max(0, 50 - share)
+                 and share >= TALENT_RARE and bool(why))
+        lean = better if clear or usual == 50 and why else usual - 50
+        reasons = why_left if lean > 0 else why_right if lean < 0 else []
+        levels.append({
+            "level": 10 + 5 * n, "choices": found["choices"][n],
+            "left": {"name": left, "pct": usual}, "right": {"name": right, "pct": 100 - usual},
+            "pick": "left" if lean > 0 else "right" if lean < 0 else None,
+            "by": "draft" if reasons else "usual", "reasons": reasons})
     return {"games": found["roles"][role]["games"], "patch": model["patches"][0], "previous": model["patches"][1],
-            "levels": [{"level": 10 + 5 * n, "choices": choices, "left": {"name": left, "pct": pct},
-                        "right": {"name": right, "pct": 100 - pct}}
-                       for n, ((left, right), choices, pct) in enumerate(zip(
-                           found["names"], found["choices"], found["roles"][role]["left"]))]}
+            "levels": levels}
 
 
 # --- Output ---------------------------------------------------------------
@@ -485,7 +529,7 @@ def recommend(hero: int, allies: list[int], enemies: list[int], role: str = "any
         "data": {"patches": model["patches"], "matches": model["matches"], "hero_games": total,
                  "hero_games_current": recent, "through": model["through"],
                  "stale": status["stale"], "notes": notes},
-        "stages": stages, "build": _build(model, listed), "talents": _talents(model, me, used_role),
+        "stages": stages, "build": _build(model, listed), "talents": _talents(model, me, used_role, allies, enemies),
         "neutrals": _neutrals(model, me, used_role),
         "situational": [_rec(model, key, place, picks.get(key), me, allies, enemies, verdicts)
                         for place, key in enumerate(extra, 1)],

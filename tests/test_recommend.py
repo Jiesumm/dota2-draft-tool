@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from dota import net, recommend, stats
+from dota import net, recommend, stats, talent_effects
 from tests import test_stats as synthetic
 
 FIXTURES = Path(__file__).parent / "fixtures" / "stats"
@@ -336,18 +336,56 @@ class NeutralTest(RecommendCase):
 
 
 class TalentTest(RecommendCase):
-    def test_both_sides_of_every_level(self):
+    """RIKI turns invisible and hides in smoke; the traits come from the real files."""
+
+    def talents(self, *pairs, left=50, **draft):
         self.model = make_model({"manta": row()})
-        self.assertIsNone(self.run_draft()["talents"])
+        pairs = [*pairs, *[((), ())] * (4 - len(pairs))]
         self.model["talents"] = {str(AM): {
             "names": [["A", "B"], ["C", "D"], ["E", "F"], ["G", "H"]], "choices": [40, 30, 20, 3],
-            "roles": {role: {"games": 21, "left": [90, 12, 50, 55]} for role in stats.ROLES}}}
-        found = self.run_draft()["talents"]
+            "effects": [[list(side) for side in pair] for pair in pairs],
+            "roles": {role: {"games": 21, "left": [left, 12, 50, 55]} for role in stats.ROLES}}}
+        return self.run_draft(**draft)["talents"]
+
+    def test_without_a_counter_it_is_the_usual_one(self):
+        self.model = make_model({"manta": row()})
+        self.assertIsNone(self.run_draft()["talents"])
+        found = self.talents(left=90)
         self.assertEqual((found["games"], found["patch"], found["previous"]), (21, "9.02", "9.01"))
-        self.assertEqual([level["level"] for level in found["levels"]], [10, 15, 20, 25])
-        self.assertEqual(found["levels"][1], {"level": 15, "choices": 30, "left": {"name": "C", "pct": 12},
-                                              "right": {"name": "D", "pct": 88}})
+        self.assertEqual([(level["level"], level["pick"], level["by"]) for level in found["levels"]],
+                         [(10, "left", "usual"), (15, "right", "usual"), (20, None, "usual"), (25, "left", "usual")])
+        self.assertEqual(found["levels"][1], {"level": 15, "choices": 30, "left": {"name": "C", "pct": 12}, "right": {"name": "D", "pct": 88},
+                                              "pick": "right", "by": "usual", "reasons": []})
         self.assertIsNone(self.run_draft(hero=LINA)["talents"])
+
+    def test_the_draft_decides_when_it_is_clear(self):
+        pair = (("true_sight",), ("mana",))
+        level = self.talents(pair, left=30, enemies=[RIKI])["levels"][0]
+        self.assertEqual((level["pick"], level["by"]), ("left", "draft"))
+        self.assertEqual((level["reasons"][0]["hero_id"], level["reasons"][0]["kind"]), (RIKI, "counter"))
+        self.assertRegex(level["reasons"][0]["text"], r"^Against .+'s .+: Reveals the hero\.$")
+        self.assertEqual(self.talents(pair, left=30)["levels"][0]["by"], "usual")                      # nobody to counter
+        self.assertEqual(self.talents(pair, left=19, enemies=[RIKI])["levels"][0]["pick"], "right")    # pros avoid it
+        # A small advantage is a reason for the usual talent, and no reason to go against it.
+        weak = [self.talents((("speed",), ()), left=left, enemies=[CM])["levels"][0] for left in (30, 90)]
+        self.assertEqual([(level["pick"], level["by"]) for level in weak], [("right", "usual"), ("left", "draft")])
+        # The same effect on both sides cancels out.
+        self.assertEqual(self.talents((("true_sight",), ("true_sight",)), left=30, enemies=[RIKI])["levels"][0]["pick"], "right")
+
+    def test_a_poor_fit_alone_is_no_reason_for_the_other_talent(self):
+        # "true_sight" is worth less than usual against AXE, but the other talent does nothing for the draft.
+        level = self.talents((("true_sight",), ()), left=60, enemies=[AXE])["levels"][0]
+        self.assertEqual((level["pick"], level["by"], level["reasons"]), ("left", "usual", []))
+
+    def test_every_rule_uses_known_traits(self):
+        known = {trait["tag"] for hero in stats.load_data("hero_traits.json").values() for trait in hero["tags"]}
+        for name, sides in talent_effects.EFFECTS.items():
+            for tags in sides.values():
+                for tag, (weight, reason) in tags.items():
+                    with self.subTest(effect=name, tag=tag):
+                        self.assertIn(tag, known)
+                        self.assertIn(weight, (2, 3))
+                        self.assertTrue(reason.endswith("."))
 
 
 class VerdictTest(unittest.TestCase):

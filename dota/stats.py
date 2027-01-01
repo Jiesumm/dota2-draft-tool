@@ -23,11 +23,11 @@ from statistics import median
 from typing import NamedTuple
 from urllib.parse import quote
 
-from . import gamedata, net, patches
+from . import gamedata, net, patches, talent_effects
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 MODEL_NAME = "item_model.json"
-FORMAT = 4  # raise it when the model layout changes, so an old file is rebuilt
+FORMAT = 5  # raise it when the model layout changes, so an old file is rebuilt
 MODEL_MAX_AGE = net.DAY
 
 EXPLORER = "https://api.opendota.com/api/explorer?sql="
@@ -824,7 +824,8 @@ def fit_neutrals(matches: list[Match], rules: dict) -> dict | None:
 
 # Measured on 7.42: pros take the talent this predicts 79% of the time in unseen matches, and
 # the shares are right (85% predicted, 84% taken). Win rates are not used: the gap between two
-# talents is about 3 points, and the typical error on it is more than 5.
+# talents is about 3 points, and the typical error on it is more than 5. The popular talent does
+# not win more often than the other one. So the share is only the pick when the draft has no say.
 TALENT_PRIOR = 10         # pseudo-choices from the previous patch, and for a role from both roles
 OLD_ROLE_PRIOR = 20
 
@@ -862,6 +863,12 @@ def _talent_choices(rows: list[dict], tree: dict[int, list]) -> dict:
     return counts
 
 
+def _talent_effects(hero: int, talent: dict) -> list[str]:
+    tags = load_data("hero_traits.json").get(str(hero), {}).get("tags", [])
+    traits = {tag["tag"] for tag in tags if talent["ability"] and tag["ability"] == talent["ability"]}
+    return talent_effects.effects_of(talent["name"], traits, talent["damage"])
+
+
 def fit_talents(new: list[dict], old: list[dict], tree: dict[int, list], changed: set) -> dict:
     """How often pros take the left talent at each level, per hero and role, in percent."""
     now, before, heroes = _talent_choices(new, tree), _talent_choices(old, tree), {}
@@ -884,6 +891,7 @@ def fit_talents(new: list[dict], old: list[dict], tree: dict[int, list], changed
 
         heroes[hero] = {
             "names": [[talent["name"] for talent in pair] for pair in levels],
+            "effects": [[_talent_effects(hero, talent) for talent in pair] for pair in levels],
             "choices": [sum(now[(hero, level, "any")]) + (sum(before[(hero, level, "any")]) if kept[level] else 0)
                         for level in range(4)],
             "roles": {role: {"games": sum(now[(hero, 0, role)]), "left": [left(level, role) for level in range(4)]}

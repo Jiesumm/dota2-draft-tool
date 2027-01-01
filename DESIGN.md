@@ -133,7 +133,8 @@ recommend() = {
   stages: [{key: "early"|"mid"|"late", title, from_min: int, to_min: int|null, items: [Rec],     # ranked inside each stage
             most_bought: int|null}],                   # id of the listed item pros buy most into this draft
   build: [{id, upgrades: [id]}],          # up to 6 listed items that fit together, in buying order
-  talents: {games, patch, previous, levels: [{level, choices, left: {name, pct}, right: {name, pct}}]} | null,
+  talents: {games, patch, previous, levels: [{level, choices, left: {name, pct}, right: {name, pct},   # pct: what pros usually take
+            pick: "left"|"right"|null, by: "draft"|"usual", reasons: [as in Rec]}]} | null,
   neutrals: {games, patch, offered: int|null, tiers: [{tier, from, artifacts: [{item, pct}], enchantments: [{item, pct}]}]} | null,
   situational: [Rec]      # answers this enemy draft, but too rarely bought on this hero to rank by data
 }

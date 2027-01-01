@@ -467,18 +467,36 @@ export function createResults({ heroes, onRole, onRank, onChance }) {
 
   function talentSection(data) {
     if (!data) return null;
-    const side = (talent, other, place) => el("span", { class: `talent ${place}${talent.pct > other.pct ? " take" : ""}` },
-      el("span", {}, talent.name), el("b", {}, `${talent.pct}%`));
+    const levels = [...data.levels].reverse();
+    const alone = !wanted.allies.length && !wanted.enemies.length;
+    const counters = levels.filter(({ by }) => by === "draft");
     return el("section", { class: "side-part" }, el("h3", {}, "Talent tree"),
-      el("ul", { class: "talent-tree" }, [...data.levels].reverse().map(({ level, left, right, choices }) => el("li", {},
-        side(left, right, "left"),
-        el("span", { class: "talent-level" }, el("span", { class: "sr" }, "Level "), level,
-          choices < 10 ? el("small", {}, "Few games") : Math.max(left.pct, right.pct) < 55 && el("small", {}, "Close call")),
-        side(right, left, "right")))),
-      about("about-talents", `The highlighted talent is the one pros take more often on ${advice.hero.name}. `
-        + `The number shows how often they take it first, from ${plural(data.games, "game")} on ${data.patch}. `
-        + `Talents that ${data.patch} did not change also count games on ${data.previous}. `
-        + "Win rates are not used here, because they are still too uncertain to tell two talents apart."));
+      el("p", { class: "quiet" }, alone ? "Add the enemies, and the talents are picked against them. Until then you see what pros usually take."
+        : counters.length === 0 ? "No talent counters these heroes, so you see what pros usually take."
+          : `Gold works for this draft, next to the heroes it is for.${counters.length < levels.length ? " A dashed line is only what pros usually take." : ""}`),
+      el("ul", { class: "talent-tree" }, levels.map((level) => el("li", {},
+        talent(level, "left"),
+        el("span", { class: "talent-level" }, el("span", { class: "sr" }, "Level "), level.level),
+        talent(level, "right")))),
+      counters.length > 0 && keepOpen("why-talents", el("details", { class: "talent-why" },
+        el("summary", { data: { focus: "why-talents" } }, "Why these talents"),
+        counters.map((level) => {
+          const { name, pct } = level[level.pick];
+          return el("div", {}, el("h4", {}, `${level.level}: ${name}`), reasonGroups(level.reasons).map(reasonLine),
+            pct < 50 && el("p", { class: "quiet" }, `Against what is usual: ${100 - pct}% of pros take the other talent.`));
+        }))),
+      about("about-talents", "The picks compare what each talent does with what these heroes do. The rules are written by hand, like the counter reasons of the items. "
+        + "Pros lean the same way in their games, but only slightly. No effect on winning could be measured, good or bad. "
+        + `When the counter is not clear, the talent pros usually take wins, and one that fewer than 1 in 5 pros take on ${advice.hero.name} is never picked. `
+        + `What pros usually take comes from ${plural(data.games, "game")} on ${data.patch}, and from ${data.previous} for talents that did not change.`));
+  }
+
+  function talent(level, side) {
+    const picked = level.pick === side;
+    const heroesHit = picked ? [...new Map(level.reasons.map((reason) => [reason.hero_id, reason])).values()] : [];
+    return el("span", { class: `talent ${side}${picked ? (level.by === "draft" ? " take" : " usual") : ""}` },
+      el("span", {}, level[side].name, picked && el("span", { class: "sr" }, level.by === "draft" ? " (fits this draft)" : " (usual pick)")),
+      heroesHit.length > 0 && el("span", { class: "talent-heroes" }, heroesHit.map((reason) => smallHero(reason.hero_id, reason.text))));
   }
 
   function neutralSection(data) {

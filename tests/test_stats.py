@@ -333,7 +333,8 @@ class NeutralItemTest(unittest.TestCase):
 class TalentTest(unittest.TestCase):
     """Two heroes with talents 1-8 and 11-18; the even one of a pair is on the left."""
 
-    TREE = {hero: [[{"id": base + n + 1, "name": f"L{n}"}, {"id": base + n, "name": f"R{n}"}] for n in (1, 3, 5, 7)]
+    TREE = {hero: [[{"id": base + n + 1, "name": f"L{n}", "ability": None, "damage": 0},
+                    {"id": base + n, "name": f"R{n}", "ability": "spear", "damage": 2}] for n in (1, 3, 5, 7)]
             for hero, base in ((1, 0), (2, 10))}
 
     def rows(self, hero, *counts):
@@ -344,6 +345,7 @@ class TalentTest(unittest.TestCase):
         found = stats.fit_talents(new, [], self.TREE, set())
         hero = found[1]
         self.assertEqual(hero["names"][0], ["L1", "R1"])
+        self.assertEqual(hero["effects"], [[[], []]] * 4)
         self.assertEqual(hero["choices"], [151, 101, 90, 0])      # the second talent of a pair is no choice
         self.assertEqual({role: hero["roles"][role]["games"] for role in stats.ROLES}, {"any": 151, "core": 101, "support": 50})
         self.assertEqual(hero["roles"]["any"]["left"], [60, 14, 95, 50])
@@ -358,6 +360,13 @@ class TalentTest(unittest.TestCase):
         found = stats.fit_talents(new, old, self.TREE, {(1, 1)})[1]
         self.assertEqual(found["choices"], [405, 5, 5, 0])        # level 20: nobody took talent 5 before, so it is new
         self.assertEqual(found["roles"]["any"]["left"], [50, 33, 33, 50])
+
+    def test_effects_use_what_the_ability_does(self):
+        traits = {"1": {"tags": [{"ability": "spear", "tag": "hard_disable"}, {"ability": "other", "tag": "silence"}]}}
+        tree = {1: [[{"id": n + 1, "name": "+200 Health", "ability": None, "damage": 0},
+                     {"id": n, "name": "-2s Spear Cooldown", "ability": "spear", "damage": 2}] for n in (1, 3, 5, 7)]}
+        with mock.patch.object(stats, "load_data", return_value=traits):
+            self.assertEqual(stats.fit_talents([], [], tree, set())[1]["effects"][0], [["health"], ["disable"]])
 
     def test_changed_talents_come_from_all_notes_of_the_patch(self):
         def hero(id, kind, *changes):

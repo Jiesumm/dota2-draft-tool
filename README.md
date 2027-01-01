@@ -34,9 +34,11 @@ the match data, so the item list takes a few minutes to appear. Press Ctrl+C in 
 - **Pros also buy these in most games:** common items that did not make the six, such as Black King Bar,
   which the win effect ranks too low because it is bought under pressure.
 - **Reasons:** which enemy ability the item answers. These are written by hand, not measured.
-- **Talents:** both talents of every level with the share of pros who take them on your hero. In matches
-  the tool had not seen, pros took the highlighted talent 79% of the time. Win rates are not used here:
-  they are off by 5 points or more, and two talents differ by about 3.
+- **Talents:** gold is the talent that fits the draft: what it does is compared with what the enemies and
+  your allies do. Magic resistance counts more against magic damage, for example. The rules are written
+  by hand. Pros lean the same way in their games, but only slightly, and no effect on winning could be
+  measured. Against what pros usually take it needs a clear counter, and a talent that fewer than 1 in 5
+  pros take is never picked. A dashed line is only the usual talent: it counters nobody in this draft.
 - **Neutral items:** every artifact and enchantment per tier, ranked by how often pros take it on your
   hero. A game offers only 4 of the 12 artifacts in a tier, so take the highest one you are offered.
   Win rates are not used here: in the matches so far they are off by about 2 points, more than most

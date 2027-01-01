@@ -147,11 +147,12 @@ def _hero_talents(id: int) -> list[list[dict]]:
     data = net.fetch_json(f"{VALVE.format('herodata')}&hero_id={id}", net.DAY, validate=check).data
     found = data["result"]["data"]["heroes"][0]
     # A talent such as "+{s:bonus_damage} Spear Of Mars Damage" gets its number from the ability.
-    values = {}
+    values, changes = {}, {}
     for ability in found["abilities"]:
         for value in ability["special_values"]:
             for bonus in value.get("bonuses") or []:
                 values[(bonus["name"], f"bonus_{value['name']}".lower())] = bonus["value"]
+                changes.setdefault(bonus["name"], ability)
     talents = []
     for talent in found["talents"]:
         key = talent["name"]
@@ -166,7 +167,8 @@ def _hero_talents(id: int) -> list[list[dict]]:
         name = re.sub(r"\{s:([^}]*)\}", number, talent["name_loc"])
         if "?" in name:
             name = (_constants("abilities").get(key) or {}).get("dname") or name
-        talents.append({"id": talent["id"], "name": name})
+        ability = changes.get(key) or next((a for a in found["abilities"] if a.get("name_loc") and a["name_loc"] in name), {})
+        talents.append({"id": talent["id"], "name": name, "ability": ability.get("name"), "damage": ability.get("damage") or 0})
     # Valve lists the right-hand talent of each level first.
     return [[talents[n + 1], talents[n]] for n in range(0, 8, 2)]
 
@@ -183,7 +185,10 @@ def _build_talents() -> dict[int, list]:
 
 
 def talents() -> dict[int, list]:
-    """The talent tree of every hero: {hero id: [[left, right], ...]} from level 10 to 25."""
+    """The talent tree of every hero: {hero id: [[left, right], ...]} from level 10 to 25.
+
+    "ability" is what the talent changes, if any, and "damage" its type: 1 physical, 2 magic, 4 pure.
+    """
     return _table("talents", _build_talents)
 
 
