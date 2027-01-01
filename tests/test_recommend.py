@@ -286,6 +286,39 @@ class SituationalTest(RecommendCase):
         self.assertEqual(rec["confidence"], "low")
 
 
+class BuildTest(RecommendCase):
+    def build(self, **draft):
+        by_id = {entry["id"]: key for key, entry in COUNTERS.items()}
+        result = self.run_draft(**draft)
+        listed = {rec["item"]["id"] for stage in result["stages"] for rec in stage["items"]}
+        for item in result["build"]:
+            self.assertLessEqual({item["id"], *item["upgrades"]}, listed)   # the page looks them up there
+        return [(by_id[item["id"]], [by_id[id] for id in item["upgrades"]]) for item in result["build"]]
+
+    def test_six_items_in_buying_order(self):
+        self.model = make_model({
+            "power_treads": row(minute=6), "phase_boots": row(minute=7), "magic_wand": row(minute=5), "soul_ring": row(minute=8),
+            "manta": row(minute=20), "black_king_bar": row(minute=24), "butterfly": row(minute=32), "skadi": row(minute=36),
+            "aghanims_shard": row(minute=18), "satanic": row(rate=0.06, minute=40), "abyssal_blade": row(minute=45)},
+            {"power_treads": -2, "phase_boots": -3, "magic_wand": 1, "soul_ring": 2, "manta": 1, "black_king_bar": -1,
+             "butterfly": 2, "skadi": 0.5, "aghanims_shard": 5, "satanic": 6, "abyssal_blade": -2})
+        # One pair of boots however it ranks, two early items at most, no shard, and nothing rare.
+        self.assertEqual([key for key, _ in self.build()],
+                         ["power_treads", "soul_ring", "manta", "black_king_bar", "butterfly", "skadi"])
+
+    def test_a_component_stands_for_its_upgrade(self):
+        self.model = make_model({"swift_blink": row(minute=35), "blink": row(minute=15), "manta": row(minute=20)},
+                                {"swift_blink": 3, "blink": -1})
+        self.assertEqual(self.build(), [("blink", ["swift_blink"]), ("manta", [])])
+
+    def test_rare_and_early_items_fill_what_is_left(self):
+        self.model = make_model({key: row(minute=5) for key in ("magic_wand", "soul_ring", "bracer")}
+                                | {"satanic": row(rate=0.06, minute=40)})
+        self.assertEqual({key for key, _ in self.build()}, {"magic_wand", "soul_ring", "bracer", "satanic"})
+        self.model = make_model({})
+        self.assertEqual(self.build(), [])
+
+
 class NeutralTest(RecommendCase):
     def test_everything_is_listed_best_first(self):
         self.model = make_model({"manta": row()})

@@ -72,6 +72,35 @@ export function createAdvisor({ config, model, counters, traits, verdicts }, { h
     return ordered;
   }
 
+  // --- Six items to build ---
+
+  const madeOf = (key) => new Set([key, ...model.items[key].parts.flatMap((part) => [...madeOf(part)])]);
+
+  function build(listed) {
+    const all = Object.values(listed).flat();
+    const parts = new Map(all.map(({ key }) => [key, madeOf(key)]));
+    const early = new Set(listed.early.map(({ key }) => key));
+    const isBoots = (key) => [...parts.get(key)].some((part) => counters[part]?.category === "boots");
+    const pool = all.filter(({ key }) => !config.NO_SLOT.includes(key)).sort((a, b) => b.score - a.score);
+    const common = componentsFirst(pool.filter((pick) => pick.draftRate >= config.BUILD_RATE));
+    const rare = pool.filter((pick) => pick.draftRate < config.BUILD_RATE).sort((a, b) => b.draftRate - a.draftRate);
+    const ordered = [...common, ...rare];
+    const chosen = [];
+    const add = (pick, anyTime) => {
+      const keys = chosen.map(({ key }) => key);
+      if (chosen.length < config.BUILD_SIZE && !(isBoots(pick.key) && keys.some(isBoots))
+        && !keys.some((key) => parts.get(key).has(pick.key) || parts.get(pick.key).has(key))
+        && (anyTime || !early.has(pick.key) || keys.filter((key) => early.has(key)).length < config.MAX_EARLY)) chosen.push(pick);
+    };
+    ordered.filter(({ key }) => isBoots(key)).slice(0, 1).forEach((pick) => add(pick, true));
+    ordered.forEach((pick) => add(pick, false));
+    ordered.forEach((pick) => add(pick, true));
+    return chosen.sort((a, b) => a.row.minute - b.row.minute).map((pick) => ({
+      id: itemByKey.get(pick.key).id,
+      upgrades: common.filter((other) => other !== pick && parts.get(other.key).has(pick.key)).map(({ key }) => itemByKey.get(key).id),
+    }));
+  }
+
   // --- Counter reasons ---
 
   const rarity = {};
@@ -276,14 +305,16 @@ export function createAdvisor({ config, model, counters, traits, verdicts }, { h
     const everything = rank(hero, usedRole, allies, enemies);
     const picks = new Map(everything.map((pick) => [pick.key, pick]));
     const chosen = shown(hero, everything);
+    const listed = {};
     const stages = config.STAGES.map(([key, start, end], index) => {
       const next = config.STAGES[index + 1]?.[1] ?? Infinity;
       const inside = componentsFirst(chosen.filter(({ row }) => (index === 0 || row.minute >= start) && row.minute < next));
       const usual = inside.reduce((best, pick) => (best && best.draftRate >= pick.draftRate ? best : pick), null);
+      const places = inside.map((pick, i) => [pick, i + 1]).filter(([pick, place]) => place <= config.PER_STAGE || pick === usual);
+      listed[key] = places.map(([pick]) => pick);
       return {
         key, title: config.TITLES[key], from_min: start, to_min: end,
-        items: inside.map((pick, i) => [pick, i + 1]).filter(([pick, place]) => place <= config.PER_STAGE || pick === usual)
-          .map(([pick, place]) => toRec(pick.key, place, pick, me, allies, enemies)),
+        items: places.map(([pick, place]) => toRec(pick.key, place, pick, me, allies, enemies)),
         most_bought: usual && itemByKey.get(usual.key).id,
       };
     });
@@ -295,6 +326,7 @@ export function createAdvisor({ config, model, counters, traits, verdicts }, { h
         through: model.through, stale: false, notes,
       },
       stages,
+      build: build(listed),
       talents: talents(me, usedRole),
       neutrals: neutrals(me, usedRole),
       situational: extra.map((key, i) => toRec(key, i + 1, picks.get(key) ?? null, me, allies, enemies)),

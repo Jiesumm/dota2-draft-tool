@@ -4,6 +4,7 @@ import { groupBlocks, verdictTag } from "./changes.js";
 
 const ROLES = [["any", "Any role"], ["core", "Core"], ["support", "Support"]];
 const SHOWN = 5;
+const OFTEN = 50;
 const SCALE_LIMIT = 10;
 const CHANCE_DELAY = 250;
 const CONFIDENCE = { high: "High confidence", medium: "Medium confidence", low: "Low confidence" };
@@ -28,6 +29,7 @@ export function createResults({ heroes, onRole, onRank, onChance }) {
   let rankedKey = null;
   let rankedRequest = null;
   let ranked = null;
+  let tier = 0;
   const open = new Set();
   const rankPicker = el("select", {
     data: { focus: "rank" },
@@ -133,6 +135,7 @@ export function createResults({ heroes, onRole, onRank, onChance }) {
   function render() {
     keepFocus(root, () => {
       root.setAttribute("aria-busy", String(loading));
+      root.classList.toggle("ready", advice !== null && !failure);
       root.replaceChildren(...content().flat().filter(Boolean));
     });
   }
@@ -147,31 +150,27 @@ export function createResults({ heroes, onRole, onRank, onChance }) {
     if (failure) return [head, failed()];
     if (!advice) return [head, message("Loading items\u2026", { kind: "calm" })];
 
-    const all = [...advice.stages.flatMap((stage) => stage.items), ...advice.situational];
-    const scale = makeScale(all);
-    const hasRanking = advice.stages.some((stage) => stage.items.length > 0);
+    const recs = new Map(advice.stages.flatMap((stage) => stage.items.map((rec) => [rec.item.id, { rec, stage }])));
+    const inBuild = new Set(advice.build.map(({ id }) => id));
     return [
-      head,
-      hasRanking ? el("div", { class: "leads" }, advice.stages.map(lead))
+      el("div", { class: "build" }, head, recs.size > 0 ? buildSection(recs, inBuild)
         : message(`There is not enough pro data to rank items for ${advice.hero.name}.`, {
-          detail: advice.data.notes.join(" ") || null }),
-      heroChanges(),
-      hasRanking && el("p", { class: "explain" },
-        "Win effect: how much more often pro teams won after buying the item than their gold lead at that minute predicted, in percentage points. "
-        + "\u201cBought more often\u201d shows what pros do against these heroes; it has not been shown to raise the win rate by itself."),
-      hasRanking && advice.stages.map((stage) => stageList(stage, scale)),
-      advice.situational.length > 0 && el("section", { class: "stage" },
-        el("div", { class: "stage-head plain" }, el("h3", {}, "Situational answers"),
-          el("p", { class: "quiet" }, advice.data.hero_games
-            ? `More answers to this enemy draft. They are not ranked: pros rarely buy them on ${advice.hero.name} or, like dust and wards, buy them against almost anyone.`
-            : `They answer this enemy draft, but there are no pro games on ${advice.hero.name}, so there is no ranking.`)),
-        el("ul", { class: "situational" }, advice.situational.map(situational))),
-      talentSection(advice.talents),
-      neutralSection(advice.neutrals),
-      hasRanking && advice.data.notes.length > 0 && el("div", { class: "notes" }, advice.data.notes.map((note) => el("p", {}, note))),
-      ranked?.items && el("p", { class: "notes" },
-        "Ranked numbers show what players at that rank buy. They do not change the order: without gold leads, ranked win rates cannot be corrected for teams that were already ahead. ",
-        el("a", { href: "https://stratz.com", target: "_blank", rel: "noreferrer" }, "Powered by STRATZ")),
+          detail: advice.data.notes.join(" ") || null })),
+      (advice.talents || advice.neutrals) && el("aside", { class: "side", "aria-label": "Talents and neutral items" },
+        talentSection(advice.talents), neutralSection(advice.neutrals)),
+      el("div", { class: "rest" },
+        advice.situational.length > 0 && el("section", { class: "stage" },
+          el("div", { class: "stage-head plain" }, el("h3", {}, "Situational items"),
+            el("p", { class: "quiet" }, recs.size > 0
+              ? `More answers to this enemy draft. They are not ranked: pros rarely buy them on ${advice.hero.name} or, like dust and wards, buy them against almost anyone.`
+              : `They answer this enemy draft. There are too few pro games on ${advice.hero.name} to rank them.`)),
+          el("ul", { class: "situational" }, advice.situational.map(situational))),
+        recs.size > inBuild.size && otherItems(inBuild),
+        heroChanges(),
+        recs.size > 0 && advice.data.notes.length > 0 && el("div", { class: "notes" }, advice.data.notes.map((note) => el("p", {}, note))),
+        ranked?.items && el("p", { class: "notes" },
+          "Ranked numbers show what players at that rank buy. They do not change the order: without gold leads, ranked win rates cannot be corrected for teams that were already ahead. ",
+          el("a", { href: "https://stratz.com", target: "_blank", rel: "noreferrer" }, "Powered by STRATZ"))),
     ];
   }
 
@@ -186,14 +185,6 @@ export function createResults({ heroes, onRole, onRank, onChance }) {
             onchange: () => onRole(key),
           }), el("span", {}, name)))),
       ranks?.ready && el("label", { class: "rank-pick" }, "Ranked numbers ", rankPicker),
-      advice?.talents && el("button", {
-        type: "button", class: "link", data: { focus: "to-talents" },
-        onclick: () => document.getElementById("talents").scrollIntoView({ block: "start" }),
-      }, "Talents"),
-      advice?.neutrals && el("button", {
-        type: "button", class: "link", data: { focus: "to-neutrals" },
-        onclick: () => document.getElementById("neutrals").scrollIntoView({ block: "start" }),
-      }, "Neutral items"),
       el("p", { class: "quiet" }, loading && advice ? "Updating for this draft\u2026"
         : data && `${plural(data.hero_games, "pro game")} on this hero, ${number(data.hero_games_current)} in ${data.patches[0]}. `
           + `Data to ${day(data.through)}${data.stale ? " (out of date)" : ""}.`),
@@ -230,28 +221,53 @@ export function createResults({ heroes, onRole, onRank, onChance }) {
 
   const stageTime = (stage) => (stage.to_min === null ? `after ${stage.from_min} min` : `${stage.from_min} to ${stage.to_min} min`);
 
-  function lead(stage) {
-    const best = stage.items[0];
-    const head = el("p", { class: "lead-when" }, el("b", {}, stage.title), ` ${stageTime(stage)}`);
-    if (!best) return el("div", { class: "lead" }, head, el("p", { class: "quiet" }, "Not enough pro games to name an item."));
-    const cause = best.reasons.find((reason) => reason.kind === "counter");
-    return el("div", { class: "lead" }, head,
-      el("div", { class: "lead-item" }, picture(best.item.icon, best.item.name, "item large"),
-        el("div", {}, el("p", { class: "lead-name" }, best.item.name), cost(best.item.cost))),
-      el("p", { class: "lead-facts" },
-        best.effect ? [el("b", {}, signed(best.effect.pts)), " pts win effect"] : "No win effect yet",
-        best.buy && ` \u00b7 bought ${buyText(best.buy)}`),
-      ownRank(best) && el("p", { class: "lead-facts" }, ownText(ownRank(best))),
-      best.confidence === "low" ? el("p", { class: "quiet" }, "Low confidence: few games.")
-        : best.effect?.lo <= 0 && el("p", { class: "quiet" }, "Close call: it may be no better than the next items."),
-      cause && el("p", { class: "lead-why" }, cause.hero_id && smallHero(cause.hero_id), " ", cause.text),
-      usualPick(stage, best));
+  // --- Six items to build ---
+
+  function buildSection(recs, inBuild) {
+    const often = [...recs.values()].map(({ rec }) => rec)
+      .filter((rec) => !inBuild.has(rec.item.id) && rec.buy?.draft_pct >= OFTEN).sort((a, b) => b.buy.draft_pct - a.buy.draft_pct);
+    return [
+      el("ol", { class: "six" }, advice.build.map(({ id, upgrades }, i) =>
+        buildItem(recs.get(id), i + 1, upgrades.map((upgrade) => recs.get(upgrade)?.rec).filter(Boolean)))),
+      often.length > 0 && el("p", { class: "often" }, "Pros also buy these in most games: ",
+        often.map((rec, i) => [i > 0 && ", ", el("b", {}, rec.item.name), ` (${percent(rec.buy.draft_pct)})`]), "."),
+    ];
   }
 
-  function usualPick(stage, best) {
-    const usual = stage.items.find((rec) => rec.item.id === stage.most_bought);
-    return el("p", { class: "quiet lead-usual" }, usual === best ? "Also what pros buy most at this stage."
-      : usual && ["Pros buy most: ", el("b", {}, usual.item.name), ` (${percent(usual.buy.draft_pct)} of games)`]);
+  function buildItem({ rec, stage }, place, upgrades) {
+    const key = `build-${rec.item.id}`;
+    const isOpen = open.has(key);
+    return el("li", { class: `six-item${isOpen ? " is-open" : ""}` },
+      el("div", { class: "six-face" },
+        el("p", { class: "six-when" }, el("b", {}, place), rec.median_minute !== null && ` around ${Math.round(rec.median_minute)} min`),
+        picture(rec.item.icon, rec.item.name, "item large"),
+        el("h3", {}, rec.item.name),
+        el("p", {}, cost(rec.item.cost)),
+        el("p", { class: "six-effect" }, rec.effect ? [el("b", {}, signed(rec.effect.pts)), " pts win effect"] : "No win effect yet"),
+        el("p", { class: "quiet" }, rec.confidence === "low" ? "Low confidence: few games" : rec.effect?.lo <= 0 && "Close call")),
+      el("button", {
+        type: "button", class: "six-toggle", data: { focus: key }, "aria-expanded": String(isOpen),
+        "aria-label": `Why ${rec.item.name}`, onclick: () => flip(key),
+      }, isOpen ? "Hide" : "Why", glyph("chevron")),
+      isOpen ? explanation(rec, stage, upgrades) : el("div"));
+  }
+
+  function explanation(rec, stage, upgrades) {
+    const { effect, buy } = rec;
+    return el("div", { class: "six-why" },
+      reasonGroups(rec.reasons).slice(0, 4).map(reasonLine),
+      effect && el("p", {}, signed(effect.pts) === "0.0" ? "Teams won as often after buying it as their gold lead predicted."
+        : `Teams won ${Math.abs(effect.pts).toFixed(1)} points ${effect.pts < 0 ? "less" : "more"} often after buying it than their gold lead predicted.`,
+      ` The real effect is likely between ${signed(effect.lo)} and ${signed(effect.hi)}.`),
+      buy && el("p", {}, percent(buy.draft_pct) === percent(buy.hero_pct) ? `Pros buy it in ${percent(buy.hero_pct)} of games.`
+        : `Pros buy it in ${percent(buy.draft_pct)} of games with these heroes, and in ${percent(buy.hero_pct)} normally.`,
+      stage.most_bought === rec.item.id && ` That is the most for the ${stage.title.toLowerCase()}.`),
+      rec.drivers.length > 0 && el("p", {}, "Bought more often against ",
+        rec.drivers.slice(0, 5).map((driver) => smallHero(driver.hero_id, `${driver.hero_name}, ${driver.lift.toFixed(1)}x`))),
+      upgrades.length > 0 && el("p", {}, "Upgrade later: ", el("b", {}, upgrades.map(({ item }) => item.name).join(" or ")), "."),
+      ownRank(rec) && el("p", {}, `${ownText(ownRank(rec))}.`),
+      rec.patch_changes.length > 0 && el("p", { class: "patch-marks" }, rec.patch_changes.map(patchMark)),
+      el("p", { class: `confidence is-${rec.confidence}` }, bars(rec.confidence), el("b", {}, `${CONFIDENCE[rec.confidence] ?? "Confidence unknown"}. `), rec.confidence_note));
   }
 
   const cost = (gold) => el("span", { class: "cost" }, gold === null || gold === undefined ? "Cost unknown" : `${number(gold)} gold`);
@@ -302,17 +318,27 @@ export function createResults({ heroes, onRole, onRank, onChance }) {
 
   const interval = (effect) => `${signed(effect.lo)} to ${signed(effect.hi)}`;
 
+  function otherItems(inBuild) {
+    const stages = advice.stages.map((stage) => ({ ...stage, items: stage.items.filter((rec) => !inBuild.has(rec.item.id)) }))
+      .filter((stage) => stage.items.length > 0);
+    const scale = makeScale(stages.flatMap((stage) => stage.items));
+    return [
+      el("div", { class: "others-head" }, el("h3", {}, "Other items"),
+        el("p", { class: "quiet" }, "Best first. Win effect: how much more often pro teams won after buying the item than their gold lead at that minute predicted, in percentage points. "
+          + "\u201cBought more often\u201d shows what pros do against these heroes; it has not been shown to raise the win rate by itself.")),
+      stages.map((stage) => stageList(stage, scale)),
+    ];
+  }
+
   function stageList(stage, scale) {
     const key = `all-${stage.key}`;
     const items = open.has(key) ? stage.items : stage.items.slice(0, SHOWN);
     return el("section", { class: "stage" },
       el("div", { class: "stage-head" },
-        el("h3", {}, stage.title, el("span", { class: "quiet" }, ` ${stageTime(stage)}`)),
-        stage.items.length > 0 && [el("p", { class: "col-effect" }, "Win effect, points"), axis(scale),
-          el("p", { class: "col-buy" }, "How often bought"), el("p", { class: "col-why" }, "Why")]),
-      stage.items.length === 0
-        ? el("p", { class: "quiet empty-stage" }, `Not enough pro games on ${advice.hero.name} to rank items for this stage.`)
-        : el("ol", { class: "recs" }, items.map((rec) => row(rec, scale))),
+        el("h4", {}, stage.title, el("span", { class: "quiet" }, ` ${stageTime(stage)}`)),
+        el("p", { class: "col-effect" }, "Win effect, points"), axis(scale),
+        el("p", { class: "col-buy" }, "How often bought"), el("p", { class: "col-why" }, "Why")),
+      el("ol", { class: "recs" }, items.map((rec) => row(rec, scale))),
       stage.items.length > SHOWN && toggle(key, `Show all ${stage.items.length} ${stage.title.toLowerCase()} items`, `Show the top ${SHOWN} only`));
   }
 
@@ -333,9 +359,8 @@ export function createResults({ heroes, onRole, onRank, onChance }) {
     const isOpen = open.has(key);
     const { effect, buy } = rec;
     return el("li", { class: `rec${isOpen ? " is-open" : ""}` },
-      el("span", { class: "rank" }, el("span", { class: "sr" }, "Rank "), rec.rank),
       picture(rec.item.icon, rec.item.name, "item"),
-      el("div", { class: "rec-name" }, el("h4", {}, rec.item.name),
+      el("div", { class: "rec-name" }, el("h5", {}, rec.item.name),
         el("p", { class: "quiet facts" }, cost(rec.item.cost), rec.median_minute !== null && el("span", {}, `usually at ${Math.round(rec.median_minute)} min`)),
         rec.patch_changes.length > 0 && el("p", { class: "patch-marks" }, rec.patch_changes.map(patchMark))),
       effect ? el("div", { class: "rec-effect" }, el("b", {}, signed(effect.pts), el("span", { class: "sr" }, " points win effect,")),
@@ -368,15 +393,20 @@ export function createResults({ heroes, onRole, onRank, onChance }) {
     return el("span", { class: "bars", "aria-hidden": "true" }, [1, 2, 3].map((n) => el("i", { class: n <= level ? "on" : "" })));
   }
 
-  /** The same reason often fits several enemies: show it once with all of them. */
+  /** The same reason often fits several heroes: "Against A's X: Blocks it." and "Against B's Y: Blocks it."
+   *  become "Against A's X and B's Y: Blocks it." */
   function reasonGroups(reasons) {
     const groups = new Map();
     for (const reason of reasons) {
-      const key = `${reason.kind} ${reason.text}`;
-      if (!groups.has(key)) groups.set(key, { ...reason, causes: [] });
-      if (reason.hero_name) groups.get(key).causes.push(reason);
+      const [, opening, source, effect] = /^(\S+) (.+?): (.+)$/s.exec(reason.text) ?? [null, "", "", reason.text];
+      const key = `${reason.kind} ${opening} ${effect}`;
+      if (!groups.has(key)) groups.set(key, { ...reason, opening, effect, sources: [], causes: [] });
+      const group = groups.get(key);
+      if (source) group.sources.push(source);
+      if (reason.hero_name) group.causes.push(reason);
     }
-    return [...groups.values()];
+    return [...groups.values()].map((group) => (group.sources.length < 2 ? group
+      : { ...group, text: `${group.opening} ${group.sources.slice(0, -1).join(", ")} and ${group.sources.at(-1)}: ${group.effect}` }));
   }
 
   /** The row shows two counters. What merely fits the hero is only shown when there is no counter. */
@@ -407,10 +437,10 @@ export function createResults({ heroes, onRole, onRank, onChance }) {
     ].filter(Boolean);
     return el("div", { class: "rec-details" },
       el("dl", {}, facts.map(([name, text]) => [el("dt", {}, name), el("dd", {}, text)])),
-      rec.drivers.length > 0 && el("div", {}, el("h5", {}, "Enemies that make pros buy it"),
+      rec.drivers.length > 0 && el("div", {}, el("h6", {}, "Enemies that make pros buy it"),
         el("ul", {}, rec.drivers.map((driver) => el("li", {}, smallHero(driver.hero_id, ""), ` ${driver.hero_name}: `
           + `${driver.lift.toFixed(1)}x as often, ${plural(driver.games, "game")}`)))),
-      rec.reasons.length > 0 && el("div", {}, el("h5", {}, "All reasons"),
+      rec.reasons.length > 0 && el("div", {}, el("h6", {}, "All reasons"),
         el("ul", {}, reasonGroups(rec.reasons).map((group) => el("li", {}, group.text)))));
   }
 
@@ -423,47 +453,59 @@ export function createResults({ heroes, onRole, onRank, onChance }) {
         el("p", { class: "quiet" }, rec.confidence_note)));
   }
 
-  // --- Talents ---
+  // --- Talents and neutral items ---
+
+  /** A redraw must not close what the reader opened. */
+  function keepOpen(key, box) {
+    box.open = open.has(key);
+    box.addEventListener("toggle", () => (box.open ? open.add(key) : open.delete(key)));
+    return box;
+  }
+
+  const about = (key, ...text) => keepOpen(key, el("details", { class: "about" },
+    el("summary", { data: { focus: key } }, "About these numbers"), el("p", {}, text)));
 
   function talentSection(data) {
     if (!data) return null;
     const side = (talent, other, place) => el("span", { class: `talent ${place}${talent.pct > other.pct ? " take" : ""}` },
       el("span", {}, talent.name), el("b", {}, `${talent.pct}%`));
-    return el("section", { class: "stage", id: "talents" },
-      el("div", { class: "stage-head plain" }, el("h3", {}, "Talents"),
-        el("p", { class: "quiet" }, `The highlighted talent is the one pros take more often on ${advice.hero.name}. Left and right are the same as in the game.`)),
+    return el("section", { class: "side-part" }, el("h3", {}, "Talent tree"),
       el("ul", { class: "talent-tree" }, [...data.levels].reverse().map(({ level, left, right, choices }) => el("li", {},
         side(left, right, "left"),
         el("span", { class: "talent-level" }, el("span", { class: "sr" }, "Level "), level,
           choices < 10 ? el("small", {}, "Few games") : Math.max(left.pct, right.pct) < 55 && el("small", {}, "Close call")),
         side(right, left, "right")))),
-      el("p", { class: "quiet" }, `The number shows how often pros take that talent first, from ${plural(data.games, "game")} on ${data.patch}. `
+      about("about-talents", `The highlighted talent is the one pros take more often on ${advice.hero.name}. `
+        + `The number shows how often they take it first, from ${plural(data.games, "game")} on ${data.patch}. `
         + `Talents that ${data.patch} did not change also count games on ${data.previous}. `
         + "Win rates are not used here, because they are still too uncertain to tell two talents apart."));
   }
 
-  // --- Neutral items ---
-
   function neutralSection(data) {
     if (!data) return null;
-    const count = data.tiers[0].artifacts.length;
-    return el("section", { class: "stage", id: "neutrals" },
-      el("div", { class: "stage-head plain" }, el("h3", {}, "Neutral items"),
-        el("p", { class: "quiet" }, data.offered
-          ? `Each game offers you ${count / data.offered} of the ${count} artifacts in a tier. Take the one that is highest in this list. The enchantments are the same every game.`
-          : "Not every artifact is offered in every game. Take the one that is highest in this list.")),
-      el("div", { class: "neutral-tiers" }, data.tiers.map((tier) => el("div", {},
-        el("h4", {}, `Tier ${tier.tier}`, tier.from && el("span", { class: "quiet" }, ` from ${tier.from}`)),
-        neutralList(tier.artifacts), el("h5", {}, "Enchantments"), neutralList(tier.enchantments)))),
-      el("p", { class: "quiet" }, `The number shows how often pros take it on ${advice.hero.name}${data.offered ? " when it is offered" : ""}, `
+    const shown = data.tiers[tier] ?? data.tiers[0];
+    const count = shown.artifacts.length;
+    return el("section", { class: "side-part" },
+      el("div", { class: "side-head" }, el("h3", {}, "Neutral items"),
+        el("div", { class: "segments", role: "group", "aria-label": "Tier" }, data.tiers.map((each, i) => el("button", {
+          type: "button", data: { focus: `tier-${i}` }, "aria-pressed": String(each === shown),
+          onclick: () => { tier = i; render(); },
+        }, `Tier ${each.tier}`)))),
+      el("p", { class: "quiet" }, shown.from && `From ${shown.from}. `, data.offered
+        ? `A game offers you ${count / data.offered} of these ${count} artifacts. Take the highest one you get.`
+        : "Not every artifact is offered in every game. Take the highest one you get."),
+      el("div", { class: "neutral-pair" },
+        el("div", {}, el("h4", {}, "Artifact"), neutralList(shown.artifacts)),
+        el("div", {}, el("h4", {}, "Enchantment"), neutralList(shown.enchantments))),
+      about("about-neutrals", `The number shows how often pros take it on ${advice.hero.name}${data.offered ? " when it is offered" : ""}, `
         + `from ${plural(data.games, "game")} on ${data.patch}. When a hero has few games, similar heroes count more. `
-        + "Win rates are not used here, because they are still too uncertain to tell artifacts apart."));
+        + "The enchantments are the same every game. Win rates are not used here, because they are still too uncertain to tell artifacts apart."));
   }
 
-  const neutralList = (rows) => el("ol", { class: "neutral-list" }, rows.map(({ item, pct }, i) => {
+  const neutralList = (rows) => el("ol", { class: "neutral-list" }, rows.map(({ item, pct }) => {
     const bar = el("span", { class: "share", "aria-hidden": "true" });
     bar.style.width = `${pct}%`;
-    return el("li", {}, bar, el("span", { class: "neutral-rank" }, i + 1), picture(item.icon, item.name, "item neutral-icon"),
+    return el("li", {}, bar, picture(item.icon, item.name, "item neutral-icon"),
       el("span", { class: "neutral-name" }, item.name), el("b", {}, `${pct}%`));
   }));
 
@@ -473,10 +515,7 @@ export function createResults({ heroes, onRole, onRank, onChance }) {
     const ids = [wanted.hero, ...wanted.allies, ...wanted.enemies];
     const summary = el("summary", { data: { focus: "hero-changes" } }, "Patch changes for these heroes");
     const body = el("div", { class: "hero-changes-body" }, el("p", { class: "quiet" }, "Loading\u2026"));
-    const box = el("details", {
-      class: "hero-changes", open: open.has("hero-changes"),
-      ontoggle: () => (box.open ? open.add("hero-changes") : open.delete("hero-changes")),
-    }, summary, body);
+    const box = keepOpen("hero-changes", el("details", { class: "hero-changes" }, summary, body));
     Promise.allSettled(ids.map(history)).then((found) => {
       const versions = new Set(found.flatMap((f) => (f.value ?? []).map((entry) => entry.version)));
       const changed = found.filter((f) => f.value?.length).length;

@@ -103,6 +103,52 @@ def _components_first(model: dict, picks: list[Pick]) -> list[Pick]:
     return ordered
 
 
+# --- Six items to build ---------------------------------------------------
+
+BUILD_SIZE = 6
+# Measured on matches the build had not seen: the best-ranked items that at least 10% of pros
+# buy did 0.7 points better per item than their gold lead predicted, with 25% it was 0.3, and
+# what pros buy most did 0.1. Rarer items did 0.8, but they only fit some games.
+BUILD_RATE = 0.10
+MAX_EARLY = 2                  # judgement: more early items would not stay in six slots
+NO_SLOT = {"aghanims_shard", "moon_shard", "infused_raindrop"}  # they are used up
+
+
+def _made_of(model: dict, key: str) -> set[str]:
+    return {key}.union(*(_made_of(model, part) for part in model["items"][key]["parts"]))
+
+
+def _build(model: dict, listed: dict[str, list[Pick]]) -> list[dict]:
+    """Six listed items that fit together, in the order pros buy them."""
+    made_of = {pick.key: _made_of(model, pick.key) for picks in listed.values() for pick in picks}
+    early = {pick.key for pick in listed["early"]}
+    boots = {key for key, parts in made_of.items()
+             if any(_counters().get(part, {}).get("category") == "boots" for part in parts)}
+    pool = sorted((pick for picks in listed.values() for pick in picks if pick.key not in NO_SLOT),
+                  key=lambda pick: -pick.score)
+    common = _components_first(model, [pick for pick in pool if pick.draft_rate >= BUILD_RATE])
+    rare = sorted((pick for pick in pool if pick.draft_rate < BUILD_RATE), key=lambda pick: -pick.draft_rate)
+    chosen = []
+
+    def add(pick: Pick, any_time: bool = False) -> None:
+        keys = {other.key for other in chosen}
+        if (len(chosen) < BUILD_SIZE and not (pick.key in boots and keys & boots)
+                and not any(pick.key in made_of[key] or key in made_of[pick.key] for key in keys)
+                and (any_time or pick.key not in early or len(keys & early) < MAX_EARLY)):
+            chosen.append(pick)
+
+    for pick in [pick for pick in common + rare if pick.key in boots][:1]:
+        add(pick, any_time=True)
+    for pick in common + rare:
+        add(pick)
+    for pick in common + rare:
+        add(pick, any_time=True)
+    return [{"id": gamedata.item_by_key(pick.key)["id"],
+             "upgrades": [gamedata.item_by_key(other.key)["id"] for other in common
+                          if other is not pick and pick.key in made_of[other.key]]}
+            for pick in sorted(chosen, key=lambda pick: pick.row.minute)]
+
+
 # --- Counter reasons ------------------------------------------------------
 
 REASONS_PATCH = "7.42"  # raise it after checking hero_traits.json and item_counters.json by hand
@@ -422,14 +468,15 @@ def recommend(hero: int, allies: list[int], enemies: list[int], role: str = "any
     everything = rank(model, hero, used_role, allies, enemies)
     picks = {pick.key: pick for pick in everything}
     chosen = shown(model, hero, everything)
-    stages = []
+    stages, listed = [], {}
     for key, start, end in stats.STAGES:
         inside = [pick for pick in chosen if stats.stage_of(pick.row.minute) == key]
         inside = _components_first(model, inside)
         usual = max(inside, key=lambda pick: pick.draft_rate, default=None)
+        places = [(place, pick) for place, pick in enumerate(inside, 1) if place <= PER_STAGE or pick is usual]
+        listed[key] = [pick for _, pick in places]
         stages.append({"key": key, "title": TITLES[key], "from_min": start, "to_min": end, "items": [
-            _rec(model, pick.key, place, pick, me, allies, enemies, verdicts)
-            for place, pick in enumerate(inside, 1) if place <= PER_STAGE or pick is usual],
+            _rec(model, pick.key, place, pick, me, allies, enemies, verdicts) for place, pick in places],
             "most_bought": usual and gamedata.item_by_key(usual.key)["id"]})
     extra = _situational(model, me, role, used_role, enemies, {pick.key for pick in chosen}, picks)
     return {
@@ -438,7 +485,7 @@ def recommend(hero: int, allies: list[int], enemies: list[int], role: str = "any
         "data": {"patches": model["patches"], "matches": model["matches"], "hero_games": total,
                  "hero_games_current": recent, "through": model["through"],
                  "stale": status["stale"], "notes": notes},
-        "stages": stages, "talents": _talents(model, me, used_role),
+        "stages": stages, "build": _build(model, listed), "talents": _talents(model, me, used_role),
         "neutrals": _neutrals(model, me, used_role),
         "situational": [_rec(model, key, place, picks.get(key), me, allies, enemies, verdicts)
                         for place, key in enumerate(extra, 1)],

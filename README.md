@@ -20,12 +20,19 @@ the match data, so the item list takes a few minutes to appear. Press Ctrl+C in 
 
 ## How to read the item list
 
+- **The six items:** the best-ranked items that at least 10% of pros buy on your hero, in the order they
+  buy them. There is one pair of boots, at most two early items when there are enough others, and never
+  an item next to one it is built into. In matches the tool had not seen, these items did about 0.7
+  points better each than the gold lead predicted. What pros buy most did 0.1. Press "Why" under an item for the reasons.
+- **Situational items:** strong answers to these enemies that pros rarely buy on your hero.
+- **Other items:** everything else that was ranked, per stage of the game.
 - **Win effect:** how much more often pro teams won after buying the item than their gold lead at
   that minute predicted, in percentage points, with a 95% interval. It sets the order. If the
   interval includes zero, the item may be no better than average.
 - **Bought more often:** what pros do against these enemies compared with normal. It is a sign of
   what fits, not proof that it wins more.
-- **Pros buy most:** the most common item of that stage, in case you prefer the safe choice.
+- **Pros also buy these in most games:** common items that did not make the six, such as Black King Bar,
+  which the win effect ranks too low because it is bought under pressure.
 - **Reasons:** which enemy ability the item answers. These are written by hand, not measured.
 - **Talents:** both talents of every level with the share of pros who take them on your hero. In matches
   the tool had not seen, pros took the highlighted talent 79% of the time. Win rates are not used here:

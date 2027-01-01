@@ -27,9 +27,10 @@ def config() -> dict:
     """The settings of recommend.py, so that the JavaScript version cannot use other values."""
     names = ("TITLES", "PER_STAGE", "DRAFT_WEIGHT", "ALLY_SHARE", "ONE_HERO_CAP", "MIN_DRAFT_RATE", "MIN_BUYS",
              "ENOUGH_BUYS", "COMMON_RATE", "MIN_ROLE_GAMES", "REASONS_PATCH", "TRAIT_WORDS", "STRONG",
-             "SUPPORT_BUDGET", "MAX_SITUATIONAL", "MIN_SITUATIONAL_RATE", "MIN_PUBLIC_GAMES")
+             "SUPPORT_BUDGET", "MAX_SITUATIONAL", "MIN_SITUATIONAL_RATE", "MIN_PUBLIC_GAMES",
+             "BUILD_SIZE", "BUILD_RATE", "MAX_EARLY")
     return {name: getattr(recommend, name) for name in names} | {
-        "NO_REASONS": sorted(recommend.NO_REASONS), "STAGES": stats.STAGES,
+        "NO_REASONS": sorted(recommend.NO_REASONS), "NO_SLOT": sorted(recommend.NO_SLOT), "STAGES": stats.STAGES,
         "LIFT_PRIOR": stats.LIFT_PRIOR, "PUBLIC_SQL": " ".join(recommend.PUBLIC_SQL.split())}
 
 

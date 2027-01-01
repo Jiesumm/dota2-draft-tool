@@ -202,17 +202,26 @@ export function createDraft({ heroList, heroes, save }) {
   });
   const matches = el("div", { class: "matches", role: "group", "aria-label": "Matches" });
   const allTiles = new Map(heroList.map((hero) => [hero.id, tile(hero)]));
-  const allHeroes = el("div", {}, ATTRIBUTES.map(([attr, name]) => {
+  const allHeroes = el("div", { class: "all-heroes" }, ATTRIBUTES.map(([attr, name]) => {
     const group = heroList.filter((hero) => (hero.attr ?? null) === attr);
     return group.length > 0 && el("div", { role: "group", "aria-label": name },
       el("h3", {}, name), el("div", { class: "tiles" }, group.map((hero) => allTiles.get(hero.id))));
   }));
   const grid = el("div", { class: "hero-grid", onkeydown: moveInGrid }, matches, allHeroes);
+  let showIcons = localStorage.getItem("hero-icons") !== "hidden";
+  const iconsToggle = el("button", {
+    type: "button", class: "btn small icons-toggle",
+    onclick: () => {
+      showIcons = !showIcons;
+      localStorage.setItem("hero-icons", showIcons ? "shown" : "hidden");
+      drawGrid();
+    },
+  }, el("span"), glyph("chevron"));
   const done = el("button", {
     type: "button", class: "btn small only-narrow",
     onclick: () => { active = null; draw(); document.getElementById("results").scrollIntoView({ block: "start" }); },
   }, "Done, show items");
-  picker.append(el("div", { class: "picker-head" }, title, readout, done), search,
+  picker.append(el("div", { class: "picker-head" }, title, search, iconsToggle, readout, done),
     el("p", { id: "picker-help", class: "sr" }, "Enter picks the first match. Arrow down moves into the hero grid."), grid);
 
   const tiles = () => [...(allHeroes.hidden ? matches : allHeroes).querySelectorAll("button")];
@@ -235,7 +244,9 @@ export function createDraft({ heroList, heroes, save }) {
   function drawGrid() {
     const query = search.value.trim();
     const taken = used();
-    allHeroes.hidden = query !== "";
+    allHeroes.hidden = query !== "" || !showIcons;
+    iconsToggle.setAttribute("aria-expanded", String(showIcons));
+    iconsToggle.firstChild.textContent = showIcons ? "Hide hero icons" : "Show hero icons";
     for (const hero of heroList) markTaken(allTiles.get(hero.id), hero, taken.has(hero.id));
     const found = searchHeroes(heroList, query);
     const best = found.find((hero) => !taken.has(hero.id));
@@ -288,7 +299,7 @@ export function createDraft({ heroList, heroes, save }) {
     picker.classList.toggle("closed", !active);
     title.textContent = active
       ? `Picking: ${label(active.side, active.index).toLowerCase()}`
-      : "All set. Select a slot to change it.";
+      : "All set. Select a hero above to change it.";
     drawGrid();
   }
 
