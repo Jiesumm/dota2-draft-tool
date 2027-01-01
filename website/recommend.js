@@ -198,6 +198,21 @@ export function createAdvisor({ config, model, counters, traits, verdicts }, { h
     };
   }
 
+  // --- Talents ---
+
+  function talents(hero, role) {
+    const found = model.talents[hero.id];
+    if (!found) return null;
+    const { games, left } = found.roles[role];
+    return {
+      games, patch: model.patches[0], previous: model.patches[1],
+      levels: found.names.map(([first, second], i) => ({
+        level: 10 + 5 * i, choices: found.choices[i],
+        left: { name: first, pct: left[i] }, right: { name: second, pct: 100 - left[i] },
+      })),
+    };
+  }
+
   // --- Output ---
 
   function confidence(pick, hero) {
@@ -280,6 +295,7 @@ export function createAdvisor({ config, model, counters, traits, verdicts }, { h
         through: model.through, stale: false, notes,
       },
       stages,
+      talents: talents(me, usedRole),
       neutrals: neutrals(me, usedRole),
       situational: extra.map((key, i) => toRec(key, i + 1, picks.get(key) ?? null, me, allies, enemies)),
     };

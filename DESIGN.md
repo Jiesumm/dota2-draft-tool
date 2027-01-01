@@ -132,6 +132,7 @@ recommend() = {
   data: {patches, matches, hero_games, hero_games_current, through, stale, notes: [str]},
   stages: [{key: "early"|"mid"|"late", title, from_min: int, to_min: int|null, items: [Rec],     # ranked inside each stage
             most_bought: int|null}],                   # id of the listed item pros buy most into this draft
+  talents: {games, patch, previous, levels: [{level, choices, left: {name, pct}, right: {name, pct}}]} | null,
   neutrals: {games, patch, offered: int|null, tiers: [{tier, from, artifacts: [{item, pct}], enchantments: [{item, pct}]}]} | null,
   situational: [Rec]      # answers this enemy draft, but too rarely bought on this hero to rank by data
 }

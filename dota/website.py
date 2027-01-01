@@ -44,6 +44,8 @@ def build(out: Path) -> None:
     """Write the whole site to out. Raises when a source fails, so a broken site is never published."""
     status = stats.status()
     model = stats.build() if status["stale"] or status["state"] != "ready" else stats.model()
+    if len(model["talents"]) < 0.9 * len(gamedata.heroes()):
+        raise RuntimeError(f"Only {len(model['talents'])} heroes have talents.")
     listing = patches.patch_list()
     if listing["stale"]:
         raise net.FetchError(f"The patch list is out of date ({listing['error']}).")

@@ -27,7 +27,7 @@ from . import gamedata, net, patches
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 MODEL_NAME = "item_model.json"
-FORMAT = 3  # raise it when the model layout changes, so an old file is rebuilt
+FORMAT = 4  # raise it when the model layout changes, so an old file is rebuilt
 MODEL_MAX_AGE = net.DAY
 
 EXPLORER = "https://api.opendota.com/api/explorer?sql="
@@ -124,6 +124,17 @@ ORDER BY ms.match_id, pm.player_slot"""
 NEUTRALS_SQL = """
  (SELECT string_agg(concat(e->>'item_neutral', ':', e->>'item_neutral_enhancement', ':', e->>'time'), ',')
   FROM unnest(pm.neutral_item_history) AS e) AS c,"""
+
+
+# How many players of a hero and role took these talents, in this order.
+TALENTS_SQL = """
+SELECT h, c, t, count(*)::int AS n FROM (
+ SELECT pm.hero_id AS h,
+  (rank() OVER (PARTITION BY pm.match_id, pm.player_slot<128 ORDER BY pm.net_worth DESC) < 4)::int AS c,
+  (SELECT string_agg(a::text, ',' ORDER BY o) FROM unnest(pm.ability_upgrades_arr) WITH ORDINALITY AS u(a, o)
+   WHERE a IN ({ids})) AS t
+ FROM player_matches pm JOIN match_patch mp USING (match_id) WHERE mp.patch='{patch}'
+) AS x WHERE t IS NOT NULL GROUP BY 1, 2, 3"""
 
 
 def _is_tracked(entry: dict) -> bool:
@@ -809,6 +820,86 @@ def fit_neutrals(matches: list[Match], rules: dict) -> dict | None:
         "enchantments": {attr: choices.get((attr, tier), []) for attr in ATTRIBUTES}} for tier in tiers]}
 
 
+# --- Talents --------------------------------------------------------------
+
+# Measured on 7.42: pros take the talent this predicts 79% of the time in unseen matches, and
+# the shares are right (85% predicted, 84% taken). Win rates are not used: the gap between two
+# talents is about 3 points, and the typical error on it is more than 5.
+TALENT_PRIOR = 10         # pseudo-choices from the previous patch, and for a role from both roles
+OLD_ROLE_PRIOR = 20
+
+
+def changed_talents(listing: dict, current: str) -> set[tuple[int, int]]:
+    """(hero, level 0-3) whose talents the current patch touched, so older matches do not count."""
+    changed = set()
+    for entry in listing["patches"]:
+        if entry["major"] != current:
+            continue
+        for hero in patches.patch(entry["version"])["heroes"]:
+            for group in hero["groups"]:
+                if group["kind"] != "talent":
+                    continue
+                for change in group["changes"]:
+                    text = " ".join([change["text"], *(child["text"] for child in change["children"])])
+                    levels = {int(level) for level in re.findall(r"Level (10|15|20|25)\b", text)}
+                    changed |= {(hero["id"], (level - 10) // 5) for level in levels or (10, 15, 20, 25)}
+    return changed
+
+
+def _talent_choices(rows: list[dict], tree: dict[int, list]) -> dict:
+    """{(hero, level, role): [took left, took right]}. Only the first of a pair is a choice."""
+    place = {(hero, talent["id"]): (level, side) for hero, levels in tree.items()
+             for level, pair in enumerate(levels) for side, talent in enumerate(pair)}
+    counts = defaultdict(lambda: [0, 0])
+    for row in rows:
+        chosen = {}
+        for talent in row["t"].split(","):
+            if found := place.get((row["h"], int(talent))):
+                chosen.setdefault(*found)
+        for level, side in chosen.items():
+            for role in ("any", "core" if row["c"] else "support"):
+                counts[(row["h"], level, role)][side] += row["n"]
+    return counts
+
+
+def fit_talents(new: list[dict], old: list[dict], tree: dict[int, list], changed: set) -> dict:
+    """How often pros take the left talent at each level, per hero and role, in percent."""
+    now, before, heroes = _talent_choices(new, tree), _talent_choices(old, tree), {}
+    for hero, levels in tree.items():
+        # A talent nobody took before is new, whatever the patch notes say.
+        kept = [(hero, level) not in changed and min(before[(hero, level, "any")]) > 0 for level in range(4)]
+
+        def left(level: int, role: str) -> int:
+            share = 0.5
+            if kept[level]:
+                took, other = before[(hero, level, "any")]
+                share = (took + 1) / (took + other + 2)
+                if role != "any":
+                    took, other = before[(hero, level, role)]
+                    share = (took + OLD_ROLE_PRIOR * share) / (took + other + OLD_ROLE_PRIOR)
+            for group in ("any", role) if role != "any" else ("any",):
+                took, other = now[(hero, level, group)]
+                share = (took + TALENT_PRIOR * share) / (took + other + TALENT_PRIOR)
+            return round(100 * share)
+
+        heroes[hero] = {
+            "names": [[talent["name"] for talent in pair] for pair in levels],
+            "choices": [sum(now[(hero, level, "any")]) + (sum(before[(hero, level, "any")]) if kept[level] else 0)
+                        for level in range(4)],
+            "roles": {role: {"games": sum(now[(hero, 0, role)]), "left": [left(level, role) for level in range(4)]}
+                      for role in ROLES}}
+    return heroes
+
+
+def _download_talents(patch: str, tree: dict[int, list], ttl: float) -> tuple[list[dict], str]:
+    ids = sorted({talent["id"] for levels in tree.values() for pair in levels for talent in pair})
+    sql = TALENTS_SQL.format(patch=patch, ids=",".join(map(str, ids)))
+    found = explorer(sql, ttl)
+    if found.stale:
+        raise BuildError(f"OpenDota did not answer ({found.error}).")
+    return found.data["rows"], explorer_url(sql)
+
+
 # --- Build, save, load ----------------------------------------------------
 
 _lock = threading.Lock()
@@ -848,18 +939,26 @@ def build() -> dict:
     new, new_urls = _download(current, 7 * net.DAY, net.HOUR, True, _set_progress)
     old, old_urls = _download(previous, min(30 * net.DAY, settled), min(30 * net.DAY, settled),
                               False, _set_progress)
+    _set_progress("Downloading talent choices")
+    talents, talent_urls = {}, []
+    if tree := gamedata.talents():
+        taken, url = _download_talents(current, tree, net.HOUR)
+        taken_before, old_url = _download_talents(previous, tree, min(30 * net.DAY, settled))
+        talents = fit_talents(taken, taken_before, tree, changed_talents(listing, current))
+        talent_urls = [url, old_url]
     matches = new + old
     if len(matches) < 500:
         raise BuildError(f"Only {len(matches)} matches were found, too few for a useful model.")
     model = fit(matches, items, _set_progress)
     model["neutrals"] = fit_neutrals(new, neutral_rules())
+    model["talents"] = talents
     model |= {
         "format": FORMAT, "built_at": time.time(), "patches": [current, previous],
         "active": listing["active"],
         "matches": {current: len(new), previous: len(old)},
         "through": datetime.fromtimestamp(max(m.start for m in matches), timezone.utc)
         .strftime("%Y-%m-%d"),
-        "pages": new_urls + old_urls,
+        "pages": new_urls + old_urls + talent_urls,
     }
     model = json.loads(json.dumps(model))  # the same shape as after loading it from disk
     _save(model)

@@ -10,6 +10,7 @@ from __future__ import annotations
 import re
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 from . import net
 
@@ -135,6 +136,55 @@ def _build_abilities() -> dict[int, dict]:
             "icon": f"{IMAGES}/icons/talents.svg" if talent else f"{IMAGES}/abilities/{key}.png",
         }
     return abilities
+
+
+def _hero_talents(id: int) -> list[list[dict]]:
+    """[[left, right], ...] for level 10, 15, 20 and 25, as the game shows them."""
+    def check(data):
+        if len(data["result"]["data"]["heroes"][0]["talents"]) != 8:
+            raise ValueError("not 8 talents")
+
+    data = net.fetch_json(f"{VALVE.format('herodata')}&hero_id={id}", net.DAY, validate=check).data
+    found = data["result"]["data"]["heroes"][0]
+    # A talent such as "+{s:bonus_damage} Spear Of Mars Damage" gets its number from the ability.
+    values = {}
+    for ability in found["abilities"]:
+        for value in ability["special_values"]:
+            for bonus in value.get("bonuses") or []:
+                values[(bonus["name"], f"bonus_{value['name']}".lower())] = bonus["value"]
+    talents = []
+    for talent in found["talents"]:
+        key = talent["name"]
+        own = {(key, value["name"].lower()): value["values_float"][0]
+               for value in talent["special_values"] if value["values_float"]}
+        known = values | own
+
+        def number(match) -> str:
+            value = known.get((key, match[1].lower()))
+            return "?" if value is None else f"{abs(round(value, 3)):g}"
+
+        name = re.sub(r"\{s:([^}]*)\}", number, talent["name_loc"])
+        if "?" in name:
+            name = (_constants("abilities").get(key) or {}).get("dname") or name
+        talents.append({"id": talent["id"], "name": name})
+    # Valve lists the right-hand talent of each level first.
+    return [[talents[n + 1], talents[n]] for n in range(0, 8, 2)]
+
+
+def _build_talents() -> dict[int, list]:
+    def read(id: int):
+        try:
+            return id, _hero_talents(id)
+        except (net.FetchError, KeyError, IndexError, TypeError):
+            return id, None  # this hero goes without talents until the next try
+
+    with ThreadPoolExecutor(6) as pool:
+        return {id: found for id, found in pool.map(read, [h["id"] for h in heroes()]) if found}
+
+
+def talents() -> dict[int, list]:
+    """The talent tree of every hero: {hero id: [[left, right], ...]} from level 10 to 25."""
+    return _table("talents", _build_talents)
 
 
 def hero(id: int) -> dict | None:

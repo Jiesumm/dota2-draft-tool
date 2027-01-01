@@ -27,6 +27,9 @@ the match data, so the item list takes a few minutes to appear. Press Ctrl+C in 
   what fits, not proof that it wins more.
 - **Pros buy most:** the most common item of that stage, in case you prefer the safe choice.
 - **Reasons:** which enemy ability the item answers. These are written by hand, not measured.
+- **Talents:** both talents of every level with the share of pros who take them on your hero. In matches
+  the tool had not seen, pros took the highlighted talent 79% of the time. Win rates are not used here:
+  they are off by 5 points or more, and two talents differ by about 3.
 - **Neutral items:** every artifact and enchantment per tier, ranked by how often pros take it on your
   hero. A game offers only 4 of the 12 artifacts in a tier, so take the highest one you are offered.
   Win rates are not used here: in the matches so far they are off by about 2 points, more than most

@@ -48,7 +48,7 @@ def make_model(rows, effects=None, lifts=None, core=950, steps=(), since=(), her
             "effects": {key: [effects.get(key, 0) / 100, 0.01] for key in rows},
             "steps": list(steps)}},
         "lifts": {"enemy": (lifts or {}).get("enemy", {}), "ally": (lifts or {}).get("ally", {})},
-        "neutrals": None,
+        "neutrals": None, "talents": {},
     }
 
 
@@ -300,6 +300,21 @@ class NeutralTest(RecommendCase):
         self.assertEqual([(a["item"]["key"], a["pct"]) for a in tier["artifacts"]], [("manta", 70), ("blink", 20), ("skadi", 20)])
         self.assertEqual([a["item"]["key"] for a in tier["enchantments"]], ["dust", "bfury"])
         self.assertIsNone(self.run_draft(hero=LINA)["neutrals"])
+
+
+class TalentTest(RecommendCase):
+    def test_both_sides_of_every_level(self):
+        self.model = make_model({"manta": row()})
+        self.assertIsNone(self.run_draft()["talents"])
+        self.model["talents"] = {str(AM): {
+            "names": [["A", "B"], ["C", "D"], ["E", "F"], ["G", "H"]], "choices": [40, 30, 20, 3],
+            "roles": {role: {"games": 21, "left": [90, 12, 50, 55]} for role in stats.ROLES}}}
+        found = self.run_draft()["talents"]
+        self.assertEqual((found["games"], found["patch"], found["previous"]), (21, "9.02", "9.01"))
+        self.assertEqual([level["level"] for level in found["levels"]], [10, 15, 20, 25])
+        self.assertEqual(found["levels"][1], {"level": 15, "choices": 30, "left": {"name": "C", "pct": 12},
+                                              "right": {"name": "D", "pct": 88}})
+        self.assertIsNone(self.run_draft(hero=LINA)["talents"])
 
 
 class VerdictTest(unittest.TestCase):

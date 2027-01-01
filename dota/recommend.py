@@ -280,6 +280,20 @@ def _neutrals(model: dict, hero: dict, role: str) -> dict | None:
         for place, tier in enumerate(data["tiers"])]}
 
 
+# --- Talents --------------------------------------------------------------
+
+def _talents(model: dict, hero: dict, role: str) -> dict | None:
+    """Both talents of each level with the share of pros who take them."""
+    found = model["talents"].get(str(hero["id"]))
+    if not found:
+        return None
+    return {"games": found["roles"][role]["games"], "patch": model["patches"][0], "previous": model["patches"][1],
+            "levels": [{"level": 10 + 5 * n, "choices": choices, "left": {"name": left, "pct": pct},
+                        "right": {"name": right, "pct": 100 - pct}}
+                       for n, ((left, right), choices, pct) in enumerate(zip(
+                           found["names"], found["choices"], found["roles"][role]["left"]))]}
+
+
 # --- Output ---------------------------------------------------------------
 
 _verdicts_kept: tuple[float, dict[int, list[dict]]] = (0.0, {})
@@ -424,7 +438,8 @@ def recommend(hero: int, allies: list[int], enemies: list[int], role: str = "any
         "data": {"patches": model["patches"], "matches": model["matches"], "hero_games": total,
                  "hero_games_current": recent, "through": model["through"],
                  "stale": status["stale"], "notes": notes},
-        "stages": stages, "neutrals": _neutrals(model, me, used_role),
+        "stages": stages, "talents": _talents(model, me, used_role),
+        "neutrals": _neutrals(model, me, used_role),
         "situational": [_rec(model, key, place, picks.get(key), me, allies, enemies, verdicts)
                         for place, key in enumerate(extra, 1)],
     }

@@ -166,6 +166,7 @@ export function createResults({ heroes, onRole, onRank, onChance }) {
             ? `More answers to this enemy draft. They are not ranked: pros rarely buy them on ${advice.hero.name} or, like dust and wards, buy them against almost anyone.`
             : `They answer this enemy draft, but there are no pro games on ${advice.hero.name}, so there is no ranking.`)),
         el("ul", { class: "situational" }, advice.situational.map(situational))),
+      talentSection(advice.talents),
       neutralSection(advice.neutrals),
       hasRanking && advice.data.notes.length > 0 && el("div", { class: "notes" }, advice.data.notes.map((note) => el("p", {}, note))),
       ranked?.items && el("p", { class: "notes" },
@@ -185,6 +186,10 @@ export function createResults({ heroes, onRole, onRank, onChance }) {
             onchange: () => onRole(key),
           }), el("span", {}, name)))),
       ranks?.ready && el("label", { class: "rank-pick" }, "Ranked numbers ", rankPicker),
+      advice?.talents && el("button", {
+        type: "button", class: "link", data: { focus: "to-talents" },
+        onclick: () => document.getElementById("talents").scrollIntoView({ block: "start" }),
+      }, "Talents"),
       advice?.neutrals && el("button", {
         type: "button", class: "link", data: { focus: "to-neutrals" },
         onclick: () => document.getElementById("neutrals").scrollIntoView({ block: "start" }),
@@ -416,6 +421,25 @@ export function createResults({ heroes, onRole, onRank, onChance }) {
         rec.patch_changes.length > 0 && el("p", { class: "patch-marks" }, rec.patch_changes.map(patchMark)),
         ownRank(rec) && el("p", { class: "quiet" }, `${ownText(ownRank(rec))}.`),
         el("p", { class: "quiet" }, rec.confidence_note)));
+  }
+
+  // --- Talents ---
+
+  function talentSection(data) {
+    if (!data) return null;
+    const side = (talent, other, place) => el("span", { class: `talent ${place}${talent.pct > other.pct ? " take" : ""}` },
+      el("span", {}, talent.name), el("b", {}, `${talent.pct}%`));
+    return el("section", { class: "stage", id: "talents" },
+      el("div", { class: "stage-head plain" }, el("h3", {}, "Talents"),
+        el("p", { class: "quiet" }, `The highlighted talent is the one pros take more often on ${advice.hero.name}. Left and right are the same as in the game.`)),
+      el("ul", { class: "talent-tree" }, [...data.levels].reverse().map(({ level, left, right, choices }) => el("li", {},
+        side(left, right, "left"),
+        el("span", { class: "talent-level" }, el("span", { class: "sr" }, "Level "), level,
+          choices < 10 ? el("small", {}, "Few games") : Math.max(left.pct, right.pct) < 55 && el("small", {}, "Close call")),
+        side(right, left, "right")))),
+      el("p", { class: "quiet" }, `The number shows how often pros take that talent first, from ${plural(data.games, "game")} on ${data.patch}. `
+        + `Talents that ${data.patch} did not change also count games on ${data.previous}. `
+        + "Win rates are not used here, because they are still too uncertain to tell two talents apart."));
   }
 
   // --- Neutral items ---

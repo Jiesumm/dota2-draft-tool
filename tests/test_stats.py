@@ -330,6 +330,46 @@ class NeutralItemTest(unittest.TestCase):
         self.assertNotIn("neutral_item_history", stats._purchases_sql("9.01", 0))
 
 
+class TalentTest(unittest.TestCase):
+    """Two heroes with talents 1-8 and 11-18; the even one of a pair is on the left."""
+
+    TREE = {hero: [[{"id": base + n + 1, "name": f"L{n}"}, {"id": base + n, "name": f"R{n}"}] for n in (1, 3, 5, 7)]
+            for hero, base in ((1, 0), (2, 10))}
+
+    def rows(self, hero, *counts):
+        return [{"h": hero, "c": core, "t": talents, "n": n} for core, talents, n in counts]
+
+    def test_shares(self):
+        new = self.rows(1, (1, "2,3,6", 90), (1, "1,4", 10), (0, "1", 50), (1, "2,1,4,3", 1), (1, "99", 5))
+        found = stats.fit_talents(new, [], self.TREE, set())
+        hero = found[1]
+        self.assertEqual(hero["names"][0], ["L1", "R1"])
+        self.assertEqual(hero["choices"], [151, 101, 90, 0])      # the second talent of a pair is no choice
+        self.assertEqual({role: hero["roles"][role]["games"] for role in stats.ROLES}, {"any": 151, "core": 101, "support": 50})
+        self.assertEqual(hero["roles"]["any"]["left"], [60, 14, 95, 50])
+        self.assertGreater(hero["roles"]["core"]["left"][0], 85)
+        self.assertLess(hero["roles"]["support"]["left"][0], 15)
+        self.assertEqual(found[2]["roles"]["any"], {"games": 0, "left": [50, 50, 50, 50]})
+        json.dumps(found, allow_nan=False)
+
+    def test_older_games_count_only_for_talents_that_stayed(self):
+        old = self.rows(1, (1, "2,4,6", 300), (1, "1,3", 100))
+        new = self.rows(1, (1, "1,3,5", 5))
+        found = stats.fit_talents(new, old, self.TREE, {(1, 1)})[1]
+        self.assertEqual(found["choices"], [405, 5, 5, 0])        # level 20: nobody took talent 5 before, so it is new
+        self.assertEqual(found["roles"]["any"]["left"], [50, 33, 33, 50])
+
+    def test_changed_talents_come_from_all_notes_of_the_patch(self):
+        def hero(id, kind, *changes):
+            return {"id": id, "groups": [{"kind": kind, "changes": [{"text": text, "children": [{"text": c} for c in children]} for text, *children in changes]}]}
+        notes = {"9.02": [hero(1, "talent", ("Level 10 Talent +5 Armor replaced with +6 Armor",), ("Level 25 Talent +2 Spears",)), hero(2, "ability", ("Level 10 damage increased",))],
+                 "9.02a": [hero(2, "talent", ("Talents changed", "Level 15 Talent is now better")), hero(3, "talent", ("Talents reworked",))],
+                 "9.01": [hero(4, "talent", ("Level 10 Talent changed",))]}
+        listing = {"patches": [{"version": v, "major": v[:4]} for v in notes]}
+        with mock.patch.object(stats.patches, "patch", side_effect=lambda v: {"heroes": notes[v]}, create=True):
+            self.assertEqual(stats.changed_talents(listing, "9.02"), {(1, 0), (1, 3), (2, 1), (3, 0), (3, 1), (3, 2), (3, 3)})
+
+
 class ExplorerTest(unittest.TestCase):
     def setUp(self):
         self.now, self.slept = 1000.0, []
@@ -396,6 +436,8 @@ class BuildTest(unittest.TestCase):
                 mock.patch.object(stats, "_catalog", side_effect=lambda active: catalog()),
                 mock.patch.object(stats, "neutral_rules", return_value={"pools": {}, "from": {}}),
                 mock.patch.object(stats.gamedata, "items", return_value=[]), mock.patch.object(stats.gamedata, "heroes", return_value=[]),
+                mock.patch.object(stats.gamedata, "talents", return_value=TalentTest.TREE),
+                mock.patch.object(stats, "changed_talents", return_value=set()),
                 mock.patch.object(stats, "explorer", side_effect=self.explorer),
                 mock.patch.object(stats, "PAGE", 300),
                 mock.patch.multiple(stats, _model=None, _model_checked=False, _building=False,
@@ -407,6 +449,8 @@ class BuildTest(unittest.TestCase):
         if self.down:
             raise net.FetchError("api.opendota.com: HTTP Error 503")
         patch = sql.split("mp.patch='")[1].split("'")[0]
+        if "ability_upgrades_arr" in sql:
+            return net.Fetched({"rows": [{"h": 1, "c": 1, "t": "2,3", "n": 30 if patch == "9.02" else 70}]}, time.time())
         after = int(sql.split("m.match_id > ")[1].split()[0])
         ids = sorted({row["m"] for row in self.pages[patch] if row["m"] > after})[:stats.PAGE]
         return net.Fetched({"rows": [row for row in self.pages[patch] if row["m"] in ids]}, time.time())
@@ -427,6 +471,7 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(status["patches"], ["9.02", "9.01"])
         self.assertEqual(status["matches"], {"9.02": 260, "9.01": 500})  # 9.01 needs two pages
         self.assertEqual(status["through"], "2026-11-28")
+        self.assertEqual(stats.model()["talents"]["1"]["choices"], [30, 30, 0, 0])
         with mock.patch.multiple(stats, _model=None, _model_checked=False):
             self.assertEqual(stats.status()["matches"], status["matches"])
         self.assertEqual([p.name for p in net.CACHE_DIR.iterdir()], [stats.MODEL_NAME])

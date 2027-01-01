@@ -14,7 +14,8 @@ from dota import net, recommend, stratz, website
 LISTING = {"current": "9.02", "current_major": "9.02", "active": ["9.02"], "stale": False, "error": None,
            "patches": [{"version": "9.02", "major": "9.02"}, {"version": "9.01", "major": "9.01"}]}
 MODEL = {"built_at": 5.0, "patches": ["9.02", "9.01"], "matches": {"9.02": 1}, "through": "2026-12-30",
-         "pages": ["https://api.opendota.com/private-detail"], "heroes": {}, "items": {}, "lifts": {}}
+         "pages": ["https://api.opendota.com/private-detail"], "heroes": {}, "items": {}, "lifts": {},
+         "talents": {"7": {}}}
 
 
 class BuildTest(unittest.TestCase):
@@ -61,6 +62,11 @@ class BuildTest(unittest.TestCase):
     def test_an_outdated_source_stops_the_build(self):
         self.listing.update(stale=True, error="HTTP Error 503")
         with self.assertRaises(net.FetchError):
+            website.build(self.out)
+        self.assertFalse(self.out.exists())
+
+    def test_missing_talents_stop_the_build(self):
+        with mock.patch.dict(MODEL, talents={}), self.assertRaises(RuntimeError):
             website.build(self.out)
         self.assertFalse(self.out.exists())
 

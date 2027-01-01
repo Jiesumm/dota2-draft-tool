@@ -120,6 +120,34 @@ class Abilities(unittest.TestCase):
         self.assertTrue(gamedata.ability(303)["icon"].endswith("/icons/talents.svg"))
 
 
+class Talents(unittest.TestCase):
+    def reply(self, count=8):
+        def talent(n, text, values=()):
+            return {"id": n, "name": f"special_bonus_{n}", "name_loc": text, "special_values": list(values)}
+        talents = [talent(1, "+{s:bonus_Damage}% Spear Damage"), talent(2, "+{s:value} Mana Regen", [{"name": "value", "values_float": [1.5]}]),
+                   talent(3, "-{s:bonus_cooldown}s Cooldown"), talent(4, "+{s:bonus_lost} Speed")] + [talent(n, f"Talent {n}") for n in (5, 6, 7, 8)]
+        spear = {"special_values": [{"name": "damage", "bonuses": [{"name": "special_bonus_1", "value": 100}]},
+                                    {"name": "cooldown", "bonuses": [{"name": "special_bonus_3", "value": -2.0}]},
+                                    {"name": "range"}]}
+        return {"result": {"data": {"heroes": [{"talents": talents[:count], "abilities": [spear]}]}}}
+
+    def test_numbers_are_filled_in_and_left_comes_first(self):
+        install(self, herodata=self.reply(), constants_abilities={"special_bonus_4": {"dname": "+25 Speed"}})
+        found = gamedata.talents()
+        self.assertEqual(set(found), {hero["id"] for hero in gamedata.heroes()})
+        self.assertEqual([[talent["name"] for talent in pair] for pair in found[1]], [
+            ["+1.5 Mana Regen", "+100% Spear Damage"], ["+25 Speed", "-2s Cooldown"], ["Talent 6", "Talent 5"], ["Talent 8", "Talent 7"]])
+        self.assertEqual(found[1][0][0]["id"], 2)
+
+    def test_an_unknown_number_stays_visible_and_odd_trees_are_left_out(self):
+        install(self, herodata=self.reply(), constants_abilities=None)
+        self.assertEqual(gamedata.talents()[1][1][0]["name"], "+? Speed")
+        install(self, herodata=self.reply(7))
+        self.assertEqual(gamedata.talents(), {})
+        install(self, herodata=None)
+        self.assertEqual(gamedata.talents(), {})
+
+
 class FailingSources(unittest.TestCase):
     def test_lookups_work_without_the_second_source(self):
         install(self, constants_items=None, constants_heroes=None)
